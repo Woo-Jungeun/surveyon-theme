@@ -31,5 +31,5 @@ export { LoginApi } from './common/queries/LoginApi';
 
 // 6. 공통 유틸리티
 export { AES256 } from './common/utils/AES256';
-export { default as Validation } from './common/utils/Validation';
-export { SortComparers } from './common/utils/SortComparers';
+export * as Validation from './common/utils/Validation';
+export * as SortComparers from './common/utils/SortComparers';
