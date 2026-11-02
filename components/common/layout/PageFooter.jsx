@@ -13,35 +13,18 @@ const PageFooter = ({ id = "app-footer", className = "", style = {} }) => {
         <footer
             id={id}
             className={`hp-footer ${className}`.trim()}
-            style={{
-                height: '40px',
-                padding: '0 20px',
-                flexShrink: 0,
-                boxSizing: 'border-box',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                borderTop: '1px solid var(--ds-border, #e2e8f0)',
-                background: 'var(--ds-surface, #ffffff)',
-                fontSize: '12px',
-                color: 'var(--ds-text-sub, #64748b)',
-                ...style
-            }}
+            style={{ boxSizing: 'border-box', ...style }}
         >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <img src={LOGO_RED} alt="설문온" style={{ height: '24px', verticalAlign: 'middle' }} />
-                <span>© 2026 설문온 SulmunOn. All rights reserved.</span>
-            </div>
+            <div className="hp-footer-inner">
+                <p>
+                    <img src={LOGO_RED} alt="설문온" style={{ height: '22px' }} />
+                    <span>© 2026 설문온 SulmunOn. All rights reserved.</span>
+                </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    backgroundColor: '#10b981',
-                    display: 'inline-block'
-                }} />
-                <span>시스템 정상 운영중</span>
+                <div className="hp-footer-status">
+                    <span className="hp-status-dot"></span>
+                    <span>시스템 정상 운영중</span>
+                </div>
             </div>
         </footer>
     );
