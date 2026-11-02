@@ -11,9 +11,9 @@ import {
 } from "lucide-react";
 import { modalContext } from "../Modal.jsx";
 import { loadingSpinnerContext } from "../LoadingSpinner.jsx";
-import { MenuBarApi } from "../../common/queries/MenuBarApi.js";
-import "../../assets/css/aiCharge.css";
-import "../../assets/css/MenuBar.css";
+import { MenuBarApi } from "../../../common/queries/MenuBarApi.js";
+import "../../../assets/css/aiCharge.css";
+import "../../../assets/css/MenuBar.css";
 
 /**
  * 설문온 통합 공통 사이드바 (AppSidebar)

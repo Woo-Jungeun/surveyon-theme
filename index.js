@@ -21,7 +21,7 @@ export { default as LoadingProvider, loadingSpinnerContext } from './components/
 // 4. Redux Store & Auth
 export { default as store } from './common/redux/store/Store';
 export { persistor } from './common/redux/store/StorePersist';
-export { authActions } from './common/redux/slice/AuthSlice';
+export * as authActions from './common/redux/action/AuthAction';
 
 // 5. 공통 API 클라이언트 & 인증 통신
 export { default as api } from './common/queries/Api';

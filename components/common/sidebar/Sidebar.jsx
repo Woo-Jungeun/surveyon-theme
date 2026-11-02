@@ -6,8 +6,8 @@ import { useNavigate, useLocation, NavLink, Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useCookies } from "react-cookie";
 import { modalContext } from "../Modal.jsx";
-import { persistor } from "../../common/redux/store/StorePersist.jsx";
-import { LoginApi } from "../../common/queries/LoginApi.js";
+import { persistor } from "../../../common/redux/store/StorePersist.jsx";
+import { LoginApi } from "../../../common/queries/LoginApi.js";
 import "./Sidebar.css";
 
 /**
