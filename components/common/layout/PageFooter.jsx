@@ -1,5 +1,5 @@
 import React from "react";
-import logoRed from "../../../assets/images/logo_red.png";
+import { LOGO_RED } from "../../../assets/images/logoData.js";
 
 /**
  * 설문온 공통 하단 푸터 컴포넌트 (3번 영역)
@@ -29,7 +29,7 @@ const PageFooter = ({ id = "app-footer", className = "", style = {} }) => {
             }}
         >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <img src={logoRed} alt="설문온" style={{ height: '24px', verticalAlign: 'middle' }} />
+                <img src={LOGO_RED} alt="설문온" style={{ height: '24px', verticalAlign: 'middle' }} />
                 <span>© 2026 설문온 SulmunOn. All rights reserved.</span>
             </div>
 
