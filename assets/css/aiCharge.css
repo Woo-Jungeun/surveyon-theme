@@ -1,0 +1,169 @@
+/* AI Charge Management UI - Refined Premium Design */
+
+/* Container for Input + Button */
+.ai-charge-manage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 4px 4px 12px;
+    background: #ffffff;
+    border: 2px solid #fed7aa;
+    /* Darkened Orange-200 */
+    /* Orange-100 */
+    border-radius: 100px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.05);
+    /* Orange shadow */
+}
+
+.ai-charge-manage:hover,
+.ai-charge-manage:focus-within {
+    border-color: #fb923c;
+    /* Darker Orange-400 */
+    /* Orange-300 */
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+}
+
+/* Input Wrapper (Label + Input) */
+.ai-charge-input-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    position: relative;
+}
+
+.ai-charge-currency {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f97316;
+    /* Orange-500 */
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+.ai-charge-input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4b5563;
+    /* Gray-600 */
+    text-align: right;
+    padding: 4px 0;
+    outline: none;
+}
+
+.ai-charge-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Hide spin buttons */
+.ai-charge-input::-webkit-outer-spin-button,
+.ai-charge-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Update Button */
+.ai-charge-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #fb923c 0%, #f97316 100%) !important;
+    /* Orange Gradient */
+    color: #ffffff !important;
+    border: none;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.25);
+    transition: all 0.2s ease;
+    opacity: 1 !important;
+}
+
+.ai-charge-btn:hover {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 4px 8px rgba(249, 115, 22, 0.35);
+    transform: translateY(-1px);
+}
+
+.ai-charge-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(249, 115, 22, 0.2);
+}
+
+/* Balance Chip (Read-only Display) */
+.ai-balance-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 2px solid #fed7aa;
+    /* Darkened Orange-200 */
+    border-radius: 100px;
+    padding: 8px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+    /* Margin handled by container */
+}
+
+.ai-balance-chip:hover {
+    border-color: #fb923c;
+    /* Darker Orange-400 on hover */
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.08);
+}
+
+.ai-balance-icon {
+    color: #f97316;
+    /* Orange-500 icon */
+}
+
+.ai-balance-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    /* Gray-500 */
+    letter-spacing: -0.2px;
+}
+
+.ai-balance-value {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f97316;
+    /* Orange-500 value */
+}
+
+/* Responsive Hide */
+@media (max-width: 1024px) {
+
+    .ai-balance-chip,
+    .ai-charge-manage {
+        display: none !important;
+    }
+}
+
+/* Include module dropdown styles to preserve functionality if needed globally */
+.module-dropdown-menu {
+    /* ... same as before ... */
+    position: absolute;
+    top: 45px;
+    left: -40px;
+    width: 200px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    border: 1px solid #eee;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ... rest of module styles omitted for brevity but generally not touched by this task ... */
