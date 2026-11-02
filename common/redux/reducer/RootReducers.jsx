@@ -1,14 +1,14 @@
 import { combineReducers } from "redux";
 import { persistReducer } from "redux-persist";
-import { CookieStorage } from "redux-persist-cookie-storage";
-import { auth } from "./AuthReducer";
-import Cookies from 'cookies-js'
-import storage from "redux-persist/lib/storage";
+import * as CookieStoragePkg from "redux-persist-cookie-storage";
+import { auth } from "./AuthReducer.jsx";
+import Cookies from 'cookies-js';
+
+const CookieStorage = CookieStoragePkg.CookieStorage || CookieStoragePkg.default?.CookieStorage || CookieStoragePkg.default || CookieStoragePkg;
 
 const persistConfig = {
     key: 'root@iksanbms',
     storage: new CookieStorage(Cookies/*, options */) ,
-    //storage,
     whiteList : []
 };
 

@@ -1,4 +1,4 @@
-import { LOGIN, LOGOUT } from "../action/AuthAction";
+import { LOGIN, LOGOUT } from "../action/AuthAction.jsx";
 import { PURGE } from "redux-persist";
 
 const initialize = {
