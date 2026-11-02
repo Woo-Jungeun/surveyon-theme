@@ -50,7 +50,7 @@ const PageFooter = ({ id = "app-footer", className = "", style = {} }) => {
                     fontSize: '13px',
                     color: '#64748b'
                 }}>
-                    <img src={LOGO_RED} alt="설문온" style={{ height: '24px', display: 'block' }} />
+                    <img src={LOGO_RED} alt="설문온" style={{ height: '26px', display: 'block' }} />
                     <span>© 2026 설문온 SulmunOn. All rights reserved.</span>
                 </p>
 
