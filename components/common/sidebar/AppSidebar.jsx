@@ -540,10 +540,22 @@ const AppSidebar = ({
 
   // 초기 진입 시 프로젝트 선택 팝업 오픈 (미선택 시)
   useEffect(() => {
-    if (!projectnum) {
+    if (!projectnum && ProjectSelectionModal) {
       setIsProjectModalOpen(true);
     }
   }, []);
+
+  // ProjectSelectionModal 컴포넌트가 주입되지 않은 상태에서 열기 요청 시 useEffect에서 안전하게 처리 (렌더링 중 부모 setState 경고 방지)
+  useEffect(() => {
+    if (isProjectModalOpen && !ProjectSelectionModal) {
+      setIsProjectModalOpen(false);
+      if (onOpenProjectModal) {
+        onOpenProjectModal();
+      } else {
+        modal?.showAlert?.("안내", "조사 선택 기능은 상위 화면 또는 전용 모달에서 제공됩니다.");
+      }
+    }
+  }, [isProjectModalOpen, ProjectSelectionModal, onOpenProjectModal, modal]);
 
   // =========================================================
   // [D] 공통 모듈 전환 스위처 메뉴 (대메뉴별 하이라이트)
@@ -1022,30 +1034,18 @@ const AppSidebar = ({
       )}
 
       {/* 프로젝트 선택 모달 */}
-      {isProjectModalOpen && (
-        ProjectSelectionModal ? (
-          <ProjectSelectionModal
-            from={currentMode === "aiOpen" ? "ai_open" : (currentMode === "dataManagement" ? "data_management" : "data_status")}
-            onSelect={handleProjectSelect}
-            onClose={() => {
-              setIsProjectModalOpen(false);
-              const pnum = sessionStorage.getItem("projectnum");
-              if (!pnum) {
-                navigate("/");
-              }
-            }}
-          />
-        ) : (
-          (() => {
-            if (onOpenProjectModal) {
-              onOpenProjectModal();
-            } else {
-              modal?.showAlert?.("안내", "조사 선택 기능은 상위 화면 또는 전용 모달에서 제공됩니다.");
-            }
+      {isProjectModalOpen && ProjectSelectionModal && (
+        <ProjectSelectionModal
+          from={currentMode === "aiOpen" ? "ai_open" : (currentMode === "dataManagement" ? "data_management" : "data_status")}
+          onSelect={handleProjectSelect}
+          onClose={() => {
             setIsProjectModalOpen(false);
-            return null;
-          })()
-        )
+            const pnum = sessionStorage.getItem("projectnum");
+            if (!pnum) {
+              navigate("/");
+            }
+          }}
+        />
       )}
 
       {/* H-SRT 대시보드 리스트 팝업 */}
