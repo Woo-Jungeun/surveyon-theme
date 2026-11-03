@@ -264,7 +264,7 @@
 [data-theme="aiOpenAnalysis"] .k-grid-header,
 [data-theme="ai-open-analysis"] .k-grid-header {
     background-color: #f8fafc;
-    border-bottom: 2px solid var(--primary-border);
+    border-bottom: 1px solid var(--ds-border);
 }
 
 [data-theme="hsrt"] .k-grid-header .k-header,
