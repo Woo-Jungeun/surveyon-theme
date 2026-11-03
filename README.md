@@ -19,7 +19,7 @@
 ### 방법 A: 사내 Git을 통한 라이브러리 설치
 새 프로젝트의 `package.json`에 등록하거나 터미널에서 설치:
 ```bash
-npm install git+https://[사내Git주소]/surveyon-common.git
+npm install git+https://github.com/woojungeun97/surveyon-theme.git
 ```
 
 ### 방법 B: 로컬 폴더 직접 참조 (`package.json`)
