@@ -169,3 +169,40 @@ modal.showConfirm('확인', '계속 진행하시겠습니까?', {
   ]
 });
 ```
+
+---
+
+## 7. 대메뉴별 프로젝트 분리 개발 및 멀티서버 라우팅 규칙 (Multi-Server Routing & Custom Menu)
+
+설문온은 각 대메뉴(H-SRT, 데이터관리, AI오픈분석, 실사관리)를 개별 레포지토리/서버로 분리 개발한 뒤, **같은 도메인 아래에서 새 창(`window.open`)이 아닌 같은 창 URL 이동(`window.location.href`)**으로 연동합니다. AI는 라우팅 및 사이드바 메뉴 구성 시 다음 규칙을 준수해야 합니다:
+
+### 7-1. 프로젝트별 좌측 사이드바 메뉴 커스텀 (`sidebarProps`)
+- `surveyon-common` 패키지의 원본 파일을 직접 수정하지 않고 해당 프로젝트의 좌측 메뉴를 변경할 때는 반드시 `App.jsx`에서 `<AppLayout>`의 `sidebarProps={{ brand, menuGroups }}`를 전달하십시오.
+```jsx
+const sidebarProps = useMemo(() => ({
+  brand: {
+    title: '실사관리',
+    onClick: () => navigate('/field_management/analysis/progress'),
+  },
+  menuGroups: [
+    {
+      label: '',
+      items: [
+        { label: '문항별집계', path: '/field_management/analysis/progress', icon: Grid },
+        { label: '쿼터관리', path: '/field_management/quota', icon: ClipboardList },
+        { label: '데이터 삭제(불량)', icon: Trash2, isPending: true },
+      ],
+    },
+  ],
+}), [navigate]);
+
+<Route element={<AppLayout service="fieldManagement" sidebarProps={sidebarProps} />}>
+```
+
+### 7-2. 같은 앱 내부 이동 vs 다른 대메뉴(서버) 이동 구분
+- **같은 대메뉴(현재 프로젝트) 내부 화면 간 이동**: React Router의 `navigate('/field_management/...')`를 사용하십시오.
+- **설문온 메인 홈(`/`)이나 다른 대메뉴(`/data_status`, `/data_management`, `/ai_open_analysis` 등)로 이동**: 새 창(`window.open`)을 띄우지 말고 반드시 **`window.location.href = '/경로'`**를 사용하여 같은 창(탭)에서 이동하십시오. (그래야 쿠키 `TOKEN`과 `sessionStorage`의 선택된 프로젝트 정보 `projectnum`, `merge_pn`이 그대로 유지됩니다.)
+- **주의**: `surveyon-common`의 `AppSidebar` 및 `Sidebar`에는 이미 홈 버튼(`/`), 로그아웃(`/login`), 타 대메뉴 스위처 클릭 시 `window.location.href`로 이동하는 로직이 내장되어 있으므로 이를 임의로 `navigate()`나 `window.open()`으로 변경하지 마십시오.
+
+### 7-3. 분리 프로젝트 멀티서버 연동 시 `vite.config.js` 설정
+- 메인 프로젝트와 경로 기반으로 연동할 때는 분리 프로젝트의 `vite.config.js`에 해당 대메뉴의 `base` 경로(예: `base: '/field_management/'`)를 설정하고, 로컬 연동 테스트 시 메인 프로젝트(`5173`)의 `vite.config.js` `server.proxy`에서 해당 경로(`^/field_management(?:/|$)`)를 분리 프로젝트 포트(`5174`)로 프록시하십시오.

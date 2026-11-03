@@ -8,12 +8,13 @@
 ## 📌 목차
 1. [프로젝트 초기 설정 (패키지 설치)](#1-프로젝트-초기-설정-패키지-설치)
 2. [필수 환경 설정 (라이센스, 폰트, 프록시)](#2-필수-환경-설정-라이센스-폰트-프록시)
-3. [엔트리포인트 템플릿 (`main.jsx` & `App.jsx`)](#3-엔트리포인트-템플릿-mainjsx--appjsx)
+3. [엔트리포인트 템플릿 (`main.jsx` & `App.jsx` & 메뉴 커스텀)](#3-엔트리포인트-템플릿-mainjsx--appjsx)
 4. [표준 화면 개발 템플릿 (`PageContainer` & Kendo Grid)](#4-표준-화면-개발-템플릿-pagecontainer--kendo-grid)
 5. [공통 버튼 규격 (`cmn-btn`)](#5-공통-버튼-규격-cmn-btn)
 6. [공통 API 통신 및 토큰 연동 (`api.get` / `api.post`)](#6-공통-api-통신-및-토큰-연동-apiget--apipost)
 7. [전역 모달 및 로딩 스피너 사용법](#7-전역-모달-및-로딩-스피너-사용법)
-8. [실전 트러블슈팅 및 FAQ](#8-실전-트러블슈팅-및-faq)
+8. [대메뉴별 화면 분리 개발 및 같은 창(URL) 연동 가이드](#8-대메뉴별-화면-분리-개발-및-같은-창url-연동-가이드)
+9. [실전 트러블슈팅 및 FAQ](#9-실전-트러블슈팅-및-faq)
 
 ---
 
@@ -179,16 +180,42 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 );
 ```
 
-### 2) `src/App.jsx`
-서비스 테마 키를 전달하여 사이드바와 레이아웃을 연결합니다.
+### 2) `src/App.jsx` (기본 사용 및 좌측 메뉴 커스텀)
+서비스 테마 키(`service`)를 전달하여 사이드바와 레이아웃을 연결합니다.  
+해당 프로젝트만의 좌측 메뉴 구성이나 로고 클릭 동작을 바꾸고 싶다면 `sidebarProps={{ brand, menuGroups }}`를 전달하여 기본 메뉴를 덮어쓸 수 있습니다.
 
 ```jsx
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { AppLayout } from 'surveyon-common';
+import { Grid, ClipboardList, Trash2 } from 'lucide-react';
 import MyScreenPage from './pages/MyScreenPage';
 
 function App() {
+  const navigate = useNavigate();
+
+  // (선택) 프로젝트별 좌측 사이드바 메뉴 커스텀
+  // 생략 시 surveyon-common에 내장된 해당 서비스의 기본 메뉴가 표시됩니다.
+  const sidebarProps = useMemo(
+    () => ({
+      brand: {
+        title: '실사관리',
+        onClick: () => navigate('/field_management/analysis/progress'),
+      },
+      menuGroups: [
+        {
+          label: '', // 그룹 소제목 (필요 시 입력)
+          items: [
+            { label: '문항별집계', path: '/field_management/analysis/progress', icon: Grid },
+            { label: '쿼터관리', path: '/field_management/quota', icon: ClipboardList },
+            { label: '데이터 삭제(불량)', icon: Trash2, isPending: true }, // isPending: true 시 '서비스 준비 중입니다' 알림 표시
+          ],
+        },
+      ],
+    }),
+    [navigate]
+  );
+
   return (
     <Routes>
       {/* 
@@ -198,9 +225,10 @@ function App() {
         - 'aiOpen'          : AI 오픈분석 (오렌지 테마)
         - 'fieldManagement' : 실사관리 (네이비 테마)
       */}
-      <Route element={<AppLayout service="fieldManagement" />}>
-        <Route path="/" element={<MyScreenPage />} />
-        <Route path="/field_management" element={<MyScreenPage />} />
+      <Route element={<AppLayout service="fieldManagement" sidebarProps={sidebarProps} />}>
+        <Route path="/" element={<Navigate to="/field_management/analysis/progress" replace />} />
+        <Route path="/field_management" element={<Navigate to="/field_management/analysis/progress" replace />} />
+        <Route path="/field_management/analysis/progress" element={<MyScreenPage />} />
       </Route>
     </Routes>
   );
@@ -397,7 +425,78 @@ function SampleComponent() {
 
 ---
 
-## 8. 실전 트러블슈팅 및 FAQ
+## 8. 대메뉴별 화면 분리 개발 및 같은 창(URL) 연동 가이드
+
+설문온은 각 대메뉴(H-SRT, 데이터관리, AI오픈분석, 실사관리 등)를 담당자별로 분리된 프로젝트로 개발한 뒤, **새 창(`window.open`)이 아니라 같은 창(같은 탭)에서 URL 이동(`window.location.href`)**으로 연결할 수 있도록 설계되어 있습니다.
+
+같은 도메인(또는 로컬 프록시) 아래에서 경로별로 분기하면 **로그인 토큰(`cookies.TOKEN`), `redux-persist` 상태, 선택한 프로젝트 정보(`sessionStorage.projectnum`, `merge_pn` 등)가 100% 그대로 공유**됩니다.
+
+---
+
+### 1) `surveyon-common`에 기본 내장된 자동 연동 동작
+분리된 프로젝트에서는 별도 작업 없이도 공통 사이드바가 자동으로 다음과 같이 동작합니다:
+- **🏠 좌측 상단 홈 아이콘 클릭 시**: `window.location.href = "/"`로 설문온 메인 홈 화면으로 이동합니다.
+- **☰ 좌측 상단 대메뉴 스위처 클릭 시**:
+  - 현재 프로젝트와 **같은 서비스** 클릭 시 → 내부 React Router `navigate()` 이동
+  - **다른 대메뉴 서비스** 클릭 시 → `window.location.href`로 해당 서비스 서버 URL로 같은 창 이동
+- **로그아웃 시**: 쿠키/세션 초기화 후 `window.location.href = "/login"` (고객 계정은 `"/cs"`)으로 이동합니다.
+
+---
+
+### 2) 로컬에서 메인 프로젝트(5173) + 분리 프로젝트(5174) 동시 연동 테스트 방법
+서버에 배포하지 않고도 내 PC 로컬에서 메인 프로젝트(`surveyon`, 5173 포트)와 신규 분리 프로젝트(예: 실사관리, 5174 포트)를 같은 창에서 바로 연동 테스트할 수 있습니다.
+
+#### ① 분리된 신규 프로젝트 (`5174` 포트) 설정 — `vite.config.js`
+자신이 담당하는 대메뉴 경로를 `base`로 지정하고 포트를 `5174`로 설정합니다:
+```javascript
+// 신규 분리 프로젝트의 vite.config.js
+export default defineConfig({
+  base: '/field_management/', // 담당 대메뉴 베이스 경로 ('/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
+  plugins: [react()],
+  server: {
+    port: 5174,
+    // ...기존 proxy 설정
+  }
+});
+```
+
+#### ② 메인 프로젝트 (`5173` 포트, `surveyon`) 설정
+1. **`surveyon/vite.config.js`**: `server.proxy` 맨 위에 해당 대메뉴 경로를 `5174` 포트로 프록시하도록 추가합니다.
+   ```javascript
+   "^/field_management(?:/|$)": {
+       target: "http://localhost:5174",
+       changeOrigin: true,
+       ws: true,
+   },
+   ```
+2. **`surveyon/src/services/homePage/MenuSection.jsx`**: 메인 홈 카드 클릭 시 React 내부 `navigate()` 대신 `window.location.href`로 이동하도록 변경합니다.
+   ```javascript
+   if (item.id === "field-management") {
+     window.location.href = targetPath;
+     return;
+   }
+   ```
+3. **`surveyon/src/components/common/sidebar/AppSidebar.jsx`**: `moduleItems`에서 해당 메뉴의 `onClick`을 `window.location.href`로 변경합니다.
+
+#### ③ 브라우저 테스트
+- 브라우저는 **`http://localhost:5173` 하나만** 엽니다.
+- 메인(`5173`)에서 로그인 및 조사 선택 후 카드를 클릭하면, 같은 창에서 `http://localhost:5173/field_management/...`로 이동하며 `5174` 프로젝트 화면이 렌더링됩니다.
+
+---
+
+### 3) 실서버(Nginx / IIS) 배포 시 경로 분기
+실서버 배포 시에는 각 프로젝트를 `base: '/field_management/'` 등으로 빌드(`npm run build`)한 뒤, 웹서버(Nginx 또는 IIS 하위 애플리케이션/URL Rewrite)에서 경로별로 분기합니다:
+```nginx
+location /                  { proxy_pass http://main-server; }
+location /data_status/      { proxy_pass http://hsrt-server; }
+location /data_management/  { proxy_pass http://datamgmt-server; }
+location /ai_open_analysis/ { proxy_pass http://aiopen-server; }
+location /field_management/ { proxy_pass http://fieldmgmt-server; }
+```
+
+---
+
+## 9. 실전 트러블슈팅 및 FAQ
 
 ### Q1. Kendo 배너(워터마크)가 화면에 계속 표시됩니다.
 - 프로젝트 루트에 `.env` 파일을 만들고 `TELERIK_LICENSE=...` 키가 올바르게 들어있는지 확인하세요.
