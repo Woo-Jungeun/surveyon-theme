@@ -91,9 +91,9 @@ import { store, persistor, ModalProvider, LoadingProvider } from 'surveyon-commo
 import kendoLanguage from 'surveyon-common/config/kendo/language.json';
 import App from './App';
 
-// 테마 및 폰트 CSS import
-import 'surveyon-common/assets/css/surveyon-theme.css';
+// Kendo 기본 스타일(all.css)을 먼저 로드한 뒤 surveyon-theme.css를 import합니다.
 import '@progress/kendo-theme-default/dist/all.css';
+import 'surveyon-common/assets/css/surveyon-theme.css';
 
 loadMessages(kendoLanguage, 'ko');
 const queryClient = new QueryClient();
