@@ -221,9 +221,38 @@ function App() {
 }
 ```
 
-### 사이드바 메뉴 수정/추가 규칙
-- 메뉴 목록이나 서브메뉴를 추가할 때는 `src/components/common/sidebar/AppSidebar.jsx`의 메뉴 정의 배열을 수정합니다.
-- 특정 서비스 전용 기능(예: 데이터관리의 기준일시 새로고침, 잔액 조회 등)을 작업할 때는 `if (service === 'dataManagement')` 와 같이 조건 분기하여 다른 서비스에 사이드이펙트가 없도록 격리합니다.
+### 사이드바 메뉴 커스터마이징 규칙 (`node_modules` 수정 금지)
+- 공통 패키지(`surveyon-common`) 설치 환경에서는 `node_modules` 내부의 `AppSidebar.jsx`를 직접 수정하지 않습니다.
+- 각 프로젝트의 `src/App.jsx`에서 `<AppLayout service="..." sidebarProps={{ brand, menuGroups }} />` 형태로 `sidebarProps`를 전달하여 해당 서비스의 좌측 메뉴와 로고 클릭 이동 경로를 오버라이드합니다:
+```jsx
+const sidebarProps = useMemo(() => ({
+  brand: {
+    title: '실사관리',
+    onClick: () => navigate('/field_management/main'),
+  },
+  menuGroups: [
+    {
+      label: '',
+      items: [
+        { label: '문항별집계', path: '/field_management/main', icon: Grid },
+        { label: '쿼터관리', icon: ClipboardList, isPending: true },
+      ],
+    },
+  ],
+}), [navigate]);
+
+<Route element={<AppLayout service="fieldManagement" sidebarProps={sidebarProps} />}>
+  <Route path="/" element={<Navigate to="/field_management/main" replace />} />
+  <Route path="/field_management" element={<Navigate to="/field_management/main" replace />} />
+  <Route path="/field_management/main" element={<MainPage />} />
+  <Route path="/field_management/*" element={<Navigate to="/field_management/main" replace />} />
+</Route>
+```
+- **서비스별 표준 베이스 경로 및 메인/사이드바(☰) 기본 진입 경로**:
+  - `hsrt` (H-SRT): 베이스 `/data_status` / 진입 경로 `/data_status`
+  - `dataManagement` (데이터관리): 베이스 `/data_management` / 진입 경로 `/data_management`, `/data_management/setting/map`
+  - `aiOpen` (AI오픈분석): 베이스 `/ai_open_analysis` / 진입 경로 `/ai_open_analysis`
+  - `fieldManagement` (실사관리): 베이스 `/field_management` / 진입 경로 `/field_management`, `/field_management/analysis/progress`
 
 ---
 
@@ -377,3 +406,8 @@ export default defineConfig({
 ### 3. 스크롤 시 드롭다운 닫기 구현 시 DOM 오염 주의
 - 팝업 컨테이너에 `style.display = 'none'`을 강제로 주입하면 다음 클릭 시 팝업이 다시 열리지 않는 버그가 생깁니다.
 - 브라우저 외부 클릭 이벤트(`mousedown`, `pointerdown`)와 `blur()`를 dispatch하여 Kendo가 자체적으로 정상 클린업 후 닫히도록 해야 합니다.
+
+### 4. 백엔드 통신 시 인증 토큰 자동 첨부 (`api` 모듈 사용)
+- `surveyon-common`의 `api` 모듈(`api.get`, `api.post`, `api.file`)을 사용하면 브라우저 쿠키의 `TOKEN`, `X-Auth-Token` 및 `X-User-Id`가 자동으로 첨부됩니다.
+- 개별 화면에서 매번 Axios 인스턴스를 새로 생성하거나 토큰 헤더를 수동으로 심지 마세요.
+
