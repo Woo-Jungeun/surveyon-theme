@@ -13,6 +13,37 @@
     transition: width 0.3s ease;
     box-shadow: 1px 0 6px rgba(0, 0, 0, 0.02);
     user-select: none;
+    font-family: 'SpoqaHanSansNeo', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.56px;
+    box-sizing: border-box;
+}
+
+.common-sidebar *,
+.common-sidebar *::before,
+.common-sidebar *::after {
+    box-sizing: border-box;
+}
+
+.common-sidebar button {
+    font-family: 'SpoqaHanSansNeo', 'NotoSans', sans-serif;
+    line-height: inherit;
+    letter-spacing: -0.56px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+
+.common-sidebar ul,
+.common-sidebar li,
+.common-sidebar p {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.5;
+    letter-spacing: -0.56px;
 }
 
 .common-sidebar.blue {
