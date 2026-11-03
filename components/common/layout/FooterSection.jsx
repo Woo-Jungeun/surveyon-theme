@@ -20,3 +20,4 @@ const FooterSection = ({ id = "app-footer", className = "", style }) => {
 };
 
 export default FooterSection;
+
