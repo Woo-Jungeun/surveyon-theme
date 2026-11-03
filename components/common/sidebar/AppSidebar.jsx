@@ -558,8 +558,16 @@ const AppSidebar = ({
   }, [isProjectModalOpen, ProjectSelectionModal, onOpenProjectModal, modal]);
 
   // =========================================================
-  // [D] 공통 모듈 전환 스위처 메뉴 (대메뉴별 하이라이트)
+  // [D] 공통 모듈 전환 스위처 메뉴 (대메뉴별 하이라이트 & 멀티서버 URL 이동 지원)
   // =========================================================
+  const handleModuleNavigate = (targetMode, targetPath) => {
+    if (currentMode === targetMode) {
+      navigate(targetPath);
+    } else {
+      window.location.href = targetPath;
+    }
+  };
+
   const moduleItems = [
     { label: "설문제작", icon: <FileText size={16} />, path: "/project/pro_list", isDisabled: true },
     {
@@ -567,28 +575,28 @@ const AppSidebar = ({
       icon: <Grid size={16} />,
       path: "/data_status",
       highlight: currentMode === "hsrt",
-      onClick: () => { navigate("/data_status"); }
+      onClick: () => handleModuleNavigate("hsrt", "/data_status")
     },
     {
       label: "데이터관리",
       icon: <Database size={16} />,
       path: "/data_management/setting/map",
       highlight: currentMode === "dataManagement",
-      onClick: () => { navigate("/data_management/setting/map"); }
+      onClick: () => handleModuleNavigate("dataManagement", "/data_management/setting/map")
     },
     {
       label: "AI오픈분석",
       icon: <BrainCircuit size={16} />,
       path: "/ai_open_analysis",
       highlight: currentMode === "aiOpen",
-      onClick: () => { navigate("/ai_open_analysis"); }
+      onClick: () => handleModuleNavigate("aiOpen", "/ai_open_analysis")
     },
     {
       label: "실사관리",
       icon: <ClipboardList size={16} />,
       path: "/field_management/analysis/progress",
       highlight: currentMode === "fieldManagement",
-      onClick: () => { navigate("/field_management/analysis/progress"); }
+      onClick: () => handleModuleNavigate("fieldManagement", "/field_management/analysis/progress")
     },
     { label: "응답자관리", icon: <Users size={16} />, path: "/project", isDisabled: true },
   ];
@@ -1042,7 +1050,7 @@ const AppSidebar = ({
             setIsProjectModalOpen(false);
             const pnum = sessionStorage.getItem("projectnum");
             if (!pnum) {
-              navigate("/");
+              window.location.href = "/";
             }
           }}
         />

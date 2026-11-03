@@ -198,7 +198,7 @@ const Sidebar = ({
                                 removeCookie("TOKEN", { path: "/" });
                                 sessionStorage.clear();
                                 localStorage.removeItem("hsrtCustomerState");
-                                navigate(isCustomer ? "/cs" : "/login");
+                                window.location.href = isCustomer ? "/cs" : "/login";
                             } else {
                                 modal.showAlert("알림", "로그아웃 실패");
                             }
@@ -213,15 +213,7 @@ const Sidebar = ({
     };
 
     const onHomeClick = () => {
-        // sessionStorage.setItem("projectnum", "");
-        // sessionStorage.setItem("projectname", "");
-        // sessionStorage.setItem("servername", "");
-        // sessionStorage.setItem("projectpof", "");
-        // sessionStorage.setItem("merge_pn", "");
-        // sessionStorage.setItem("merge_pn_text", "");
-        // sessionStorage.setItem("pageId", "");
-        // sessionStorage.setItem("pagetitle", "");
-        navigate("/");
+        window.location.href = "/";
     };
 
     const onBrandClick = () => {
