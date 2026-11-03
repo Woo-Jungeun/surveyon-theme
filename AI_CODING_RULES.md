@@ -169,7 +169,7 @@ import { PageContainer } from 'surveyon-common';
 
 ### 3-1. Kendo React Grid 필수 사용 규격
 - 목록, 데이터 조회, 표 형태의 UI를 구현할 때는 일반 HTML `<table>`이나 외부 테이블 라이브러리를 사용하지 말고 **반드시 `@progress/kendo-react-grid`의 `<Grid>`, `<GridColumn>`** (또는 `surveyon-common`에서 제공하는 `KendoGrid`, `KendoGridV2`, `ExcelColumnMenu`, `GridDataCount`)을 사용하십시오.
-- `surveyon-theme.css`(`kendo_custom.css` 포함)가 로드되어 있으므로, `<Grid>` 사용 시 대메뉴별 테마 색상(행 호버, 체크박스/행 선택 하이라이트, 헤더 스타일)이 자동으로 적용됩니다.
+- `surveyon-theme.css`(`kendo_custom.css` 포함)가 로드되어 있으므로, `<Grid>` 및 `<GridDataCount>` 사용 시 대메뉴별 테마 색상(행 호버, 행 선택 `.k-selected`, 체크박스 `:checked` / 부분선택 `:indeterminate`, 정렬 화살표 `.k-sort-icon`, 건수 숫자 `.grid-data-count__number`)이 자동으로 `var(--primary-color)`에 연동됩니다. (임의로 주황색/다홍색 등을 하드코딩하지 마십시오.)
 - 그리드를 감싸는 컨테이너와 `<Grid>`에는 반드시 `style={{ height: '100%' }}`를 부여하여 `<PageContainer>` 내부 영역에 꽉 차고 그리드 내부 스크롤이 동작하도록 구성하십시오.
 
 ---
