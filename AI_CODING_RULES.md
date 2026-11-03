@@ -1,7 +1,18 @@
 # 🤖 설문온(SulmunOn) AI 코딩 에이전트 지침서 (AI Coding Rules)
 
 > **이 문서는 Antigravity, Cursor, Copilot, Claude 등 AI 코딩 어시스턴트가 설문온 프론트엔드 코드를 작성하거나 리팩토링할 때 반드시 준수해야 하는 엄격한 제약조건(Strict Constraints)과 표준 규격입니다.**  
-> AI는 설문온 코드를 생성할 때 아래 규칙을 100% 준수해야 합니다.
+> AI는 코드 작성 전 **`DEVELOPER_QUICK_START.md` (1순위: 세팅 및 코드 템플릿) → `AI_CODING_RULES.md` (2순위: 본 문서의 필수 제약조건) → `THEME_DEVELOPMENT_GUIDE.md` (3순위: 크롤링 ID 상세표 및 배포 아키텍처)** 순서로 숙지하고 아래 규칙을 100% 준수해야 합니다.
+
+---
+
+## 📌 목차 (작업 흐름 순서)
+1. [프로젝트 초기 구성 규칙 (React 18, Vite ESM, 라이센스, 폰트)](#1-프로젝트-초기-구성-규칙-project-setup-constraints)
+2. [테마 및 색상 시스템 규칙 (Hex 금지 & CSS 변수)](#2-테마-및-색상-시스템-규칙-color-constraints)
+3. [화면 레이아웃, 크롤링 ID 및 Kendo Grid 필수 규칙](#3-화면-레이아웃-및-크롤링-id-규칙-layout--id-standards)
+4. [공통 버튼 규격 (`cmn-btn`)](#4-공통-버튼-규격-cmn-btn)
+5. [공통 API 통신 및 응답 규격 (`api`, `resultjson`)](#5-공통-api-통신-및-응답-규격-api-resultjson)
+6. [전역 모달 & 로딩 스피너 규칙 (무한루프 방지 필수)](#6-전역-모달--로딩-스피너-규칙-무한루프-방지-필수)
+7. [서비스별 분리 개발 및 라우팅/사이드바 메뉴 규칙 (`sidebarProps`)](#7-서비스별-분리-개발-및-라우팅-규칙-service-routing--custom-menu)
 
 ---
 
