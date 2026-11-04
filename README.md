@@ -16,24 +16,22 @@
 
 ## 1. 설치 및 패키지 설정
 
-### 방법 A: 사내 Git을 통한 라이브러리 설치
-새 프로젝트의 `package.json`에 등록하거나 터미널에서 설치:
+### 1) 신규 프로젝트 생성 시 React 18 고정 (필수)
+최신 Vite는 React 19를 기본 설치하므로, 반드시 React 18 버전으로 맞춰 설치합니다:
 ```bash
-npm install git+https://github.com/woojungeun97/surveyon-theme.git
+npm install react@^18.2.0 react-dom@^18.2.0
 ```
 
-### 방법 B: 로컬 폴더 직접 참조 (`package.json`)
-```json
-"dependencies": {
-  "surveyon-common": "file:../surveyon-common"
-}
+### 2) 사내 Git을 통한 공통 라이브러리 설치
+```bash
+npm install git+https://github.com/woojungeun97/surveyon-theme.git
 ```
 
 ---
 
 ## 2. Kendo UI 라이선스 활성화
-1. 본 패키지의 `telerik-license.txt` 파일을 프로젝트 최상위 루트로 복사합니다.
-2. 터미널에서 라이선스 활성화 명령 실행:
+1. 프로젝트 최상위 루트에 `.env` 파일을 생성하고 `TELERIK_LICENSE=...` 키를 등록합니다 (상세 키는 `DEVELOPER_QUICK_START.md` 참고).
+2. 터미널에서 라이선스 활성화 명령 실행 후 개발 서버 재시작:
    ```bash
    npx kendo-ui-license activate
    ```
@@ -41,19 +39,35 @@ npm install git+https://github.com/woojungeun97/surveyon-theme.git
 ---
 
 ## 3. Vite 환경 설정 (`vite.config.js`)
-로컬 개발 시 백엔드 API와의 CORS 문제 방지 및 `@/` 경로 별칭을 적용합니다:
+ESM 경로 별칭(`@`), React 훅 중복 방지(`dedupe`), `surveyon-common` 사전 번들 제외 및 CJS 하위 패키지 포함(`optimizeDeps`), 백엔드 CORS 프록시를 설정합니다:
 
 ```javascript
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
+import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
+  base: '/field_management/', // 담당 서비스 표준 베이스 경로 ('/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-    }
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+    dedupe: ['react', 'react-dom', 'react-router-dom', 'react-redux'],
+  },
+  optimizeDeps: {
+    exclude: ['surveyon-common'],
+    include: [
+      'prop-types',
+      'crypto-js',
+      'moment',
+      'html2canvas',
+      'axios',
+      'react-cookie',
+      'redux',
+      'redux-persist',
+      '@reduxjs/toolkit',
+    ],
   },
   server: {
     port: 5173,
@@ -67,6 +81,11 @@ export default defineConfig({
         target: 'https://stest.hrc.kr',
         changeOrigin: true,
         secure: false,
+      },
+      '/api': {
+        target: 'https://hpropublic.hrcglobal.com',
+        changeOrigin: true,
+        secure: true,
       }
     }
   }
@@ -79,6 +98,7 @@ export default defineConfig({
 
 ### 1) `main.jsx`
 ```jsx
+import '@progress/kendo-licensing';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
@@ -186,5 +206,7 @@ export default MyScreenPage;
 
 ---
 
-## 6. 상세 종합 가이드 문서
-더 자세한 4대 테마 색상 변수, 레이아웃 ID 규격, Kendo 세부 설정은 본 패키지에 포함된 **`THEME_DEVELOPMENT_GUIDE.md`** 문서를 참고하세요!
+## 6. 상세 종합 가이드 문서 (읽는 순서)
+1. **`DEVELOPER_QUICK_START.md`**: 5분 프로젝트 초기 세팅, 화면/버튼/API/모달 실전 템플릿 및 FAQ
+2. **`AI_CODING_RULES.md`**: AI 코딩 에이전트(Cursor, Antigravity, Claude 등)용 필수 제약조건 지침서
+3. **`THEME_DEVELOPMENT_GUIDE.md`**: 4대 대메뉴 테마 변수, 크롤링 표준 ID 전체 명세, Nginx 멀티서버 배포 아키텍처 레퍼런스
