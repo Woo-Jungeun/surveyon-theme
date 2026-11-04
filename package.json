@@ -1,6 +1,6 @@
 {
   "name": "surveyon-common",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "설문온(SulmunOn) 공통 테마, 레이아웃, 사이드바, 전역 모달 및 코어 상태 패키지",
   "main": "index.js",
   "type": "module",
@@ -10,6 +10,7 @@
   "dependencies": {
     "@progress/kendo-data-query": "1.7.0",
     "@progress/kendo-drawing": "1.21.2",
+    "@progress/kendo-licensing": "^1.7.1",
     "@progress/kendo-react-buttons": "7.3.0",
     "@progress/kendo-react-charts": "7.3.0",
     "@progress/kendo-react-common": "7.3.0",
@@ -44,8 +45,5 @@
     "react-spinners": "^0.13.8",
     "redux": "^5.0.1",
     "redux-persist": "^6.0.0"
-  },
-  "devDependencies": {
-    "@progress/kendo-licensing": "^1.7.1"
   }
 }
