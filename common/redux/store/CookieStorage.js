@@ -6,9 +6,59 @@
  * 100% 동일 규격의 최신 ESM 쿠키 스토리지 클래스입니다.
  */
 
+const defaultBrowserCookies = {
+  get(key) {
+    if (typeof document === 'undefined') return undefined;
+    const pairs = document.cookie ? document.cookie.split('; ') : [];
+    for (let i = 0; i < pairs.length; i += 1) {
+      const idx = pairs[i].indexOf('=');
+      const rawKey = idx < 0 ? pairs[i] : pairs[i].slice(0, idx);
+      try {
+        if (decodeURIComponent(rawKey) === key) {
+          const rawVal = idx < 0 ? '' : pairs[i].slice(idx + 1);
+          return decodeURIComponent(rawVal);
+        }
+      } catch {
+        // ignore malformed cookie key
+      }
+    }
+    return undefined;
+  },
+  set(key, value, options = {}) {
+    if (typeof document === 'undefined') return;
+    const encodedKey = key
+      .replace(/[^#$&+\^`|]/g, encodeURIComponent)
+      .replace(/\(/g, '%28')
+      .replace(/\)/g, '%29');
+    const encodedVal = String(value).replace(/[^!#$&-+\--:<-\[\]-~]/g, encodeURIComponent);
+    let expires = options.expires;
+    if (value === undefined) {
+      expires = new Date(0);
+    } else if (typeof expires === 'number') {
+      expires = expires === Infinity
+        ? new Date('Fri, 31 Dec 9999 23:59:59 UTC')
+        : new Date(Date.now() + expires * 1000);
+    } else if (typeof expires === 'string') {
+      expires = new Date(expires);
+    }
+    const path = options.path || '/';
+    let cookieStr = `${encodedKey}=${encodedVal}`;
+    if (path) cookieStr += `;path=${path}`;
+    if (options.domain) cookieStr += `;domain=${options.domain}`;
+    if (expires instanceof Date && !isNaN(expires.getTime())) {
+      cookieStr += `;expires=${expires.toUTCString()}`;
+    }
+    if (options.secure) cookieStr += ';secure';
+    document.cookie = cookieStr;
+  },
+  expire(key, options = {}) {
+    this.set(key, undefined, options);
+  },
+};
+
 export class CookieStorage {
-  constructor(cookies, options = {}) {
-    this.cookies = cookies;
+  constructor(cookies = defaultBrowserCookies, options = {}) {
+    this.cookies = cookies || defaultBrowserCookies;
     this.keyPrefix = options.keyPrefix || '';
     this.indexKey = options.indexKey || 'reduxPersistIndex';
     this.expiration = options.expiration || {};
