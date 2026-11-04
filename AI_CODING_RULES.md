@@ -55,7 +55,18 @@ AI가 설문온 신규 프로젝트 또는 화면을 구성할 때 반드시 다
        dedupe: ['react', 'react-dom', 'react-router-dom', 'react-redux'],
      },
      optimizeDeps: {
-       include: ['prop-types', 'crypto-js', 'moment', 'html2canvas'],
+       exclude: ['surveyon-common'],
+       include: [
+         'prop-types',
+         'crypto-js',
+         'moment',
+         'html2canvas',
+         'axios',
+         'react-cookie',
+         'redux',
+         'redux-persist',
+         '@reduxjs/toolkit',
+       ],
      },
      server: {
        port: 5173,

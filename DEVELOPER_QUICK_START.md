@@ -90,7 +90,18 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'react-router-dom', 'react-redux'],
   },
   optimizeDeps: {
-    include: ['prop-types', 'crypto-js', 'moment', 'html2canvas'],
+    exclude: ['surveyon-common'],
+    include: [
+      'prop-types',
+      'crypto-js',
+      'moment',
+      'html2canvas',
+      'axios',
+      'react-cookie',
+      'redux',
+      'redux-persist',
+      '@reduxjs/toolkit',
+    ],
   },
   server: {
     port: 5173,
