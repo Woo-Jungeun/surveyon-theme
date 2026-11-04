@@ -1,0 +1,210 @@
+/* PageListPopup.css */
+/* Grid Row Cursor Pointer */
+.pl-content-wrapper .k-grid tbody tr {
+    cursor: pointer !important;
+}
+
+.pl-content-wrapper .k-grid tbody tr:hover {
+    background-color: var(--srt-primary-50, #f0f4ff) !important;
+}
+
+.pl-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.pl-modal-container {
+    width: 80%;
+    max-width: 1200px;
+    height: 80vh;
+    min-height: 280px;
+    max-height: calc(100vh - 32px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    /* transition: all 0.3s ease; */
+}
+
+.pl-modal-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pl-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    flex: 1;
+}
+
+.pl-header-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+.pl-header-icon {
+    color: var(--srt-primary-600, #1472ff);
+}
+
+.pl-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pl-action-btn:hover {
+    background: #f3f4f6;
+    border-color: #ccc;
+}
+
+.pl-action-btn.primary {
+    background: var(--srt-primary-500, #3b82f6);
+    border-color: var(--srt-primary-500, #3b82f6);
+    color: var(--srt-on-primary, #fff);
+}
+
+.pl-action-btn.primary:hover {
+    background: var(--srt-primary-600, #2563eb);
+    border-color: var(--srt-primary-600, #2563eb);
+}
+
+.pl-edit-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--srt-primary-600, #1472ff);
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+    background: var(--srt-primary-25, #f0f4ff);
+    box-sizing: border-box;
+}
+
+.pl-edit-input:focus {
+    box-shadow: 0 0 0 2px var(--srt-primary-200, rgba(20, 114, 255, 0.2));
+}
+
+.pl-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.pl-close-btn:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.pl-modal-content {
+    flex: 1;
+    background: #fbfbfc;
+    padding: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.pl-content-wrapper {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    min-height: 0;
+}
+
+/* Kendo Grid overrides for popup context */
+.pl-content-wrapper .cmn_grid {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.pl-content-wrapper .k-grid {
+    flex: 1;
+    height: 100% !important;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: none;
+}
+
+.pl-content-wrapper .k-grid-aria-root {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.pl-content-wrapper .k-grid-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.pl-content-wrapper .k-grid-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto !important;
+}
+
+@media (max-height: 700px) {
+    .pl-modal-container {
+        height: 92vh;
+    }
+    .pl-modal-content {
+        padding: 12px 16px;
+    }
+    .pl-modal-header {
+        height: 48px;
+        padding: 0 16px;
+    }
+}

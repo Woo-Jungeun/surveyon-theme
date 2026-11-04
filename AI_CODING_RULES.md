@@ -62,6 +62,7 @@ AI가 설문온 신규 프로젝트 또는 화면을 구성할 때 반드시 다
        proxy: {
          '^/APIs': { target: 'https://stest.hrc.kr', changeOrigin: true, secure: false },
          '^/o': { target: 'https://stest.hrc.kr', changeOrigin: true, secure: false },
+         '/api': { target: 'https://hpropublic.hrcglobal.com', changeOrigin: true, secure: true },
        },
      },
    });

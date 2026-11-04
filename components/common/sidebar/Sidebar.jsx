@@ -8,6 +8,7 @@ import { useCookies } from "react-cookie";
 import { modalContext } from "../Modal.jsx";
 import { persistor } from "../../../common/redux/store/StorePersist.jsx";
 import { LoginApi } from "../../../common/queries/LoginApi.js";
+import DefaultProPermissionModal from "./modals/ProPermissionModal.jsx";
 import "./Sidebar.css";
 
 /**
@@ -31,8 +32,8 @@ const Sidebar = ({
     extraActions,
     bottomActions,
     pageInfo,
-    PermissionModal,
-    onOpenPermissionModal,
+    PermissionModal = DefaultProPermissionModal,
+    onOpenPermissionModal = DefaultProPermissionModal,
     ...rest
 }) => {
     const navigate = useNavigate();

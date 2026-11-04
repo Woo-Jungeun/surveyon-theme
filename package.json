@@ -1,6 +1,6 @@
 {
   "name": "surveyon-common",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "설문온(SulmunOn) 공통 테마, 레이아웃, 사이드바, 전역 모달 및 코어 상태 패키지",
   "main": "index.js",
   "type": "module",
@@ -33,6 +33,7 @@
     "cldr-numbers-full": "^45.0.0",
     "cookies-js": "^1.2.3",
     "crypto-js": "^4.2.0",
+    "html2canvas": "^1.4.1",
     "lucide-react": "^0.554.0",
     "moment": "^2.30.1",
     "react": "^18.2.0",

@@ -105,6 +105,12 @@ export default defineConfig({
         target: 'https://stest.hrc.kr',
         changeOrigin: true,
         secure: false,
+      },
+      // 프로젝트 신규 등록(POF 조회)용 H-PRO API 프록시
+      '/api': {
+        target: 'https://hpropublic.hrcglobal.com',
+        changeOrigin: true,
+        secure: true,
       }
     }
   }

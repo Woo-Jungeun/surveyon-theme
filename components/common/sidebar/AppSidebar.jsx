@@ -12,6 +12,9 @@ import {
 import { modalContext } from "../Modal.jsx";
 import { loadingSpinnerContext } from "../LoadingSpinner.jsx";
 import { MenuBarApi } from "../../../common/queries/MenuBarApi.js";
+import DefaultProjectSelectionModal from "./modals/ProjectSelectionModal.jsx";
+import DefaultNewDataModal from "./modals/NewDataModal.jsx";
+import DefaultPageListPopup from "./modals/PageListPopup.jsx";
 import "../../../assets/css/aiCharge.css";
 import "../../../assets/css/MenuBar.css";
 
@@ -32,7 +35,7 @@ const AppSidebar = ({
   components = {},
   ...restSidebarProps
 }) => {
-  const { ProjectSelectionModal, NewDataModal, PageListPopup } = components;
+  const { ProjectSelectionModal = DefaultProjectSelectionModal, NewDataModal = DefaultNewDataModal, PageListPopup = DefaultPageListPopup } = components;
   const navigate = useNavigate();
   const location = useLocation();
   const modal = useContext(modalContext);
@@ -540,7 +543,7 @@ const AppSidebar = ({
 
   // 초기 진입 시 프로젝트 선택 팝업 오픈 (미선택 시)
   useEffect(() => {
-    if (!projectnum && ProjectSelectionModal) {
+    if (!projectnum && auth?.isLogin && ProjectSelectionModal) {
       setIsProjectModalOpen(true);
     }
   }, []);
@@ -1048,10 +1051,6 @@ const AppSidebar = ({
           onSelect={handleProjectSelect}
           onClose={() => {
             setIsProjectModalOpen(false);
-            const pnum = sessionStorage.getItem("projectnum");
-            if (!pnum) {
-              window.location.href = "/";
-            }
           }}
         />
       )}

@@ -10,9 +10,16 @@ export { default as PageContainer } from './components/common/layout/PageContain
 export { default as PageHeader } from './components/common/layout/PageHeader.jsx';
 export { default as PageFooter } from './components/common/layout/PageFooter.jsx';
 
-// 2. 통합 사이드바
+// 2. 통합 사이드바 & 프로젝트 선택/권한/대시보드 모달
 export { default as AppSidebar } from './components/common/sidebar/AppSidebar.jsx';
 export { default as Sidebar } from './components/common/sidebar/Sidebar.jsx';
+export { default as ProjectSelectionModal } from './components/common/sidebar/modals/ProjectSelectionModal.jsx';
+export { default as ProPermissionModal } from './components/common/sidebar/modals/ProPermissionModal.jsx';
+export { default as NewDataModal } from './components/common/sidebar/modals/NewDataModal.jsx';
+export { default as PageListPopup } from './components/common/sidebar/modals/PageListPopup.jsx';
+
+// 2-1. 설문온 AI 챗봇 어시스턴트 (AppLayout에 기본 내장)
+export { default as SurveyonAssistant, chatApi } from './components/assistant/index.js';
 
 // 3. 전역 모달 & 로딩 스피너 (Context & Provider)
 export { default as ModalProvider, modalContext } from './components/common/Modal.jsx';
@@ -28,6 +35,10 @@ export { default as api } from './common/queries/Api.js';
 export { apiAxios, setCookie, getCookie, deleteCookie } from './config/axios/Axios.jsx';
 export { MenuBarApi } from './common/queries/MenuBarApi.js';
 export { LoginApi } from './common/queries/LoginApi.js';
+export { MainListApi } from './common/queries/MainListApi.js';
+export { ProEnterApi } from './common/queries/ProEnterApi.js';
+export { ProPermissionApi } from './common/queries/ProPermissionApi.js';
+export { VariablePageApi } from './common/queries/VariablePageApi.js';
 
 // 6. 공통 유틸리티
 export { AES256 } from './common/utils/AES256.js';

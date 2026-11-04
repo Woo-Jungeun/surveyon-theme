@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import AppSidebar from '../sidebar/AppSidebar';
 import PageFooter from './PageFooter';
+import SurveyonAssistant from '../../assistant';
 import faviconSvg from '../../../assets/images/favicon.svg';
 import './PageLayout.css';
 
@@ -23,6 +24,7 @@ const AppLayout = ({
     service = 'hsrt',
     hideFooter = false,
     hideSidebar = false,
+    hideAssistant = false,
     sidebarProps = {},
     dataTheme,
     children,
@@ -89,6 +91,9 @@ const AppLayout = ({
                 {/* 3번 영역: 하단 공통 푸터 */}
                 {!hideFooter && <PageFooter id="app-footer" />}
             </section>
+
+            {/* 4번 영역: 우측 하단 설문온 AI 챗봇 어시스턴트 */}
+            {!hideAssistant && <SurveyonAssistant />}
         </div>
     );
 };
