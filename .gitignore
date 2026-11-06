@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+.env
+telerik-license.txt
+kendo-ui-license*.txt
