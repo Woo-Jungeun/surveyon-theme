@@ -38,6 +38,7 @@ const ProPermissionModal = ({ open, onClose }) => {
     const [sort, setSort] = useState([]);
     const [filter, setFilter] = useState(null);
     const [editingWorker, setEditingWorker] = useState(null);
+    const [workerDropdownKey, setWorkerDropdownKey] = useState(0);
 
     const initForm = () => ({
         pof: sessionStorage.getItem("projectpof") || "",
@@ -124,6 +125,8 @@ const ProPermissionModal = ({ open, onClose }) => {
     const handleCancelEdit = () => {
         setEditingWorker(null);
         setFormData(initForm());
+        setWorkerDropdownKey((prev) => prev + 1);
+        fetchUserList("");
     };
 
     const handleSubmit = async (e) => {
@@ -182,6 +185,8 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     await fetchData();
                                     setEditingWorker(null);
                                     setFormData(initForm());
+                                    setWorkerDropdownKey((prev) => prev + 1);
+                                    fetchUserList("");
                                 }
                             }
                         ],
@@ -216,6 +221,8 @@ const ProPermissionModal = ({ open, onClose }) => {
                                 click: async () => {
                                     await fetchData();
                                     setFormData(initForm());
+                                    setWorkerDropdownKey((prev) => prev + 1);
+                                    fetchUserList("");
                                 }
                             }
                         ],
@@ -407,6 +414,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                                 <div className="pp-form-field">
                                     <label className="pp-form-label">작업자 선택 <span className="pp-required">*</span></label>
                                     <DropDownList
+                                        key={workerDropdownKey}
                                         data={userOptions}
                                         textField="text"
                                         dataItemKey="value"
