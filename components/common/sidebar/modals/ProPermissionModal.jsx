@@ -330,7 +330,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                         {projectname && <span className="pp-modal-subtitle">— {projectname}</span>}
                     </div>
                     <div className="pp-modal-header-right">
-                        <div className="pp-delete-project-wrapper">
+                        {/* <div className="pp-delete-project-wrapper">
                             <button className="pp-btn-delete-project" onClick={handleDeleteProject}>
                                 <Trash2 size={14} />
                                 <span>프로젝트 삭제</span>
@@ -345,7 +345,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     삭제된 데이터는 복구할 수 없습니다.
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
                         <button className="pp-modal-close" onClick={onClose}>
                             <X size={20} />
                         </button>
