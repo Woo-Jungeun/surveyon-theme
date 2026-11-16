@@ -172,7 +172,8 @@ const ProPermissionModal = ({ open, onClose }) => {
 
                 const res = await proPermissionData.mutateAsync({ params: reqParams });
                 if (String(res?.success) === '777') {
-                    modal.showConfirm("알림", res?.message || "권한이 성공적으로 수정되었습니다.", {
+                    const msg = res?.output?.message || res?.resultjson?.message || (res?.message !== "정상 접속" ? res?.message : "") || "권한이 수정되었습니다.";
+                    modal.showConfirm("알림", msg, {
                         themeClass: "purple-theme",
                         btns: [
                             {
@@ -206,7 +207,8 @@ const ProPermissionModal = ({ open, onClose }) => {
 
                 const res = await proPermissionData.mutateAsync({ params: reqParams });
                 if (String(res?.success) === '777') {
-                    modal.showConfirm("알림", res?.message || "프로젝트 권한이 등록되었습니다.", {
+                    const msg = res?.output?.message || res?.resultjson?.message || (res?.message !== "정상 접속" ? res?.message : "") || "프로젝트 권한이 등록되었습니다.";
+                    modal.showConfirm("알림", msg, {
                         themeClass: "purple-theme",
                         btns: [
                             {
@@ -290,7 +292,8 @@ const ProPermissionModal = ({ open, onClose }) => {
                                 }
                             });
                             if (String(res?.success) === '777') {
-                                modal.showAlert("알림", res?.message || "권한이 성공적으로 삭제되었습니다.", { themeClass: "purple-theme" });
+                                const msg = res?.output?.message || res?.resultjson?.message || (res?.message !== "정상 접속" ? res?.message : "") || "권한이 성공적으로 삭제되었습니다.";
+                                modal.showAlert("알림", msg, { themeClass: "purple-theme" });
                                 if (editingWorker?.id === workerItem.id) {
                                     handleCancelEdit();
                                 }

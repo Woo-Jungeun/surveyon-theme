@@ -15,6 +15,10 @@ export function ProPermissionApi() {
             if (res && res.output !== undefined && res.resultjson === undefined) {
                 res.resultjson = res.output;
             }
+            const detailMsg = res?.output?.message || res?.resultjson?.message;
+            if (detailMsg && (!res.message || res.message === "정상 접속" || res.message === "성공")) {
+                res.message = detailMsg;
+            }
             return res;
         }
     );
