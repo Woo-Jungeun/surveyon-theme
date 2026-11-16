@@ -35,7 +35,7 @@ export { default as api } from './common/queries/Api.js';
 export { apiAxios, setCookie, getCookie, deleteCookie } from './config/axios/Axios.jsx';
 export { MenuBarApi } from './common/queries/MenuBarApi.js';
 export { LoginApi } from './common/queries/LoginApi.js';
-export { MainListApi } from './common/queries/MainListApi.js';
+export { MainListApi, logProjectEnter, logMenuEnter, resolveMenuCodeFromPath } from './common/queries/MainListApi.js';
 export { ProEnterApi } from './common/queries/ProEnterApi.js';
 export { ProPermissionApi } from './common/queries/ProPermissionApi.js';
 export { VariablePageApi } from './common/queries/VariablePageApi.js';

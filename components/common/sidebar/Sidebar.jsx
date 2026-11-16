@@ -34,7 +34,7 @@ const Sidebar = ({
     bottomActions,
     pageInfo,
     PermissionModal = DefaultProPermissionModal,
-    onOpenPermissionModal = DefaultProPermissionModal,
+    onOpenPermissionModal,
     ...rest
 }) => {
     const navigate = useNavigate();
