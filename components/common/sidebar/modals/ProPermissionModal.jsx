@@ -1,6 +1,6 @@
-import { useState, useContext, useEffect, useMemo } from "react";
+import { useState, useContext, useEffect, useMemo, cloneElement } from "react";
 import ReactDOM from "react-dom";
-import { X, Trash2, ShieldCheck, UserPlus, Edit3, Info } from "lucide-react";
+import { X, Trash2, ShieldCheck, UserPlus, Info } from "lucide-react";
 import { Input } from "@progress/kendo-react-inputs";
 import { DropDownList } from "@progress/kendo-react-dropdowns";
 import { DatePicker } from "@progress/kendo-react-dateinputs";
@@ -312,10 +312,27 @@ const ProPermissionModal = ({ open, onClose }) => {
         const filtered = gridData.filter(
             (item) => item.permission_gubun !== "H-SRT고객" && item.worker_name !== "H-SRT고객"
         );
-        return filtered.map((item, idx) => ({ ...item, no: idx + 1 }));
-    }, [gridData]);
+        return filtered.map((item, idx) => ({
+            ...item,
+            no: idx + 1,
+            selected: editingWorker ? editingWorker.id === item.id : false,
+        }));
+    }, [gridData, editingWorker]);
 
     const processedData = useMemo(() => process(numberedData, { sort, filter }), [numberedData, sort, filter]);
+
+    const rowRender = (trElement, props) => {
+        const isSelected = props.dataItem.selected;
+        const trProps = {
+            ...trElement.props,
+            className: `${trElement.props.className || ""} ${isSelected ? "k-selected" : ""}`.trim(),
+            style: {
+                ...(trElement.props.style || {}),
+                cursor: "pointer",
+            },
+        };
+        return cloneElement(trElement, trProps, trElement.props.children);
+    };
 
     if (!open) return null;
 
@@ -356,29 +373,9 @@ const ProPermissionModal = ({ open, onClose }) => {
                 <div className="pp-modal-body">
                     {/* Left: Form */}
                     <div className="pp-modal-left">
-                        <div className="pp-form-section-title" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                                {editingWorker ? <Edit3 size={14} /> : <UserPlus size={14} />}
-                                {editingWorker ? "권한 수정" : "권한 등록"}
-                            </span>
-                            {editingWorker && (
-                                <button
-                                    type="button"
-                                    onClick={handleCancelEdit}
-                                    style={{
-                                        fontSize: "11.5px",
-                                        fontWeight: 600,
-                                        color: "#64748b",
-                                        background: "#f1f5f9",
-                                        border: "1px solid #cbd5e1",
-                                        borderRadius: "5px",
-                                        padding: "2px 8px",
-                                        cursor: "pointer"
-                                    }}
-                                >
-                                    신규 등록으로 전환
-                                </button>
-                            )}
+                        <div className="pp-form-section-title">
+                            <UserPlus size={14} />
+                            {editingWorker ? "권한 수정" : "권한 등록"}
                         </div>
 
                         <form onSubmit={handleSubmit} className="pp-form">
@@ -398,17 +395,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                                 />
                             </div>
 
-                            {editingWorker ? (
-                                <div className="pp-form-field">
-                                    <label className="pp-form-label">대상 작업자</label>
-                                    <Input
-                                        className="k-input k-input-solid"
-                                        value={`${editingWorker.worker_name || ""} (${editingWorker.worker_id || ""})`}
-                                        disabled
-                                        style={{ background: "#f8fafc", color: "#64748b" }}
-                                    />
-                                </div>
-                            ) : ["고객(읽기)", "일반(읽기)"].includes(formData.permission_gubun) ? (
+                            {!editingWorker && ["고객(읽기)", "일반(읽기)"].includes(formData.permission_gubun) ? (
                                 <div className="pp-form-field">
                                     <label className="pp-form-label">고객명 <span className="pp-required">*</span></label>
                                     <Input className="k-input k-input-solid" value={formData.worker_name || ""} onChange={(e) => handleChange("worker_name", e.value)} disabled={loading} placeholder="고객명을 입력해 주세요" />
@@ -420,15 +407,22 @@ const ProPermissionModal = ({ open, onClose }) => {
                                         data={userOptions}
                                         textField="text"
                                         dataItemKey="value"
-                                        filterable
+                                        filterable={!editingWorker}
                                         onFilterChange={handleUserFilterChange}
                                         onChange={(e) => {
                                             const s = e.value;
                                             if (s) setFormData((prev) => ({ ...prev, worker_id: s.value, worker_name: s.name, worker_position: s.position }));
                                             else setFormData((prev) => ({ ...prev, worker_id: "", worker_name: "", worker_position: "" }));
                                         }}
-                                        value={userOptions.find((u) => u.value === formData.worker_id) || null}
-                                        disabled={loading}
+                                        value={
+                                            editingWorker
+                                                ? {
+                                                    text: `${editingWorker.worker_name || ""}(${editingWorker.worker_position || editingWorker.worker_id || ""})`,
+                                                    value: editingWorker.worker_id,
+                                                }
+                                                : userOptions.find((u) => u.value === formData.worker_id) || null
+                                        }
+                                        disabled={loading || Boolean(editingWorker)}
                                         placeholder="작업자를 선택해 주세요"
                                     />
                                 </div>
@@ -460,11 +454,34 @@ const ProPermissionModal = ({ open, onClose }) => {
                                 />
                             </div>
 
-                            <button type="submit" className="pp-btn-submit" disabled={loading}>
-                                {loading
-                                    ? (editingWorker ? "수정 중..." : "등록 중...")
-                                    : (editingWorker ? "권한 수정하기" : "권한 등록하기")}
-                            </button>
+                            {editingWorker ? (
+                                <div style={{ display: "flex", gap: "8px", marginTop: "6px" }}>
+                                    <button type="submit" className="pp-btn-submit" disabled={loading} style={{ flex: 2, margin: 0 }}>
+                                        {loading ? "수정 중..." : "권한 수정"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleCancelEdit}
+                                        style={{
+                                            flex: 1,
+                                            height: "40px",
+                                            borderRadius: "8px",
+                                            border: "1px solid #cbd5e1",
+                                            background: "#ffffff",
+                                            color: "#64748b",
+                                            fontSize: "13.5px",
+                                            fontWeight: 600,
+                                            cursor: "pointer"
+                                        }}
+                                    >
+                                        취소
+                                    </button>
+                                </div>
+                            ) : (
+                                <button type="submit" className="pp-btn-submit" disabled={loading}>
+                                    {loading ? "등록 중..." : "권한 등록하기"}
+                                </button>
+                            )}
                         </form>
                     </div>
 
@@ -480,6 +497,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     total: processedData.total,
                                     dataItemKey: "no",
                                     reorderable: true,
+                                    rowRender: rowRender,
                                     sortable: { mode: "multiple", allowUnsort: true },
                                     filterable: true,
                                     sortChange: ({ sort }) => setSort(sort ?? []),
@@ -494,9 +512,9 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     },
                                 }}
                             >
-                                <Column field="no" title="No" width="55px" filterable={false} />
-                                <Column field="worker_name" title="이름" width="95px" />
-                                <Column field="permission_gubun" title="권한" width="155px" />
+                                <Column field="no" title="No" width="60px" filterable={false} />
+                                <Column field="worker_name" title="이름" width="100px" />
+                                <Column field="permission_gubun" title="권한" width="160px" />
                                 <Column field="worker_id" title="ID" />
                                 <Column
                                     field="register_date"
@@ -533,38 +551,21 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     }}
                                 />
                                 <Column
-                                    title="관리"
-                                    width="110px"
+                                    title="삭제"
+                                    width="80px"
                                     filterable={false}
                                     cell={(props) => (
                                         <td style={{ textAlign: "center" }}>
-                                            <div style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                                <button
-                                                    type="button"
-                                                    className="pp-edit-btn"
-                                                    onClick={() => handleSelectWorkerForEdit(props.dataItem)}
-                                                    style={{
-                                                        height: "24px",
-                                                        fontSize: "12px",
-                                                        padding: "0 8px",
-                                                        borderRadius: "4px",
-                                                        background: "#f3f1ff",
-                                                        color: "#6d28d9",
-                                                        border: "1px solid #ddd6fe",
-                                                        fontWeight: 600,
-                                                        cursor: "pointer"
-                                                    }}
-                                                >
-                                                    수정
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="pp-del-btn"
-                                                    onClick={() => handleDeleteWorker(props.dataItem)}
-                                                >
-                                                    삭제
-                                                </button>
-                                            </div>
+                                            <button
+                                                type="button"
+                                                className="pp-del-btn"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleDeleteWorker(props.dataItem);
+                                                }}
+                                            >
+                                                삭제
+                                            </button>
                                         </td>
                                     )}
                                 />
