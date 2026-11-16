@@ -10,7 +10,13 @@ import api from "./Api.js";
 export function ProPermissionApi() {
 
     const proPermissionData = useMutation(
-        async (data) => await api.post(data?.params, "/pro_permission_api.aspx", "EX_API_BASE_URL")
+        async (data) => {
+            const res = await api.post(data?.params, "/Project", "API_BASE_URL_PROJECT");
+            if (res && res.output !== undefined && res.resultjson === undefined) {
+                res.resultjson = res.output;
+            }
+            return res;
+        }
     );
 
     const pagesMembersSet = useMutation(
