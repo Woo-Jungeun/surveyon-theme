@@ -68,7 +68,7 @@ const AppLayout = ({
             document.documentElement.style.removeProperty('--srt-brand-accent');
             try {
                 localStorage.removeItem('srtBrandTest');
-            } catch (e) {}
+            } catch (e) { }
         }
     }, [resolvedTheme]);
 

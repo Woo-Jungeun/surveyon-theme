@@ -8,6 +8,7 @@ import { useCookies } from "react-cookie";
 import { modalContext } from "../Modal.jsx";
 import { persistor } from "../../../common/redux/store/StorePersist.jsx";
 import { LoginApi } from "../../../common/queries/LoginApi.js";
+import { logMenuEnter } from "../../../common/queries/MainListApi.js";
 import DefaultProPermissionModal from "./modals/ProPermissionModal.jsx";
 import "./Sidebar.css";
 
@@ -120,7 +121,7 @@ const Sidebar = ({
                     if (s.src && s.src.includes('/assets/index-')) currentScriptUrl = s.src;
                 });
                 if (!currentScriptUrl) return;
-                
+
                 const basePath = currentScriptUrl.split('/assets/')[0] || '';
                 const res = await fetch(`${basePath}/index.html?_t=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' } });
                 const text = await res.text();
@@ -131,7 +132,7 @@ const Sidebar = ({
                         window.location.reload(); // 메뉴 이동 시에는 토스트 띄우지 않고 바로 새로고침
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
         };
         checkVersionAndReload();
     }, [location.pathname]);
@@ -612,7 +613,7 @@ const Sidebar = ({
                         {userOpen && (
                             <div className="user-dropdown">
                                 {!isHsrtCustomer && (
-                                    <button className="permission-btn" onClick={() => window.open("/manual", "manual", "width=1280,height=900,scrollbars=yes")}>
+                                    <button className="permission-btn" onClick={() => { logMenuEnter({ projectnum: sessionStorage.getItem("projectnum") || "", menu: "m", user: auth?.user?.userId || sessionStorage.getItem("userId") || "", force: true }); window.open("/manual", "manual", "width=1280,height=900,scrollbars=yes"); }}>
                                         <BookOpen size={16} />
                                         <span>매뉴얼</span>
                                     </button>

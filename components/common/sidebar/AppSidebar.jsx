@@ -12,6 +12,7 @@ import {
 import { modalContext } from "../Modal.jsx";
 import { loadingSpinnerContext } from "../LoadingSpinner.jsx";
 import { MenuBarApi } from "../../../common/queries/MenuBarApi.js";
+import { logMenuEnter } from "../../../common/queries/MainListApi.js";
 import DefaultProjectSelectionModal from "./modals/ProjectSelectionModal.jsx";
 import DefaultNewDataModal from "./modals/NewDataModal.jsx";
 import DefaultPageListPopup from "./modals/PageListPopup.jsx";
@@ -72,6 +73,22 @@ const AppSidebar = ({
   const [isNewDataModalOpen, setIsNewDataModalOpen] = useState(false);
   const [isPageListPopupOpen, setIsPageListPopupOpen] = useState(false);
   const [pageListData, setPageListData] = useState([]);
+
+  useEffect(() => {
+    const modeToMenuCode = {
+      hsrt: "s",
+      dataManagement: "d",
+      aiOpen: "o",
+      aiOpenAnalysis: "o",
+      fieldManagement: "a",
+      surveyCreation: "c",
+    };
+    const menuCode = modeToMenuCode[currentMode];
+    const userId = auth?.user?.userId || sessionStorage.getItem("userId") || "";
+    if (menuCode && userId && projectnum) {
+      logMenuEnter({ projectnum, menu: menuCode, user: userId });
+    }
+  }, [currentMode, projectnum, auth?.user?.userId]);
 
   // =========================================================
   // [A] H-SRT 전용 로직 (대시보드 선택, 최종시간, 새로고침 등)
@@ -564,6 +581,12 @@ const AppSidebar = ({
   // [D] 공통 모듈 전환 스위처 메뉴 (대메뉴별 하이라이트 & 멀티서버 URL 이동 지원)
   // =========================================================
   const handleModuleNavigate = (targetMode, targetPath) => {
+    const modeToMenuCode = { hsrt: "s", dataManagement: "d", aiOpen: "o", fieldManagement: "a", surveyCreation: "c" };
+    const menuCode = modeToMenuCode[targetMode];
+    const userId = auth?.user?.userId || sessionStorage.getItem("userId") || "";
+    if (menuCode && userId) {
+      logMenuEnter({ projectnum: sessionStorage.getItem("projectnum") || "", menu: menuCode, user: userId });
+    }
     if (currentMode === targetMode) {
       navigate(targetPath);
     } else {

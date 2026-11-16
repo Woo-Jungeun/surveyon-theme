@@ -4,7 +4,7 @@ import GridHeaderBtnPrimary from "./GridHeaderBtnPrimary.jsx";
 import GridData from "../../grid/GridData.jsx";
 import KendoGrid from "../../../kendo/KendoGrid.jsx";
 import { GridColumn as Column } from "@progress/kendo-react-grid";
-import { MainListApi } from "../../../../common/queries/MainListApi.js";
+import { MainListApi, logProjectEnter, logMenuEnter, resolveMenuCodeFromPath } from "../../../../common/queries/MainListApi.js";
 import { useSelector, useDispatch } from "react-redux";
 import { login } from "../../../../common/redux/action/AuthAction.jsx";
 import ExcelColumnMenu from '../../grid/ExcelColumnMenu.jsx';
@@ -554,6 +554,17 @@ const GridRenderer = (props) => {
                             pageSize: 50,
                             skip: gridSkip,
                             onPageChange: (e) => setGridSkip(e.page.skip),
+                            cellRender: (td, cellProps) => {
+                                if (!td || cellProps.rowType !== "data") return td;
+                                const field = cellProps.field;
+                                if (field === "topyn") return td;
+                                const rawVal = field && cellProps.dataItem ? cellProps.dataItem[field] : "";
+                                const fullText = rawVal !== null && rawVal !== undefined ? String(rawVal) : "";
+                                return React.cloneElement(td, {
+                                    ...td.props,
+                                    title: td.props?.title || fullText,
+                                });
+                            },
                         }}
                     >
                         {columns.filter(c => c.show !== false).map((c) => {
@@ -635,7 +646,7 @@ const MainList = ({ showHeader = true, onProjectSelect }) => {
     const [columns, setColumns] = useState(() =>
         [
             { field: "topyn", title: "고정", show: true, editable: false, width: "55px", allowHide: false },
-            { field: "no", title: "no", show: true, editable: false, width: "60px", allowHide: false },
+            { field: "no", title: "no", show: true, editable: false, width: "70px", allowHide: false },
             { field: "projectpof", title: "프로젝트\n번호", show: true, editable: false, width: "120px", allowHide: false },
             { field: "projectnum", title: "웹프로젝트\n번호", show: true, editable: false, width: "130px", allowHide: false },
             { field: "projectname", title: "프로젝트명", show: true, editable: false, allowHide: false },
@@ -685,6 +696,25 @@ const MainList = ({ showHeader = true, onProjectSelect }) => {
             sessionStorage.removeItem("pageId");
             sessionStorage.removeItem("silsaPageId");
             sessionStorage.removeItem("pagetitle");
+
+            // 1) 프로젝트 선택(진입) 접속 기록 (/APIs/p/Project/project_enter)
+            const currentUserId = auth?.user?.userId || sessionStorage.getItem("userId") || "";
+            logProjectEnter({
+                projectnum,
+                pof: projectpof || e.dataItem?.pof || "",
+                user: currentUserId,
+            });
+
+            // 2) 현재 진입/선택된 대상 메뉴 접속 기록 (/APIs/p/Project/menu_enter)
+            const targetMenuCode = resolveMenuCodeFromPath(location.pathname, from);
+            if (targetMenuCode) {
+                logMenuEnter({
+                    projectnum,
+                    menu: targetMenuCode,
+                    user: currentUserId,
+                    force: true,
+                });
+            }
         }
 
         if (onProjectSelect) {

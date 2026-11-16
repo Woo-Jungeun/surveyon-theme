@@ -11,90 +11,90 @@
 /* 행 호버 (Hover) - 연보라색 #F9F8FF 고정 */
 .ps-modal-container .k-grid tbody tr:hover,
 .ps-modal-container .k-grid tbody tr:hover td,
-.ps-modal-container .k-grid tbody tr:hover > .k-table-td,
+.ps-modal-container .k-grid tbody tr:hover>.k-table-td,
 .ps-modal-container .k-grid .k-grid-content tr:hover td,
-.ps-modal-container .k-grid .k-grid-content tr:hover > .k-table-td,
+.ps-modal-container .k-grid .k-grid-content tr:hover>.k-table-td,
 .ps-modal-container .k-grid .k-table-row:hover td,
-.ps-modal-container .k-grid .k-table-row:hover > .k-table-td,
+.ps-modal-container .k-grid .k-table-row:hover>.k-table-td,
 .ps-modal-container .k-grid tr:hover td,
-.ps-modal-container .k-grid tr:hover > td,
-.ps-modal-container .k-grid tr:hover > .k-table-td,
-.ps-modal-container .k-grid .k-table-tbody > .k-table-row:hover > td,
-.ps-modal-container .k-grid .k-table-tbody > .k-table-row:hover > .k-table-td,
+.ps-modal-container .k-grid tr:hover>td,
+.ps-modal-container .k-grid tr:hover>.k-table-td,
+.ps-modal-container .k-grid .k-table-tbody>.k-table-row:hover>td,
+.ps-modal-container .k-grid .k-table-tbody>.k-table-row:hover>.k-table-td,
 .ps-modal-container #grid_01 tr:hover,
 .ps-modal-container #grid_01 tr:hover td,
-.ps-modal-container #grid_01 tr:hover > td,
-.ps-modal-container #grid_01 tr:hover > .k-table-td,
+.ps-modal-container #grid_01 tr:hover>td,
+.ps-modal-container #grid_01 tr:hover>.k-table-td,
 .ps-modal-container #grid_01 .k-table-row:hover,
 .ps-modal-container #grid_01 .k-table-row:hover td,
-.ps-modal-container #grid_01 .k-table-row:hover > td,
-.ps-modal-container #grid_01 .k-table-row:hover > .k-table-td,
+.ps-modal-container #grid_01 .k-table-row:hover>td,
+.ps-modal-container #grid_01 .k-table-row:hover>.k-table-td,
 .ps-modal-content .k-grid tbody tr:hover,
 .ps-modal-content .k-grid tbody tr:hover td,
-.ps-modal-content .k-grid tbody tr:hover > .k-table-td,
+.ps-modal-content .k-grid tbody tr:hover>.k-table-td,
 .ps-modal-content .k-grid .k-grid-content tr:hover td,
-.ps-modal-content .k-grid .k-grid-content tr:hover > .k-table-td,
+.ps-modal-content .k-grid .k-grid-content tr:hover>.k-table-td,
 .ps-modal-content .k-grid .k-table-row:hover td,
-.ps-modal-content .k-grid .k-table-row:hover > .k-table-td,
+.ps-modal-content .k-grid .k-table-row:hover>.k-table-td,
 .ps-modal-content .k-grid tr:hover td,
-.ps-modal-content .k-grid tr:hover > td,
-.ps-modal-content .k-grid tr:hover > .k-table-td {
+.ps-modal-content .k-grid tr:hover>td,
+.ps-modal-content .k-grid tr:hover>.k-table-td {
     background-color: #F9F8FF !important;
     background: #F9F8FF !important;
 }
 
 /* 행 선택 (Selected / Highlight) - 보라색 #F3F1FF 고정 (프로젝트 선택 + 프로젝트 등록 탭 #grid_01 완전 포함) */
 .ps-modal-container .k-grid tr.k-selected,
-.ps-modal-container .k-grid tr.k-selected > td,
-.ps-modal-container .k-grid tr.k-selected > .k-table-td,
+.ps-modal-container .k-grid tr.k-selected>td,
+.ps-modal-container .k-grid tr.k-selected>.k-table-td,
 .ps-modal-container .k-grid tr.k-state-selected,
-.ps-modal-container .k-grid tr.k-state-selected > td,
-.ps-modal-container .k-grid tr.k-state-selected > .k-table-td,
+.ps-modal-container .k-grid tr.k-state-selected>td,
+.ps-modal-container .k-grid tr.k-state-selected>.k-table-td,
 .ps-modal-container .k-grid tr[aria-selected="true"],
-.ps-modal-container .k-grid tr[aria-selected="true"] > td,
-.ps-modal-container .k-grid tr[aria-selected="true"] > .k-table-td,
+.ps-modal-container .k-grid tr[aria-selected="true"]>td,
+.ps-modal-container .k-grid tr[aria-selected="true"]>.k-table-td,
 .ps-modal-container .k-grid .k-table-row.k-selected,
-.ps-modal-container .k-grid .k-table-row.k-selected > td,
-.ps-modal-container .k-grid .k-table-row.k-selected > .k-table-td,
+.ps-modal-container .k-grid .k-table-row.k-selected>td,
+.ps-modal-container .k-grid .k-table-row.k-selected>.k-table-td,
 .ps-modal-container .k-grid td.k-selected,
 .ps-modal-container .k-grid td.k-state-selected,
 .ps-modal-container .k-grid .k-table-td.k-selected,
 .ps-modal-container #grid_01 tr.k-selected,
-.ps-modal-container #grid_01 tr.k-selected > td,
-.ps-modal-container #grid_01 tr.k-selected > .k-table-td,
+.ps-modal-container #grid_01 tr.k-selected>td,
+.ps-modal-container #grid_01 tr.k-selected>.k-table-td,
 .ps-modal-container #grid_01 tr.k-state-selected,
-.ps-modal-container #grid_01 tr.k-state-selected > td,
-.ps-modal-container #grid_01 tr.k-state-selected > .k-table-td,
+.ps-modal-container #grid_01 tr.k-state-selected>td,
+.ps-modal-container #grid_01 tr.k-state-selected>.k-table-td,
 .ps-modal-container #grid_01 tr[aria-selected="true"],
-.ps-modal-container #grid_01 tr[aria-selected="true"] > td,
-.ps-modal-container #grid_01 tr[aria-selected="true"] > .k-table-td,
+.ps-modal-container #grid_01 tr[aria-selected="true"]>td,
+.ps-modal-container #grid_01 tr[aria-selected="true"]>.k-table-td,
 .ps-modal-container #grid_01 .k-table-row.k-selected,
-.ps-modal-container #grid_01 .k-table-row.k-selected > td,
-.ps-modal-container #grid_01 .k-table-row.k-selected > .k-table-td,
+.ps-modal-container #grid_01 .k-table-row.k-selected>td,
+.ps-modal-container #grid_01 .k-table-row.k-selected>.k-table-td,
 .ps-modal-container #grid_01 .k-table-tbody tr.k-selected,
-.ps-modal-container #grid_01 .k-table-tbody tr.k-selected > td,
-.ps-modal-container #grid_01 .k-table-tbody tr.k-selected > .k-table-td,
+.ps-modal-container #grid_01 .k-table-tbody tr.k-selected>td,
+.ps-modal-container #grid_01 .k-table-tbody tr.k-selected>.k-table-td,
 .ps-modal-container #grid_01 .k-table-tbody tr.k-table-row.k-selected,
-.ps-modal-container #grid_01 .k-table-tbody tr.k-table-row.k-selected > td,
-.ps-modal-container #grid_01 .k-table-tbody tr.k-table-row.k-selected > .k-table-td,
+.ps-modal-container #grid_01 .k-table-tbody tr.k-table-row.k-selected>td,
+.ps-modal-container #grid_01 .k-table-tbody tr.k-table-row.k-selected>.k-table-td,
 .ps-modal-container #grid_01 .k-table-tbody tr[aria-selected="true"],
-.ps-modal-container #grid_01 .k-table-tbody tr[aria-selected="true"] > td,
-.ps-modal-container #grid_01 .k-table-tbody tr[aria-selected="true"] > .k-table-td,
+.ps-modal-container #grid_01 .k-table-tbody tr[aria-selected="true"]>td,
+.ps-modal-container #grid_01 .k-table-tbody tr[aria-selected="true"]>.k-table-td,
 .ps-modal-container #grid_01 td.k-selected,
 .ps-modal-container #grid_01 td.k-state-selected,
 .ps-modal-container #grid_01 .k-table-td.k-selected,
 .ps-modal-content .k-grid tr.k-selected,
-.ps-modal-content .k-grid tr.k-selected > td,
-.ps-modal-content .k-grid tr.k-selected > .k-table-td,
+.ps-modal-content .k-grid tr.k-selected>td,
+.ps-modal-content .k-grid tr.k-selected>.k-table-td,
 .ps-modal-content .k-grid tr.k-state-selected,
-.ps-modal-content .k-grid tr.k-state-selected > td,
-.ps-modal-content .k-grid tr.k-state-selected > .k-table-td,
+.ps-modal-content .k-grid tr.k-state-selected>td,
+.ps-modal-content .k-grid tr.k-state-selected>.k-table-td,
 .ps-modal-content .k-grid tr[aria-selected="true"],
-.ps-modal-content .k-grid tr[aria-selected="true"] > td,
-.ps-modal-content .k-grid tr[aria-selected="true"] > .k-table-td,
+.ps-modal-content .k-grid tr[aria-selected="true"]>td,
+.ps-modal-content .k-grid tr[aria-selected="true"]>.k-table-td,
 .ps-modal-content .k-grid .k-table-row.k-selected,
-.ps-modal-content .k-grid .k-table-row.k-selected > td,
-.ps-modal-content .k-grid .k-table-row.k-selected > .k-table-td,
+.ps-modal-content .k-grid .k-table-row.k-selected>td,
+.ps-modal-content .k-grid .k-table-row.k-selected>.k-table-td,
 .ps-modal-content .k-grid td.k-selected,
 .ps-modal-content .k-grid td.k-state-selected,
 .ps-modal-content .k-grid .k-table-td.k-selected {
@@ -105,20 +105,20 @@
 
 /* 선택된 행에 마우스 호버 시에도 보라 톤 유지 */
 .ps-modal-container .k-grid tr.k-selected:hover,
-.ps-modal-container .k-grid tr.k-selected:hover > td,
-.ps-modal-container .k-grid tr.k-selected:hover > .k-table-td,
+.ps-modal-container .k-grid tr.k-selected:hover>td,
+.ps-modal-container .k-grid tr.k-selected:hover>.k-table-td,
 .ps-modal-container .k-grid .k-table-row.k-selected:hover,
-.ps-modal-container .k-grid .k-table-row.k-selected:hover > td,
-.ps-modal-container .k-grid .k-table-row.k-selected:hover > .k-table-td,
+.ps-modal-container .k-grid .k-table-row.k-selected:hover>td,
+.ps-modal-container .k-grid .k-table-row.k-selected:hover>.k-table-td,
 .ps-modal-container #grid_01 tr.k-selected:hover,
-.ps-modal-container #grid_01 tr.k-selected:hover > td,
-.ps-modal-container #grid_01 tr.k-selected:hover > .k-table-td,
+.ps-modal-container #grid_01 tr.k-selected:hover>td,
+.ps-modal-container #grid_01 tr.k-selected:hover>.k-table-td,
 .ps-modal-container #grid_01 .k-table-row.k-selected:hover,
-.ps-modal-container #grid_01 .k-table-row.k-selected:hover > td,
-.ps-modal-container #grid_01 .k-table-row.k-selected:hover > .k-table-td,
+.ps-modal-container #grid_01 .k-table-row.k-selected:hover>td,
+.ps-modal-container #grid_01 .k-table-row.k-selected:hover>.k-table-td,
 .ps-modal-content .k-grid tr.k-selected:hover,
-.ps-modal-content .k-grid tr.k-selected:hover > td,
-.ps-modal-content .k-grid tr.k-selected:hover > .k-table-td {
+.ps-modal-content .k-grid tr.k-selected:hover>td,
+.ps-modal-content .k-grid tr.k-selected:hover>.k-table-td {
     background-color: #EBE7FF !important;
     background: #EBE7FF !important;
     color: #1f2937 !important;
@@ -247,6 +247,7 @@
 /* Content */
 .ps-modal-content {
     flex: 1;
+    min-height: 0;
     background: #fbfbfc;
     padding: 24px;
     overflow: hidden;
@@ -257,6 +258,7 @@
 
 .ps-content-wrapper {
     flex: 1;
+    min-height: 0;
     width: 100%;
     height: 100%;
     display: flex;
@@ -273,9 +275,50 @@
     padding: 0 !important;
 }
 
+/* Ensure Kendo Grid inside modal content wrapper properly constrains height and scrolls */
+.ps-content-wrapper .cmn_gird_wrap,
+.ps-content-wrapper .cmn_grid {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ps-content-wrapper .k-grid {
+    flex: 1;
+    height: 100% !important;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ps-content-wrapper .k-grid-aria-root {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ps-content-wrapper .k-grid-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.ps-content-wrapper .k-grid-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto !important;
+}
+
 /* Sub Tabs for Project Registration */
 .ps-create-container {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -334,6 +377,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-height: 0;
     /* Ensure full height */
 }
 
@@ -502,12 +546,12 @@
 }
 
 /* ============ survey-loading-spinner 오버라이드 ============ */
-body:has(.ps-modal-overlay) .survey-loading-spinner::before,
-body:has(.ps-modal-overlay) .survey-loading-spinner::after {
+html body:has(.ps-modal-overlay) .survey-loading-spinner::before,
+html body:has(.ps-modal-overlay) .survey-loading-spinner::after {
     border-color: #5A4BFF !important;
 }
 
-body:has(.ps-modal-overlay) .survey-loading-spinner::after {
+html body:has(.ps-modal-overlay) .survey-loading-spinner::after {
     background:
         linear-gradient(#5A4BFF 0 0) 10px 15px / 40px 3px,
         linear-gradient(#5A4BFF 0 0) 10px 28px / 40px 3px,
@@ -516,7 +560,9 @@ body:has(.ps-modal-overlay) .survey-loading-spinner::after {
     background-repeat: no-repeat !important;
 }
 
-body:has(.ps-modal-overlay) .survey-loading-spinner .dot {
+html body:has(.ps-modal-overlay) .survey-loading-spinner .dot {
+    background-color: #5A4BFF !important;
+    box-shadow: 0 2px 8px rgba(90, 75, 255, 0.4) !important;
     background: #5A4BFF !important;
 }
 
@@ -588,11 +634,30 @@ body:has(.ps-modal-overlay) .k-popup,
 body:has(.ps-modal-overlay) .k-list-container,
 body:has(.ps-modal-overlay) .k-list-scroller,
 body:has(.ps-modal-overlay) .k-list,
+html body:has(.ps-modal-overlay) .k-animation-container .k-list-container,
+html body:has(.ps-modal-overlay) .k-animation-container .k-dropdownlist-popup,
+html body:has(.ps-modal-overlay) .k-animation-container .k-combobox-popup,
 body:has(.ps-modal-overlay) .k-popup.k-list-container {
     border-color: #7C3AED !important;
 }
 
 /* ExcelColumnMenu buttons / inputs inside global Popup (when modal is open) */
+.ps-modal-container .k-dropdownlist .k-input-button,
+.ps-modal-container .k-picker .k-input-button,
+.ps-modal-container .k-combobox .k-input-button,
+.ps-modal-container .k-dropdownlist .k-svg-icon,
+.ps-modal-container .k-picker .k-svg-icon,
+.ps-modal-container .k-combobox .k-svg-icon,
+.ps-modal-container .k-dropdownlist svg,
+.ps-modal-container .k-picker svg,
+.ps-modal-container .k-combobox svg,
+.ps-modal-container .k-dropdownlist svg path,
+.ps-modal-container .k-picker svg path,
+.ps-modal-container .k-combobox svg path {
+    color: #7C3AED !important;
+    fill: #7C3AED !important;
+}
+
 body:has(.ps-modal-overlay) .k-popup .k-button-solid-primary,
 body:has(.ps-modal-overlay) .k-animation-container .k-button-solid-primary {
     background-color: #7C3AED !important;
@@ -612,16 +677,40 @@ body:has(.ps-modal-overlay) .k-animation-container .k-input-solid {
     border-color: #7C3AED !important;
 }
 
+body:has(.ps-modal-overlay) .k-popup input.k-input:focus,
+body:has(.ps-modal-overlay) .k-popup input[type="text"]:focus,
+body:has(.ps-modal-overlay) .k-popup input[type="number"]:focus,
 body:has(.ps-modal-overlay) .k-popup .k-input:focus,
+body:has(.ps-modal-overlay) .k-popup .k-input.k-focus,
 body:has(.ps-modal-overlay) .k-popup .k-input-solid:focus,
+body:has(.ps-modal-overlay) .k-popup .k-input-solid.k-focus,
 body:has(.ps-modal-overlay) .k-popup .k-input:focus-within,
 body:has(.ps-modal-overlay) .k-popup .k-input-solid:focus-within,
+body:has(.ps-modal-overlay) .k-animation-container input.k-input:focus,
+body:has(.ps-modal-overlay) .k-animation-container input[type="text"]:focus,
+body:has(.ps-modal-overlay) .k-animation-container input[type="number"]:focus,
 body:has(.ps-modal-overlay) .k-animation-container .k-input:focus,
+body:has(.ps-modal-overlay) .k-animation-container .k-input.k-focus,
 body:has(.ps-modal-overlay) .k-animation-container .k-input-solid:focus,
+body:has(.ps-modal-overlay) .k-animation-container .k-input-solid.k-focus,
 body:has(.ps-modal-overlay) .k-animation-container .k-input:focus-within,
 body:has(.ps-modal-overlay) .k-animation-container .k-input-solid:focus-within {
     border-color: #7C3AED !important;
     box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2) !important;
+    outline: none !important;
+}
+
+/* Prevent inner Kendo input (.k-input-inner) inside popups/modals from showing blue/green/orange focus ring */
+.ps-modal-container .k-input-inner,
+.ps-modal-container .k-input-inner:focus,
+body:has(.ps-modal-overlay) .k-popup .k-input-inner,
+body:has(.ps-modal-overlay) .k-popup .k-input-inner:focus,
+body:has(.ps-modal-overlay) .k-animation-container .k-input-inner,
+body:has(.ps-modal-overlay) .k-animation-container .k-input-inner:focus {
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 /* Override Data Management theme leaking into inner inputs and causing green inner borders */

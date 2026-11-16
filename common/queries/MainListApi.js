@@ -9,6 +9,66 @@ import { loadingSpinnerContext } from "../../components/common/LoadingSpinner.js
  * @author jewoo
  * @since 2025-09-12<br />
  */
+export const resolveMenuCodeFromPath = (pathname = "", fromState = "") => {
+    const p = String(pathname || "");
+    if (p.startsWith("/survey_creation") || fromState === "survey_creation") return "c";
+    if (p.startsWith("/data_management") || fromState === "data_management") return "d";
+    if (p.startsWith("/data_status") || fromState === "data_status") return "s";
+    if (p.startsWith("/field_management") || fromState === "field_management") return "a";
+    if (p.startsWith("/ai_open_analysis") || p.startsWith("/project") || fromState === "ai_open") return "o";
+    if (p.startsWith("/board") || p.startsWith("/inquiry")) return "n";
+    if (p.startsWith("/manual") || p.startsWith("/excel_guide")) return "m";
+    return null;
+};
+
+export const logProjectEnter = async ({ projectnum, pof, user }) => {
+    if (!projectnum || !user) return null;
+    try {
+        return await api.post(
+            {
+                gb: "project_enter",
+                projectnum: String(projectnum),
+                pof: String(pof || ""),
+                user: String(user),
+            },
+            "/Project/project_enter",
+            "API_BASE_URL_PROJECT"
+        );
+    } catch (e) {
+        console.warn("[logProjectEnter] error:", e);
+        return null;
+    }
+};
+
+export const logMenuEnter = async ({ projectnum, menu, user, force = false }) => {
+    if (!menu || !user) return null;
+    const pn = String(projectnum ?? sessionStorage.getItem("projectnum") ?? "");
+    if (["c", "d", "s", "o", "a"].includes(menu) && !pn) return null;
+
+    const dedupKey = `${user}:${menu}:${pn}`;
+    if (!force && typeof window !== "undefined") {
+        const lastKey = sessionStorage.getItem("__lastMenuEnterKey");
+        if (lastKey === dedupKey) return null;
+        sessionStorage.setItem("__lastMenuEnterKey", dedupKey);
+    }
+
+    try {
+        return await api.post(
+            {
+                gb: "menu_enter",
+                projectnum: pn,
+                menu: String(menu),
+                user: String(user),
+            },
+            "/Project/menu_enter",
+            "API_BASE_URL_PROJECT"
+        );
+    } catch (e) {
+        console.warn("[logMenuEnter] error:", e);
+        return null;
+    }
+};
+
 export function MainListApi() {
 
     const loadingSpinner = useContext(loadingSpinnerContext);
@@ -36,7 +96,7 @@ export function MainListApi() {
                     const startRes = await api.post({
                         gb: "list_start",
                         user: user
-                    }, "/project", "API_BASE_URL_OPENAI");
+                    }, "/project", "API_BASE_URL_PROJECT");
 
                     if (String(startRes?.success) !== '777') {
                         throw new Error(startRes?.Message || "동기화 시작에 실패했습니다.");
@@ -52,7 +112,7 @@ export function MainListApi() {
                         gb: "list_progress",
                         jobid: jobId,
                         user: user
-                    }, "/project", "API_BASE_URL_OPENAI");
+                    }, "/project", "API_BASE_URL_PROJECT");
 
                     if (String(firstProgressRes?.success) !== '777') {
                         throw new Error(firstProgressRes?.Message || "동기화 상태 조회에 실패했습니다.");
@@ -84,7 +144,7 @@ export function MainListApi() {
                                     gb: "list_progress",
                                     jobid: jobId,
                                     user: user
-                                }, "/project", "API_BASE_URL_OPENAI");
+                                }, "/project", "API_BASE_URL_PROJECT");
 
                                 if (String(progressRes?.success) !== '777') {
                                     clearInterval(interval);
@@ -160,7 +220,7 @@ export function MainListApi() {
                     throw err;
                 }
             } else {
-                return await api.post(params, "/project", "API_BASE_URL_OPENAI");
+                return await api.post(params, "/project", "API_BASE_URL_PROJECT");
             }
         },
         {
@@ -185,12 +245,14 @@ export function MainListApi() {
                 user: user,
                 projectnum: projectnum,
                 topyn: topyn
-            }, "/project/top_toggle", "API_BASE_URL_OPENAI");
+            }, "/project/top_toggle", "API_BASE_URL_PROJECT");
         }
     );
 
     return {
         mainListData,
-        toggleProjectTop
+        toggleProjectTop,
+        enterProject: useMutation(async ({ projectnum, pof, user }) => await logProjectEnter({ projectnum, pof, user })),
+        enterMenu: useMutation(async ({ projectnum, menu, user, force }) => await logMenuEnter({ projectnum, menu, user, force }))
     };
 }
