@@ -187,7 +187,7 @@ import { PageContainer } from 'surveyon-common';
 - `surveyon-theme.css`(`kendo_custom.css` 포함)가 로드되어 있으므로, `<Grid>` 및 `<GridDataCount>` 사용 시 대메뉴별 테마 색상(행 호버, 행 선택 `.k-selected`, 체크박스 `:checked` / 부분선택 `:indeterminate`, 정렬 화살표 `.k-sort-icon`, 건수 숫자 `.grid-data-count__number`)이 자동으로 `var(--primary-color)`에 연동됩니다. (임의로 주황색/다홍색 등을 하드코딩하지 마십시오.)
 - 그리드를 감싸는 컨테이너와 `<Grid>`에는 반드시 `style={{ height: '100%' }}`를 부여하여 `<PageContainer>` 내부 영역에 꽉 차고 그리드 내부 스크롤이 동작하도록 구성하십시오.
 - **이미 `surveyon-common`에 내장되어 바로 import 가능한 공통 레이아웃·모달 및 API 훅**:
-  - 2차 세부메뉴 사이드바: **`SubSidebar`** (`<PageContainer subSidebar={<SubSidebar title="..." items={[...]} />}>` 형태로 전달 — 각 화면 개발자가 세부메뉴 배열만 정의하면 대메뉴 테마 색상, 접기/펼치기 `«`, 완료 체크 `status: 'done'` 디자인이 공통 적용되므로 임의의 2차 사이드바 CSS를 별도 작성하지 마십시오.)
+  - 2차 세부메뉴 사이드바: **`SubSidebar`** (`<PageContainer subSidebar={<SubSidebar preset="surveySetting" activeKey="quota" />}>` 또는 `items={[...]}` 전달 — 세부메뉴별로 담당자/IIS가 나뉘는 설문관리 등은 마스터 프리셋 `preset`을 사용해 추후 마스터가 URL을 일괄 연결할 수 있게 하고, 임의의 2차 사이드바 CSS를 별도 작성하지 마십시오.)
   - 차트 테마: `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES`
   - 모달/챗봇: `ProjectSelectionModal` (`<AppLayout>`에 기본 내장), `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` (`<AppLayout>`에 기본 내장)
   - 내장 API 훅: `MainListApi`, `ProEnterApi`, `ProPermissionApi`, `VariablePageApi`, `ChatApi`

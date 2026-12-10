@@ -458,7 +458,9 @@ export const MySummaryChart = ({ categories, values }) => {
 ```
 
 ### 4) 2차 세부메뉴 사이드바 코드 예시 (`SubSidebar`)
-화면 내부에 2차 좌측 세부메뉴 패널이 필요할 때는 직접 사이드바 CSS를 작성하지 않고 `<PageContainer subSidebar={<SubSidebar ... />}>`를 사용합니다. (`path` 기반 라우트 이동과 `activeKey`/`onSelect` 상태 전환 모두 지원)
+화면 내부에 2차 좌측 세부메뉴 패널이 필요할 때는 직접 사이드바 CSS를 작성하지 않고 `<PageContainer subSidebar={<SubSidebar ... />}>`를 사용합니다.
+- **세부메뉴별로도 담당자(IIS)가 나뉘는 경우**: `preset="surveySetting"` (`surveyCreate` | `surveySetting` | `surveyTest`)과 본인 메뉴 `activeKey`만 넘기면 되며, 추후 각 담당자의 배포 URL이 확정되면 테마 마스터가 `surveyon-theme.git`에서 일괄 URL을 연결합니다.
+- **본인 화면 전용 세부메뉴인 경우**: `items` 배열과 `activeKey`/`onSelect`(또는 `path`)를 자유롭게 전달합니다.
 
 ```jsx
 import React, { useState } from 'react';

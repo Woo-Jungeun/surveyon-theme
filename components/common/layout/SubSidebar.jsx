@@ -1,8 +1,68 @@
 import React, { useState, useContext } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ChevronsLeft, ChevronsRight, CheckCircle2, AlertCircle, Lock, Circle } from 'lucide-react';
+import {
+    ChevronsLeft,
+    ChevronsRight,
+    CheckCircle2,
+    AlertCircle,
+    Lock,
+    Circle,
+    FileCheck2,
+    GitFork,
+    FileText,
+    Image,
+    Users,
+    Table2,
+    Server,
+    QrCode,
+    Send,
+    Plug,
+    ListChecks,
+    Sparkles,
+    PlayCircle,
+    Sliders,
+} from 'lucide-react';
 import { modalContext } from '../Modal.jsx';
 import './PageLayout.css';
+
+/**
+ * [테마 마스터('우') 통합 관리 영역]
+ * 2차 세부메뉴별로도 담당자(독립 IIS/저장소)가 나뉘는 대메뉴를 위한 마스터 프리셋입니다.
+ * - 각 화면 개발자는 `<SubSidebar preset="surveySetting" activeKey="본인메뉴키" />` 로 공통 2차 메뉴를 바로 렌더링할 수 있고,
+ * - 추후 각 담당자의 배포 URL이 확정되면 테마 마스터가 아래 `path`에 URL만 등록·배포하면 전 담당자 화면에서 같은 창 이동이 자동 연결됩니다.
+ */
+export const SURVEYON_SUB_SIDEBAR_PRESETS = {
+    surveyCreate: {
+        title: '① 제작',
+        items: [
+            { key: 'design', label: '문항 제작', icon: ListChecks },
+            { key: 'logic', label: '로직 · 분기', icon: GitFork },
+            { key: 'ai-review', label: 'AI 검수', icon: Sparkles },
+        ],
+    },
+    surveySetting: {
+        title: '② 셋팅',
+        items: [
+            { key: 'overview', label: '셋팅 현황', icon: FileCheck2 },
+            { key: 'method', label: '조사방법 구성', icon: GitFork },
+            { key: 'notice', label: '안내문', icon: FileText },
+            { key: 'media', label: '미디어', icon: Image },
+            { key: 'respondent', label: '응답자 명단', icon: Users },
+            { key: 'quota', label: '쿼터표', icon: Table2 },
+            { key: 'server', label: '조사 서버', icon: Server },
+            { key: 'link-qr', label: '링크·QR', icon: QrCode },
+            { key: 'channel', label: '발송 채널', icon: Send },
+            { key: 'field-sync', label: '실사 연동', icon: Plug },
+        ],
+    },
+    surveyTest: {
+        title: '③ 테스트',
+        items: [
+            { key: 'simulation', label: '테스트 실행', icon: PlayCircle },
+            { key: 'verify-log', label: '검증 내역', icon: Sliders },
+        ],
+    },
+};
 
 function renderSubIcon(iconProp) {
     if (!iconProp) return null;
@@ -35,31 +95,20 @@ function renderStatusIndicator(status) {
 
 /**
  * 설문온 공통 2차 세부메뉴 사이드바 (SubSidebar)
- * - 각 화면 개발자가 본인 담당 세부메뉴(items / groups)만 배열로 넘기면
- *   설문온 5대 대메뉴 테마 색상(설문관리 #A24D66, 데이터관리 #16A34A, 실사관리 #1E3A8A 등)과
- *   접기/펼치기(« / »), 완료 체크 아이콘, 배지, 멀티 IIS 서버 간 자동 이동이 공통 디자인으로 적용됩니다.
- *
- * @param {string} [id="page-sub-sidebar"] - 크롤링/테스트용 고유 ID
- * @param {string|React.ReactNode} [title] - 상단 소제목 (예: "② 셋팅")
- * @param {Array} [items=[]] - 단일 메뉴 배열 [{ key, label, icon, path, status, badge, rightSlot, disabled, disabledMessage, onClick }]
- * @param {Array} [groups] - 그룹형 메뉴 배열 [{ key, label, items: [...] }] (지정 시 items 대신 그룹 단위로 렌더링)
- * @param {string} [activeKey] - 상태(탭) 기반 전환 시 현재 활성 메뉴 key
- * @param {Function} [onSelect] - 메뉴 클릭 콜백 (key, item, event) => void
- * @param {boolean} [collapsible=true] - 우측 상단 접기/펼치기(«) 버튼 노출 여부
- * @param {boolean} [defaultCollapsed=false] - 초기 접힘 여부
- * @param {boolean} [collapsed] - 외부 제어용 접힘 상태
- * @param {Function} [onCollapseChange] - 접힘 상태 변경 콜백 (nextCollapsed) => void
- * @param {number|string} [width=216] - 펼침 상태 너비(px)
- * @param {React.ReactNode} [headerExtra] - 상단 타이틀 옆 추가 요소
- * @param {React.ReactNode} [footer] - 하단 고정 슬롯
- * @param {string} [className=""] - 추가 클래스
- * @param {React.CSSProperties} [style] - 인라인 스타일
+ * - 방식 1 (마스터 프리셋 사용 — 세부메뉴별 담당자가 나뉠 때):
+ *   `<SubSidebar preset="surveySetting" activeKey="quota" statusMap={{ overview: 'done' }} />`
+ *   → 추후 담당자별 URL 확정 시 마스터(surveyon-theme.git)에서 path만 채워 배포하면 전체 화면 자동 연동
+ * - 방식 2 (화면 개발자 자율 구성 — 본인 화면 전용 세부메뉴일 때):
+ *   `<SubSidebar title="② 셋팅" items={[...]} activeKey={...} onSelect={...} />`
  */
 const SubSidebar = ({
     id = 'page-sub-sidebar',
+    preset,
     title,
-    items = [],
+    items,
     groups,
+    statusMap = {},
+    badgeMap = {},
     activeKey,
     onSelect,
     collapsible = true,
@@ -79,6 +128,12 @@ const SubSidebar = ({
     const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
     const isCollapsed = controlledCollapsed !== undefined ? controlledCollapsed : internalCollapsed;
 
+    const presetConfig = preset ? SURVEYON_SUB_SIDEBAR_PRESETS[preset] : null;
+    const resolvedTitle = title !== undefined ? title : presetConfig?.title;
+    const resolvedItems = Array.isArray(items) && items.length > 0
+        ? items
+        : (presetConfig?.items || []);
+
     const handleToggleCollapse = () => {
         const next = !isCollapsed;
         if (controlledCollapsed === undefined) {
@@ -91,7 +146,7 @@ const SubSidebar = ({
 
     const normalizedGroups = Array.isArray(groups) && groups.length > 0
         ? groups
-        : [{ key: '__default__', label: '', items: Array.isArray(items) ? items : [] }];
+        : [{ key: '__default__', label: '', items: resolvedItems }];
 
     const checkItemActive = (item, idx) => {
         const itemKey = item.key ?? item.id ?? item.path ?? String(idx);
@@ -157,6 +212,8 @@ const SubSidebar = ({
             } else {
                 navigate(item.path);
             }
+        } else if (presetConfig && !onSelect && !item.onClick && String(itemKey) !== String(activeKey)) {
+            modal?.showAlert?.('알림', `'${item.label}' 화면 URL 연동 전입니다. (배포 URL 확정 후 마스터 테마에서 연결됩니다)`);
         }
     };
 
@@ -171,13 +228,13 @@ const SubSidebar = ({
             id={id}
             className={`page-sub-sidebar ${isCollapsed ? 'is-collapsed' : ''} ${className}`.trim()}
             style={{ width: resolvedWidth, ...style }}
-            aria-label={typeof title === 'string' ? title : '세부 메뉴'}
+            aria-label={typeof resolvedTitle === 'string' ? resolvedTitle : '세부 메뉴'}
         >
-            {(title || collapsible || headerExtra) && (
+            {(resolvedTitle || collapsible || headerExtra) && (
                 <div className="page-sub-sidebar__header">
                     {!isCollapsed && (
                         <div className="page-sub-sidebar__header-left">
-                            {title && <span className="page-sub-sidebar__title">{title}</span>}
+                            {resolvedTitle && <span className="page-sub-sidebar__title">{resolvedTitle}</span>}
                             {headerExtra}
                         </div>
                     )}
@@ -206,7 +263,9 @@ const SubSidebar = ({
                             {(group.items || []).map((item, idx) => {
                                 const itemKey = item.key ?? item.id ?? item.path ?? `${gIdx}-${idx}`;
                                 const isActive = checkItemActive(item, idx);
-                                const isDisabled = Boolean(item.disabled || item.status === 'locked');
+                                const resolvedStatus = statusMap[itemKey] ?? item.status;
+                                const resolvedBadge = badgeMap[itemKey] ?? item.badge;
+                                const isDisabled = Boolean(item.disabled || resolvedStatus === 'locked');
 
                                 return (
                                     <li key={itemKey} className="page-sub-sidebar__list-item">
@@ -233,13 +292,13 @@ const SubSidebar = ({
                                                 )}
                                             </span>
 
-                                            {!isCollapsed && (item.rightSlot || item.badge !== undefined || item.status) && (
+                                            {!isCollapsed && (item.rightSlot || resolvedBadge !== undefined || resolvedStatus) && (
                                                 <span className="page-sub-sidebar__item-right">
                                                     {item.rightSlot}
-                                                    {item.badge !== undefined && item.badge !== null && item.badge !== '' && (
-                                                        <span className="page-sub-sidebar__badge">{item.badge}</span>
+                                                    {resolvedBadge !== undefined && resolvedBadge !== null && resolvedBadge !== '' && (
+                                                        <span className="page-sub-sidebar__badge">{resolvedBadge}</span>
                                                     )}
-                                                    {renderStatusIndicator(item.status)}
+                                                    {renderStatusIndicator(resolvedStatus)}
                                                 </span>
                                             )}
                                         </button>
