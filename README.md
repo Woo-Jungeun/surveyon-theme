@@ -207,6 +207,7 @@ export default MyScreenPage;
 ---
 
 ## 6. 상세 종합 가이드 문서 (읽는 순서)
+0. **`SURVEYON_THEME_DESIGN_AND_GUIDE.md`**: 공통 테마·통합 사이드바 아키텍처 설계안, 새 프로젝트 생성부터 초기 설치까지 한 번에 끝내는 AI 프롬프트, 멀티 IIS 연동 및 협업 소통 가이드
 1. **`DEVELOPER_QUICK_START.md`**: 5분 프로젝트 초기 세팅, 화면/버튼/API/모달 실전 템플릿 및 FAQ
 2. **`AI_CODING_RULES.md`**: AI 코딩 에이전트(Cursor, Antigravity, Claude 등)용 필수 제약조건 지침서
 3. **`THEME_DEVELOPMENT_GUIDE.md`**: 5대 대메뉴 테마 변수, 크롤링 표준 ID 전체 명세, Nginx 멀티서버 배포 아키텍처 레퍼런스
