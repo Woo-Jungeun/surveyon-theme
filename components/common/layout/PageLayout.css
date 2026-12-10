@@ -148,6 +148,26 @@
     white-space: nowrap;
 }
 
+/* reset.css 의 span { font-size: 14px } 규칙이 헤더 타이틀 내부 span 글씨를 축소시키지 않도록 20px 보호 */
+.page-header-title-text,
+.page-header-title-text span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--ds-text-main, #1e293b);
+}
+
+.page-header-title-text span.page-header-breadcrumb {
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: -0.35px;
+}
+
 /* 설문온 시그니처: 제목 앞 테마별 세로 막대 */
 .page-header-title::before {
     content: '';

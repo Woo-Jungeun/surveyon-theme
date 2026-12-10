@@ -60,7 +60,19 @@ const PageHeader = ({
             {/* 좌측 영역: 타이틀 + 툴팁 + 검색 */}
             <div id="page-header-left" className="page-header-left">
                 <h2 className="page-header-title">
-                    {title}
+                    <span className="page-header-title-text">
+                        {typeof title === 'string' && /\s[>›]\s/.test(title) ? (() => {
+                            const parts = title.split(/\s[>›]\s/);
+                            const mainTitle = parts.pop();
+                            const prefix = parts.join(' › ');
+                            return (
+                                <>
+                                    <span className="page-header-breadcrumb">{prefix} &rsaquo;</span>
+                                    <span>{mainTitle}</span>
+                                </>
+                            );
+                        })() : title}
+                    </span>
                     {infoTooltip && (
                         <div
                             ref={tooltipRef}
