@@ -35,18 +35,25 @@ cd my-surveyon-app
 npm install react@^18.2.0 react-dom@^18.2.0
 ```
 
-### 2) 설문온 공통 패키지 설치
-터미널에서 아래 명령어로 사내 공통 라이브러리를 설치합니다:
-```bash
-# 사내 Git 저장소 기반 패키지 설치
-npm install git+https://github.com/woojungeun97/surveyon-theme.git
+### 2) 설문온 공통 패키지 설치 (사내 J방 로컬 Git 연동)
+본인 로컬 PC 개발 폴더(`D:\dev\...` 등 — J드라이브 내부 직접 빌드 금지) 터미널에서 아래 명령어로 사내 공통 라이브러리를 설치합니다:
+```powershell
+# 사내 J방 surveyon-theme.git 자동 펼침(_browse) 경로에서 로컬 node_modules로 실제 파일 복사 설치 (--install-links 필수)
+npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
 ```
+> *(권장)* `package.json`의 `"scripts"`에 아래 한 줄을 추가해 두면 추후 업데이트 시 `npm run theme:update` 만으로 최신 버전을 덮어쓸 수 있습니다:
+> ```json
+> "theme:update": "node -e \"require('fs').rmSync('node_modules/surveyon-common',{recursive:true,force:true})\" && npm install --install-links \"file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main\""
+> ```
 
 ### 3) 공통 패키지 최신 버전 업데이트 (공지 수신 시)
-테마/사이드바 마스터로부터 `surveyon-theme.git` 업데이트 배포 공지를 받았을 때는 Git 저장소 최신 커밋을 확실히 가져오도록 아래 명령어를 실행합니다:
-```bash
-# 최신 커밋 기준으로 surveyon-common 재설치 (npm update 대신 아래 명령어 사용 권장)
-npm install git+https://github.com/woojungeun97/surveyon-theme.git
+테마/사이드바 마스터(우)로부터 J방 `surveyon-theme.git` 업데이트 배포 공지를 받았을 때는 기존 `node_modules/surveyon-common` 캐시 폴더를 비우고 최신 파일을 다시 복사하도록 아래 명령어를 실행합니다:
+```powershell
+# theme:update 스크립트가 등록된 경우:
+npm run theme:update
+
+# 또는 PowerShell에서 직접 실행하는 경우:
+Remove-Item -Recurse -Force node_modules/surveyon-common -ErrorAction SilentlyContinue; npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
 
 # Vite 캐시를 비우며 로컬 개발 서버 재시작
 npx vite --force
@@ -624,15 +631,15 @@ function SampleComponent() {
 - Vite 기본 템플릿의 `src/index.css`나 `src/App.css`에 `font-family: ... !important`나 `button { padding: ... }` 스타일이 남아있다면 제거하세요.
 
 ### Q3. API 호출 시 405 Method Not Allowed 또는 /o/... 로 요청이 날아갑니다.
-- `surveyon-common` 최신 버전을 사용하고 있는지 확인하세요 (`npm install git+https://github.com/woojungeun97/surveyon-theme.git`).
+- `surveyon-common` 최신 버전을 사용하고 있는지 확인하세요 (`npm run theme:update` 또는 `Remove-Item -Recurse -Force node_modules/surveyon-common -ErrorAction SilentlyContinue; npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"`).
 - `api.post(body, '/data/info', 'API_BASE_URL_DATAMANAGEMENT')`처럼 3번째 인자에 서비스 키를 넘기거나, `api.post(body, '/APIs/d/data/info')`로 정확한 API 경로를 지정하세요.
 
 ### Q4. 삭제 버튼(`cmn-btn-danger`)에 마우스를 올리면 글씨가 검정색으로 바뀝니다.
-- 최신 `surveyon-common` 패키지에서는 호버 시에도 빨간색(`#dc2626`) 및 아이콘 색상이 고정되도록 수정되었습니다. 터미널에서 `npm install git+https://github.com/woojungeun97/surveyon-theme.git`을 실행하세요.
+- 최신 `surveyon-common` 패키지에서는 호버 시에도 빨간색(`#dc2626`) 및 아이콘 색상이 고정되도록 수정되었습니다. 터미널에서 최신 패키지 업데이트(`npm run theme:update`)를 실행하세요.
 
 ### Q5. Kendo Grid에서 행/체크박스 선택, 부분선택(`-`), 정렬 화살표(`↑`), 건수 표시(`GridDataCount`)가 테마 색상 대신 다홍색/주황색으로 나옵니다.
 - `src/main.jsx`에서 CSS import 순서가 역전되었을 때 발생합니다. 반드시 **`@progress/kendo-theme-default/dist/all.css`를 먼저 import하고, 그 다음 줄에 `surveyon-common/assets/css/surveyon-theme.css`를 import**하세요.
-- 또한 Kendo Grid v7의 `.k-selected`, 체크박스 `:indeterminate`, 정렬 아이콘(`.k-sort-icon`), `GridDataCount`의 `var(--primary-color)` 연동이 모두 반영된 최신 `surveyon-common`을 사용하도록 `npm install git+https://github.com/woojungeun97/surveyon-theme.git`을 실행하세요.
+- 또한 Kendo Grid v7의 `.k-selected`, 체크박스 `:indeterminate`, 정렬 아이콘(`.k-sort-icon`), `GridDataCount`의 `var(--primary-color)` 연동이 모두 반영된 최신 `surveyon-common`을 사용하도록 최신 패키지 업데이트(`npm run theme:update`)를 실행하세요.
 
 ### Q6. `does not provide an export named 'default'` 에러가 나거나 모달/스피너 Context가 동작하지 않습니다.
 - `vite.config.js`의 `optimizeDeps`에 `exclude: ['surveyon-common']`과 `include: ['prop-types', 'crypto-js', 'moment', 'html2canvas', 'axios', 'react-cookie', 'redux', 'redux-persist', '@reduxjs/toolkit']`가 모두 설정되어 있는지 확인하세요 (본 문서 [2-3절 `vite.config.js` 템플릿](#3-viteconfigjs-esm-호환-훅-충돌-방지--cors-프록시) 참고).

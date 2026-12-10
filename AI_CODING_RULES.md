@@ -37,10 +37,12 @@ AI가 설문온 신규 프로젝트 또는 화면을 구성할 때 반드시 다
 
 ### 1-1. React 18 버전 고정 및 `vite.config.js` (ESM 호환 & 훅 충돌 방지)
 최신 `npm create vite@latest`는 React 19와 ESM(`"type": "module"`)을 기본 생성합니다. `surveyon-common` 및 Kendo UI 호환을 위해 다음 3가지를 반드시 지켜야 합니다:
-1. **`react`, `react-dom`은 반드시 `^18.2.0` 버전으로 설치** (React 19 사용 금지):
-   ```bash
+1. **`react`, `react-dom`은 반드시 `^18.2.0` 버전으로 설치** (React 19 사용 금지) 및 **사내 J방 공통 패키지(`surveyon-common`) 설치**:
+   ```powershell
    npm install react@^18.2.0 react-dom@^18.2.0
+   npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
    ```
+   *(주의: Windows `npm`은 한글·공백 경로의 `git+file://` 구문에서 파싱 에러를 일으키므로 반드시 위 `--install-links "file:..."` 경로를 사용하며, 업데이트 시에는 `node_modules/surveyon-common` 폴더 삭제 후 재설치해야 최신 파일이 덮어써집니다.)*
 2. **`vite.config.js` 표준 설정** (`fileURLToPath` 기반 ESM 경로 설정, `resolve.dedupe`, `optimizeDeps.include`):
    ```javascript
    import { defineConfig } from 'vite';

@@ -22,9 +22,13 @@
 npm install react@^18.2.0 react-dom@^18.2.0
 ```
 
-### 2) 사내 Git을 통한 공통 라이브러리 설치
-```bash
-npm install git+https://github.com/woojungeun97/surveyon-theme.git
+### 2) 사내 공용 J드라이브(로컬 Git)를 통한 공통 라이브러리 설치 및 업데이트
+```powershell
+# [초기 설치] 사내 J방 surveyon-theme.git 자동 펼침(_browse) 경로에서 로컬 node_modules로 복사 설치 (--install-links 필수)
+npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
+
+# [업데이트 공지 수신 시] 기존 캐시 폴더 삭제 후 최신 파일 덮어쓰기 재설치
+Remove-Item -Recurse -Force node_modules/surveyon-common -ErrorAction SilentlyContinue; npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
 ```
 
 ---

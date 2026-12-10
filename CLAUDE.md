@@ -125,7 +125,7 @@ surveyon/
 ├── vite.config.js                   # Vite 설정 (`@` 별칭 -> `./src`, `/o`, `/APIs`, `/api`, `/rps-silsa`, `/qm-silsa` 프록시)
 ├── telerik-license.txt              # Kendo UI 정식 라이선스 키 파일
 │
-├── surveyon-common/                 # 사내 Git 배포용 공통 스타터 킷 패키지 (`git+https://github.com/woojungeun97/surveyon-theme.git`)
+├── surveyon-common/                 # 사내 J방 로컬 Git 배포용 공통 스타터 킷 패키지 (`J:\...\Git\surveyon-theme.git`)
 │   ├── index.js                     # 공통 레이아웃, 사이드바, 모달, Redux, API, KendoGrid 통합 Export
 │   ├── assets/css/surveyon-theme.css# 4대 서비스 통합 테마 + reset + SpoqaHanSansNeo + kendo_custom
 │   └── components/                  # 공통 레이아웃 및 컴포넌트 원본과 동기화된 패키지 모듈
@@ -393,7 +393,7 @@ Playwright / Selenium 크롤링 및 자동화 테스트를 위해 주요 레이�
 
 ## 🔄 8. `src/`와 `surveyon-common/` 동기화 원칙 (양방향 반영 필수)
 
-현재 레포지토리 내부의 `surveyon-common/` 폴더는 외부 분리 프로젝트에서 `npm install git+https://github.com/woojungeun97/surveyon-theme.git`으로 가져다 쓰는 **사내 공통 라이브러리 패키지 원본**입니다.
+현재 레포지토리 내부의 `surveyon-common/` 폴더는 외부 분리 프로젝트에서 사내 J드라이브 로컬 Git(`npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"`)으로 가져다 쓰는 **사내 공통 라이브러리 패키지 원본**입니다.
 
 ### 동기화 대상 핵심 파일 목록
 아래 영역의 파일을 수정할 때는 **`src/...` 원본과 `surveyon-common/...` 내부 동일 경로 파일을 반드시 세트로 함께 수정(동기화)**해야 합니다:

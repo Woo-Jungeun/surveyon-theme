@@ -296,6 +296,7 @@ const sidebarProps = useMemo(() => ({
 </Route>
 ```
 - **서비스별 표준 베이스 경로 및 메인/사이드바(☰) 기본 진입 경로**:
+  - `surveyManagement` (설문관리): 베이스 `/survey_management` (또는 담당 모듈별 독립 IIS 하위 경로) / 진입 경로 `/survey_management`
   - `hsrt` (H-SRT): 베이스 `/data_status` / 진입 경로 `/data_status`
   - `dataManagement` (데이터관리): 베이스 `/data_management` / 진입 경로 `/data_management`, `/data_management/setting/map`
   - `aiOpen` (AI오픈분석): 베이스 `/ai_open_analysis` / 진입 경로 `/ai_open_analysis`
@@ -320,10 +321,10 @@ J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact
 ```
 
 ### 2) 새 개발자 PC 또는 신규 프로젝트 초기 세팅 방법
-신규 프로젝트를 세팅하거나 패키지를 새로 설치했을 때 아래 순서대로 실행합니다:
-```bash
-# 1. 패키지 설치
-npm install
+신규 프로젝트를 본인 로컬 PC(`D:\dev\...`)에 세팅하거나 J방 공통 패키지를 새로 설치할 때 아래 순서대로 실행합니다:
+```powershell
+# 1. 사내 J방 공통 테마 패키지(surveyon-common) 및 의존성 설치 (--install-links 필수)
+npm install --install-links "file:J:/01. 각 부서 내 자료/15. 솔루션본부/Z. AI솔루션팀/프로젝트-설문온/Git/_browse/surveyon-theme/main"
 
 # 2. Kendo 라이선스 활성화 (루트의 telerik-license.txt 자동 인식)
 npx kendo-ui-license activate
