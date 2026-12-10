@@ -59,7 +59,8 @@
 
 ### 공통 패키지 내장 레이아웃 및 글로벌 컴포넌트
 - `AppLayout.jsx`: 5대 서비스 공통 뼈대 (사이드바 + 메인 + 푸터 + 프로젝트 선택/등록 모달 `ProjectSelectionModal` + 우측 하단 플로팅 AI 챗봇 `SurveyonAssistant` + 설문온 파비콘/타이틀 자동 주입)
-- `PageContainer.jsx`: 화면 내부 높이 100% 규격 및 내부 패딩/스크롤 컨테이너
+- `PageContainer.jsx`: 화면 내부 높이 100% 규격 및 내부 패딩/스크롤 컨테이너 (`subSidebar` prop으로 2차 세부메뉴 자동 배치 지원)
+- `SubSidebar.jsx`: 각 화면 개발자가 세부메뉴 항목(`items` / `groups`)만 넘기면 대메뉴 테마 색상·접기/펼치기(`«`)·완료 상태 아이콘이 공통 디자인으로 적용되는 2차 세부메뉴 사이드바
 - `PageHeader.jsx`: 공통 상단 타이틀 바 & 검색창/저장버튼 액션 툴바
 - `PageFooter.jsx`: 공통 하단 푸터
 - `KendoGrid` / `KendoGridV2` / `KendoGridV3` / `GridDataCount` / `ExcelColumnMenu`: 설문온 표준 그리드 래퍼 및 건수 표시/엑셀 필터 컴포넌트

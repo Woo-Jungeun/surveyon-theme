@@ -313,7 +313,7 @@ export default App;
 
 | 분류 | Export 명칭 | 설명 및 용도 |
 | :--- | :--- | :--- |
-| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `AppSidebar` | 5대 대메뉴 표준 프레임, 상단 타이틀/검색/액션 바, 좌측 사이드바 |
+| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `SubSidebar`, `AppSidebar` | 5대 대메뉴 표준 프레임, 상단 타이틀/검색/액션 바, 좌측 1차 사이드바 및 화면별 2차 세부메뉴 사이드바 |
 | **그리드 & 유틸** | `KendoGrid`, `KendoGridV2`, `KendoGridV3`, `GridData`, `ExcelColumnMenu`, `GridDataCount` | 설문온 표준 Kendo Grid 래퍼, 엑셀식 컬럼 필터 메뉴, 상단 `전체 N건 \| 선택 N건` 카운터 |
 | **차트 & 시각화** | `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES` | 대메뉴 테마 및 H-SRT 고객사 브랜드 색상이 자동 주입되는 Kendo Chart 래퍼 및 팔레트/축/범례 옵션 훅 |
 | **공통 모달 & 챗봇** | `ProjectSelectionModal`, `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` | 프로젝트 선택/등록 모달, 권한 관리 모달, 데이터 추가 모달, H-SRT 페이지 설정 팝업, AI 챗봇 |
@@ -453,6 +453,35 @@ export const MySummaryChart = ({ categories, values }) => {
         </ThemedKendoChart>
       </div>
     </div>
+  );
+};
+```
+
+### 4) 2차 세부메뉴 사이드바 코드 예시 (`SubSidebar`)
+화면 내부에 2차 좌측 세부메뉴 패널이 필요할 때는 직접 사이드바 CSS를 작성하지 않고 `<PageContainer subSidebar={<SubSidebar ... />}>`를 사용합니다. (`path` 기반 라우트 이동과 `activeKey`/`onSelect` 상태 전환 모두 지원)
+
+```jsx
+import React, { useState } from 'react';
+import { PageContainer, SubSidebar } from 'surveyon-common';
+import { FileCheck2, GitFork, FileText } from 'lucide-react';
+
+export const MySettingPage = () => {
+  const [activeKey, setActiveKey] = useState('overview');
+
+  const items = [
+    { key: 'overview', label: '셋팅 현황', icon: FileCheck2, status: 'done' },
+    { key: 'method', label: '조사방법 구성', icon: GitFork, status: 'done' },
+    { key: 'notice', label: '안내문', icon: FileText },
+  ];
+
+  return (
+    <PageContainer
+      title="셋팅 > 셋팅 현황"
+      subSidebar={<SubSidebar title="② 셋팅" items={items} activeKey={activeKey} onSelect={setActiveKey} />}
+      contentPadding={true}
+    >
+      <div>본문 작업 영역</div>
+    </PageContainer>
   );
 };
 ```
