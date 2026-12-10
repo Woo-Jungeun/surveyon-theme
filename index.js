@@ -52,3 +52,13 @@ export { default as KendoGridV3 } from './components/kendo/KendoGridV3.jsx';
 export { default as GridData } from './components/common/grid/GridData.jsx';
 export { default as ExcelColumnMenu } from './components/common/grid/ExcelColumnMenu.jsx';
 export { default as GridDataCount } from './components/common/grid/GridDataCount.jsx';
+
+// 8. Kendo Chart 공통 테마 래퍼 & 팔레트 훅
+export {
+    default as ThemedKendoChart,
+    useSurveyonChartTheme,
+    getSurveyonChartTheme,
+    buildBrandChartPalette,
+    SURVEYON_CHART_PALETTES,
+    SURVEYON_CHART_FONT_FAMILY
+} from './components/kendo/KendoChartTheme.jsx';

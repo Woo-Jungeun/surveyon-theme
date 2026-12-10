@@ -6,7 +6,7 @@
 > **📚 설문온 공식 문서 읽는 순서 (3대 가이드)**
 > 1. **`DEVELOPER_QUICK_START.md` (본 문서)**: 프로젝트 설치 → 환경 세팅 → 기본 화면·API·모달 템플릿 따라 하기
 > 2. **`AI_CODING_RULES.md`**: AI 에이전트(Cursor, Antigravity, Claude 등)에게 코드 작성을 지시할 때 반드시 읽혀야 하는 **엄격한 제약조건(Strict Rules)**
-> 3. **`THEME_DEVELOPMENT_GUIDE.md`**: 4대 테마 CSS 변수 상세, 크롤링 ID 전체 명세표, Jenkins CI/CD 및 Nginx 멀티서버 배포 아키텍처 심화 레퍼런스
+> 3. **`THEME_DEVELOPMENT_GUIDE.md`**: 5대 테마 CSS 변수 상세, 크롤링 ID 전체 명세표, Jenkins CI/CD 및 Nginx 멀티서버 배포 아키텍처 심화 레퍼런스
 
 ---
 
@@ -42,15 +42,30 @@ npm install react@^18.2.0 react-dom@^18.2.0
 npm install git+https://github.com/woojungeun97/surveyon-theme.git
 ```
 
+### 3) 공통 패키지 최신 버전 업데이트 (공지 수신 시)
+테마/사이드바 마스터로부터 `surveyon-theme.git` 업데이트 배포 공지를 받았을 때는 Git 저장소 최신 커밋을 확실히 가져오도록 아래 명령어를 실행합니다:
+```bash
+# 최신 커밋 기준으로 surveyon-common 재설치 (npm update 대신 아래 명령어 사용 권장)
+npm install git+https://github.com/woojungeun97/surveyon-theme.git
+
+# Vite 캐시를 비우며 로컬 개발 서버 재시작
+npx vite --force
+```
+
 ---
 
 ## 2. 필수 환경 설정 (라이센스, 폰트, 프록시)
 
 ### 1) Kendo UI 라이선스 설정 (워터마크 영구 제거)
-사내에서 별도로 전달받은 **`telerik-license.txt`** 파일을 프로젝트 루트 디렉토리에 복사해 두고, `.env` 파일을 생성하여 파일 안의 키 값을 등록합니다:
+사내 공용 드라이브(J방)의 아래 경로에 있는 **`telerik-license.txt`** 파일을 **본인 프로젝트 최상위 루트 폴더(`package.json`과 같은 위치)에 그대로 복사해 넣습니다**:
 
+```text
+J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact
+```
+
+*(선택)* `.env` 파일을 사용하는 경우 파일 안의 키 문자열을 등록해 두어도 됩니다:
 ```env
-TELERIK_LICENSE=<사내 배포된 telerik-license.txt 파일 내 라이선스 키 전체 문자열 입력>
+TELERIK_LICENSE=<telerik-license.txt 파일 내 라이선스 키 전체 문자열>
 ```
 
 이후 터미널에서 아래 명령어를 1회 실행하여 활성화합니다:
@@ -87,7 +102,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   // [중요] 통합 서버(Nginx/프록시) 하위 경로 연동 시 JS/CSS 에셋 충돌 방지를 위해
-  // 담당 서비스의 표준 베이스 경로를 지정합니다. (예: '/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
+  // 담당 서비스의 표준 베이스 경로를 지정합니다. (예: '/survey_management/', '/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
   base: '/field_management/',
   plugins: [react()],
   resolve: {
@@ -260,7 +275,8 @@ function App() {
   return (
     <Routes>
       {/* 
-        [4대 서비스 service 속성값]
+        [5대 서비스 service 속성값]
+        - 'surveyManagement': 설문관리 (로즈 버건디 테마 #A24D66)
         - 'hsrt'            : H-SRT (블루 테마)
         - 'dataManagement'  : 데이터관리 (그린 테마)
         - 'aiOpen'          : AI 오픈분석 (오렌지 테마)
@@ -283,7 +299,7 @@ export default App;
 > [!NOTE]
 > **`<AppLayout>`에 기본 내장된 공통 기능 (별도 구현 불필요)**
 > - **프로젝트 선택/등록 모달 (`ProjectSelectionModal`)**: 좌측 사이드바 상단의 **[프로젝트 변경]** 버튼을 클릭하면 프로젝트 목록 조회, 신규 등록(POF 연동), 프로젝트 병합 팝업이 자동으로 열립니다.
-> - **플로팅 AI 챗봇 (`SurveyonAssistant`)**: 화면 우측 하단에 설문온 AI 챗봇 아이콘과 대화창이 자동으로 표시됩니다 (특정 화면에서 숨기려면 `<AppLayout hideAssistant={true}>` 전달).
+> - **플로팅 AI 챗봇 (`SurveyonAssistant`)**: 화면 우측 하단에 설문온 AI 챗봇 아이콘과 대화창이 자동으로 표시되며, 좌측 사이드바 하단에서 사용자가 직접 챗봇 아이콘 표시/숨김(ON/OFF)을 토글할 수 있습니다 (특정 화면에서 강제로 숨기려면 `<AppLayout hideAssistant={true}>` 전달).
 > - **공식 파비콘 및 탭 타이틀**: 브라우저 탭의 설문온 아이콘(`favicon.svg`)과 기본 타이틀(`설문온`)이 자동 적용됩니다.
 
 ---
@@ -297,8 +313,9 @@ export default App;
 
 | 분류 | Export 명칭 | 설명 및 용도 |
 | :--- | :--- | :--- |
-| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `AppSidebar` | 4대 대메뉴 표준 프레임, 상단 타이틀/검색/액션 바, 좌측 사이드바 |
+| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `AppSidebar` | 5대 대메뉴 표준 프레임, 상단 타이틀/검색/액션 바, 좌측 사이드바 |
 | **그리드 & 유틸** | `KendoGrid`, `KendoGridV2`, `KendoGridV3`, `GridData`, `ExcelColumnMenu`, `GridDataCount` | 설문온 표준 Kendo Grid 래퍼, 엑셀식 컬럼 필터 메뉴, 상단 `전체 N건 \| 선택 N건` 카운터 |
+| **차트 & 시각화** | `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES` | 대메뉴 테마 및 H-SRT 고객사 브랜드 색상이 자동 주입되는 Kendo Chart 래퍼 및 팔레트/축/범례 옵션 훅 |
 | **공통 모달 & 챗봇** | `ProjectSelectionModal`, `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` | 프로젝트 선택/등록 모달, 권한 관리 모달, 데이터 추가 모달, H-SRT 페이지 설정 팝업, AI 챗봇 |
 | **전역 상태 & 통신** | `api`, `store`, `persistor`, `ModalProvider`, `modalContext`, `LoadingProvider`, `loadingSpinnerContext` | 토큰 자동 주입 Axios 래퍼, Redux Persist 스토어(싱글톤), 전역 알림/확인 모달 및 로딩바 |
 | **내장 API 훅** | `MainListApi`, `ProEnterApi`, `ProPermissionApi`, `VariablePageApi`, `ChatApi` | 프로젝트 목록/등록/권한, 변수/페이지 설정, AI 챗봇 백엔드 통신 훅 |
@@ -397,6 +414,47 @@ const MyScreenPage = () => {
 };
 
 export default MyScreenPage;
+```
+
+### 3) 표준 차트 코드 예시 (`ThemedKendoChart` & `useSurveyonChartTheme`)
+Kendo `<Chart>`는 SVG로 렌더링되므로, 대메뉴 테마 색상(및 H-SRT 고객사 브랜드 테마)이 자동 적용되도록 `ThemedKendoChart`와 `useSurveyonChartTheme()`을 함께 사용합니다:
+
+```jsx
+import React from 'react';
+import { ThemedKendoChart, useSurveyonChartTheme } from 'surveyon-common';
+import {
+  ChartSeries, ChartSeriesItem,
+  ChartCategoryAxis, ChartCategoryAxisItem,
+  ChartValueAxis, ChartValueAxisItem,
+  ChartLegend, ChartTooltip
+} from '@progress/kendo-react-charts';
+
+export const MySummaryChart = ({ categories, values }) => {
+  const { axisDefaults, legendDefaults } = useSurveyonChartTheme();
+
+  return (
+    <div className="surveyon-chart-card">
+      <div className="surveyon-chart-card__header">
+        <h4 className="surveyon-chart-card__title">응답 추이</h4>
+      </div>
+      <div className="surveyon-chart-card__body">
+        <ThemedKendoChart>
+          <ChartTooltip visible={true} />
+          <ChartLegend {...legendDefaults} />
+          <ChartCategoryAxis>
+            <ChartCategoryAxisItem categories={categories} {...axisDefaults} />
+          </ChartCategoryAxis>
+          <ChartValueAxis>
+            <ChartValueAxisItem {...axisDefaults} />
+          </ChartValueAxis>
+          <ChartSeries>
+            <ChartSeriesItem type="column" name="완료" data={values} />
+          </ChartSeries>
+        </ThemedKendoChart>
+      </div>
+    </div>
+  );
+};
 ```
 
 ---
@@ -508,6 +566,7 @@ function SampleComponent() {
 ### 1) 대메뉴 서비스 키 및 표준 경로 규격
 | 서비스명 | `<AppLayout service="...">` | `vite.config.js` `base` 설정 | 메인/사이드바(☰) 기본 진입 경로 | 테마 색상 |
 | :--- | :--- | :--- | :--- | :--- |
+| **설문관리** | `'surveyManagement'` | `'/survey_management/'` | `/survey_management` | 로즈 버건디 (`#A24D66`) |
 | **H-SRT** | `'hsrt'` | `'/data_status/'` | `/data_status` | 블루 (`#3b82f6`) |
 | **데이터관리** | `'dataManagement'` | `'/data_management/'` | `/data_management`, `/data_management/setting/map` | 그린 (`#16a34a`) |
 | **AI오픈분석** | `'aiOpen'` | `'/ai_open_analysis/'` | `/ai_open_analysis` | 오렌지 (`#F97316`) |
@@ -518,13 +577,14 @@ function SampleComponent() {
 - **현재 서비스 내부 메뉴 이동**: React Router의 `navigate()`로 동작합니다.
 - **좌측 상단 🏠 홈 버튼 / ☰ 타 서비스 이동 / 로그아웃**: `surveyon-common` 내부에서 자동으로 `window.location.href`를 통해 해당 서비스 경로로 같은 창 이동을 수행합니다.
 - **서버 하위 경로 배포 시**: 각 프로젝트의 `vite.config.js`에 담당 서비스의 `base` 경로(예: `base: '/data_management/'`)를 설정하여 빌드합니다.
+- **공통 사이드바 메뉴 추가 / URL 변경 요청**: 전체 서비스에서 공통으로 보여야 하는 사이드바 상세메뉴 추가 및 각 담당자 IIS/웹서버 URL 연결은 **`surveyon-theme.git` 테마 마스터(우)** 에게 `[대상 대메뉴 / 메뉴명 / 이동 URL 경로 / 노출 권한]`을 전달하여 통합 반영합니다 (`node_modules` 개별 수정 금지).
 
 ---
 
 ## 9. 실전 트러블슈팅 및 FAQ
 
 ### Q1. Kendo 배너(워터마크)가 화면에 계속 표시됩니다.
-- 프로젝트 루트에 `.env` 파일을 만들고 `TELERIK_LICENSE=...` 키가 올바르게 들어있는지 확인하세요.
+- J방(`J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact`)의 **`telerik-license.txt`** 파일이 프로젝트 최상위 루트(`package.json`과 같은 폴더)에 제대로 들어가 있는지 확인하세요.
 - 터미널에서 `npx kendo-ui-license activate`를 실행하세요.
 - **가장 중요**: 활성화 후 **기존 Vite 개발 서버(`npm run dev`)를 완전히 종료(`Ctrl+C`)했다가 다시 실행**해야 캐시가 갱신됩니다.
 
@@ -533,15 +593,15 @@ function SampleComponent() {
 - Vite 기본 템플릿의 `src/index.css`나 `src/App.css`에 `font-family: ... !important`나 `button { padding: ... }` 스타일이 남아있다면 제거하세요.
 
 ### Q3. API 호출 시 405 Method Not Allowed 또는 /o/... 로 요청이 날아갑니다.
-- `surveyon-common` 최신 버전을 사용하고 있는지 확인하세요 (`npm update surveyon-common`).
+- `surveyon-common` 최신 버전을 사용하고 있는지 확인하세요 (`npm install git+https://github.com/woojungeun97/surveyon-theme.git`).
 - `api.post(body, '/data/info', 'API_BASE_URL_DATAMANAGEMENT')`처럼 3번째 인자에 서비스 키를 넘기거나, `api.post(body, '/APIs/d/data/info')`로 정확한 API 경로를 지정하세요.
 
 ### Q4. 삭제 버튼(`cmn-btn-danger`)에 마우스를 올리면 글씨가 검정색으로 바뀝니다.
-- 최신 `surveyon-common` 패키지에서는 호버 시에도 빨간색(`#dc2626`) 및 아이콘 색상이 고정되도록 수정되었습니다. 터미널에서 `npm update surveyon-common`을 실행하세요.
+- 최신 `surveyon-common` 패키지에서는 호버 시에도 빨간색(`#dc2626`) 및 아이콘 색상이 고정되도록 수정되었습니다. 터미널에서 `npm install git+https://github.com/woojungeun97/surveyon-theme.git`을 실행하세요.
 
 ### Q5. Kendo Grid에서 행/체크박스 선택, 부분선택(`-`), 정렬 화살표(`↑`), 건수 표시(`GridDataCount`)가 테마 색상 대신 다홍색/주황색으로 나옵니다.
 - `src/main.jsx`에서 CSS import 순서가 역전되었을 때 발생합니다. 반드시 **`@progress/kendo-theme-default/dist/all.css`를 먼저 import하고, 그 다음 줄에 `surveyon-common/assets/css/surveyon-theme.css`를 import**하세요.
-- 또한 Kendo Grid v7의 `.k-selected`, 체크박스 `:indeterminate`, 정렬 아이콘(`.k-sort-icon`), `GridDataCount`의 `var(--primary-color)` 연동이 모두 반영된 최신 `surveyon-common`을 사용하도록 `npm update surveyon-common`을 실행하세요.
+- 또한 Kendo Grid v7의 `.k-selected`, 체크박스 `:indeterminate`, 정렬 아이콘(`.k-sort-icon`), `GridDataCount`의 `var(--primary-color)` 연동이 모두 반영된 최신 `surveyon-common`을 사용하도록 `npm install git+https://github.com/woojungeun97/surveyon-theme.git`을 실행하세요.
 
 ### Q6. `does not provide an export named 'default'` 에러가 나거나 모달/스피너 Context가 동작하지 않습니다.
 - `vite.config.js`의 `optimizeDeps`에 `exclude: ['surveyon-common']`과 `include: ['prop-types', 'crypto-js', 'moment', 'html2canvas', 'axios', 'react-cookie', 'redux', 'redux-persist', '@reduxjs/toolkit']`가 모두 설정되어 있는지 확인하세요 (본 문서 [2-3절 `vite.config.js` 템플릿](#3-viteconfigjs-esm-호환-훅-충돌-방지--cors-프록시) 참고).

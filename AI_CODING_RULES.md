@@ -23,6 +23,7 @@
 - ❌ **임의의 버튼 스타일 작성 금지**: 반드시 사전 정의된 `cmn-btn` 클래스를 사용하십시오.
 - ❌ **Axios 직접 생성 금지**: 반드시 `surveyon-common`의 `api` 모듈(`api.get`, `api.post`)을 사용하며, 응답 성공 판별은 `String(res?.success) === '777'`, 실제 데이터 추출은 **`res.resultjson`** 필드를 기준으로 처리하십시오.
 - ❌ **임의의 HTML `<table>` 또는 타 그리드 라이브러리 사용 금지**: 모든 목록/테이블/데이터 그리드 화면은 반드시 **Kendo React Grid (`@progress/kendo-react-grid`의 `<Grid>`, `<GridColumn>` 또는 `surveyon-common`의 `KendoGrid`, `KendoGridV2`)**를 사용하십시오.
+- ❌ **차트 시리즈 색상 Hex 하드코딩 금지**: 차트/시각화 구현 시 반드시 `@progress/kendo-react-charts`와 `surveyon-common`의 **`ThemedKendoChart`** 또는 **`useSurveyonChartTheme()`**(`seriesColors`, `axisDefaults`, `legendDefaults`)을 사용하여 대메뉴 테마 및 H-SRT 고객사 브랜드 색상이 자동 연동되도록 작성하십시오.
 - ✅ **모든 신규 페이지는 `<PageContainer>`로 래핑**: 화면 높이 100% 핏을 반드시 유지해야 합니다.
 - ✅ **신규 프로젝트 구성 시 React 18(`^18.2.0`) 고정, `.env` 및 `main.jsx`에 Kendo 라이센스(`import '@progress/kendo-licensing'`) 등록, CSS import 순서(`all.css` 먼저 → `surveyon-theme.css` 나중) 엄수** (순서가 바뀌면 Kendo 기본 다홍색 `#ff6358`이 테마 선택색을 덮어씁니다).
 - ✅ **공통 내장 기능 중복 구현 금지**: `<AppLayout>`에는 이미 **프로젝트 선택/등록 모달(`ProjectSelectionModal`)**, **우측 하단 플로팅 AI 챗봇(`SurveyonAssistant`)**, **설문온 파비콘(`favicon.svg`) 및 타이틀(`설문온`)**이 기본 내장되어 있으므로 개별 프로젝트에서 이를 다시 만들지 마십시오.
@@ -81,9 +82,9 @@ AI가 설문온 신규 프로젝트 또는 화면을 구성할 때 반드시 다
    ```
 
 ### 1-2. Kendo 라이센스 및 환경 변수
-루트 디렉토리에 `.env` 파일을 생성하고 Telerik 라이센스를 등록하며, `src/main.jsx` 최상단에 `import '@progress/kendo-licensing';`을 포함합니다:
+사내 공용 J드라이브(`J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact`)에 있는 **`telerik-license.txt`** 파일을 프로젝트 최상위 루트 디렉토리에 복사해 넣고(또는 `.env` 파일에 `TELERIK_LICENSE` 등록), `src/main.jsx` 최상단에 `import '@progress/kendo-licensing';`을 포함합니다:
 ```env
-TELERIK_LICENSE=eyJhbGciOiJSUzI1NiIsInR5cCI6IlRlbGVyaWsgTGljZW5zZSBLZXkifQ...
+TELERIK_LICENSE=<telerik-license.txt 파일 내 라이선스 키 전체 문자열>
 ```
 `npx kendo-ui-license activate` 실행 후 개발 서버를 반드시 재시작하여 워터마크를 제거합니다.
 
@@ -103,6 +104,7 @@ import 'surveyon-common/assets/css/surveyon-theme.css';
 ## 2. 테마 및 색상 시스템 규칙 (Color Constraints)
 
 설문온은 `<html>` 또는 `<AppLayout service="...">`의 서비스 키에 따라 동적으로 색상이 전환됩니다:
+- `surveyManagement`: 로즈 버건디 테마 (`#A24D66` — `--sm`, `--sm-dk`, `--sm-bg`, `--sm-soft`, `--sm-line`)
 - `hsrt`: 블루 테마 (`#3b82f6`)
 - `dataManagement`: 그린 테마 (`#16a34a`)
 - `aiOpen`: 오렌지 테마 (`#F97316`)
@@ -185,8 +187,39 @@ import { PageContainer } from 'surveyon-common';
 - `surveyon-theme.css`(`kendo_custom.css` 포함)가 로드되어 있으므로, `<Grid>` 및 `<GridDataCount>` 사용 시 대메뉴별 테마 색상(행 호버, 행 선택 `.k-selected`, 체크박스 `:checked` / 부분선택 `:indeterminate`, 정렬 화살표 `.k-sort-icon`, 건수 숫자 `.grid-data-count__number`)이 자동으로 `var(--primary-color)`에 연동됩니다. (임의로 주황색/다홍색 등을 하드코딩하지 마십시오.)
 - 그리드를 감싸는 컨테이너와 `<Grid>`에는 반드시 `style={{ height: '100%' }}`를 부여하여 `<PageContainer>` 내부 영역에 꽉 차고 그리드 내부 스크롤이 동작하도록 구성하십시오.
 - **이미 `surveyon-common`에 내장되어 바로 import 가능한 공통 모달 및 API 훅**:
+  - 차트 테마: `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES`
   - 모달/챗봇: `ProjectSelectionModal` (`<AppLayout>`에 기본 내장), `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` (`<AppLayout>`에 기본 내장)
   - 내장 API 훅: `MainListApi`, `ProEnterApi`, `ProPermissionApi`, `VariablePageApi`, `ChatApi`
+
+### 3-2. Kendo React Chart 필수 사용 규격 (`ThemedKendoChart` / `useSurveyonChartTheme`)
+- 차트/데이터 시각화가 필요한 화면에서는 `@progress/kendo-react-charts`와 `surveyon-common`의 **`<ThemedKendoChart>`** 및 **`useSurveyonChartTheme()`** 을 사용하십시오.
+- Kendo `<Chart>`는 SVG로 렌더링되므로 시리즈 색상에 `#16a34a`, `#2563eb` 등 Hex 값을 하드코딩하지 말고, `<ThemedKendoChart>`가 대메뉴 테마(`data-theme`) 및 H-SRT 고객사 브랜드 테마(`data-srt-brand`) 팔레트를 자동 주입하도록 작성하십시오:
+```jsx
+import { ThemedKendoChart, useSurveyonChartTheme } from 'surveyon-common';
+import {
+  ChartSeries, ChartSeriesItem,
+  ChartCategoryAxis, ChartCategoryAxisItem,
+  ChartValueAxis, ChartValueAxisItem,
+  ChartLegend, ChartTooltip
+} from '@progress/kendo-react-charts';
+
+const { axisDefaults, legendDefaults } = useSurveyonChartTheme();
+
+<div className="surveyon-chart-card">
+  <div className="surveyon-chart-card__header">
+    <h4 className="surveyon-chart-card__title">집계 차트</h4>
+  </div>
+  <div className="surveyon-chart-card__body">
+    <ThemedKendoChart>
+      <ChartTooltip visible={true} />
+      <ChartLegend {...legendDefaults} />
+      <ChartCategoryAxis><ChartCategoryAxisItem categories={cats} {...axisDefaults} /></ChartCategoryAxis>
+      <ChartValueAxis><ChartValueAxisItem {...axisDefaults} /></ChartValueAxis>
+      <ChartSeries><ChartSeriesItem type="column" name="완료" data={vals} /></ChartSeries>
+    </ThemedKendoChart>
+  </div>
+</div>
+```
 
 ---
 
@@ -308,6 +341,7 @@ modal.showConfirm('확인', '계속 진행하시겠습니까?', {
 ### 7-1. 설문온 대메뉴 서비스 키 및 기본 경로 규격
 | 서비스명 | `service` prop 값 | `vite.config.js` `base` 설정 | 메인 홈 / 사이드바(☰) 진입 경로 | 테마 색상 |
 | :--- | :--- | :--- | :--- | :--- |
+| **설문관리** | `'surveyManagement'` | `'/survey_management/'` | `/survey_management` | 로즈 버건디 (`#A24D66`) |
 | **H-SRT** | `'hsrt'` | `'/data_status/'` | `/data_status` | 블루 (`#3b82f6`) |
 | **데이터관리** | `'dataManagement'` | `'/data_management/'` | `/data_management`, `/data_management/setting/map` | 그린 (`#16a34a`) |
 | **AI오픈분석** | `'aiOpen'` | `'/ai_open_analysis/'` | `/ai_open_analysis` | 오렌지 (`#F97316`) |
@@ -316,8 +350,9 @@ modal.showConfirm('확인', '계속 진행하시겠습니까?', {
 - **필수 설정 1 (`vite.config.js` `base`)**: 통합 도메인/프록시 환경에서 메인 서버와 JS/CSS 에셋 경로가 충돌하지 않도록 `vite.config.js`에 `base: '/<표준베이스경로>/'` (예: `base: '/field_management/'`)를 반드시 설정하십시오.
 - **필수 설정 2 (`App.jsx` 진입 경로 리다이렉트)**: 설문온 메인 홈이나 공통 사이드바(☰ 대메뉴 전환)에서 클릭해 넘어올 때 위 표의 **진입 경로**로 이동하므로, 프로젝트의 첫 화면 경로가 다른 경우(예: `/field_management/main`)에도 빈 화면이 뜨지 않도록 기본 진입 경로 및 와일드카드(`<Route path="/<표준베이스경로>/*" element={<Navigate to="첫화면경로" replace />} />`) 리다이렉트를 반드시 함께 등록하십시오.
 
-### 7-2. 좌측 사이드바 메뉴 구성 규칙 (`sidebarProps`)
-- `surveyon-common` 패키지의 원본 코드를 직접 수정하지 말고, 각 프로젝트의 `App.jsx`에서 `<AppLayout>`의 `sidebarProps={{ brand, menuGroups }}`를 통해 해당 서비스의 좌측 메뉴를 정의하십시오.
+### 7-2. 좌측 사이드바 메뉴 운영 및 로컬 테스트 규칙 (`AppSidebar` 마스터 관리 & `sidebarProps`)
+- 설문온 전체 서비스에서 공통 노출되는 사이드바 메뉴와 담당자별 독립 IIS/웹서버 이동 URL은 **`surveyon-theme.git`(`AppSidebar.jsx`, 테마 마스터 전담)** 에서 통합 관리합니다 (`node_modules` 내 패키지 원본 직접 수정 금지).
+- 개발 중 본인 로컬 프로젝트에서만 임시 메뉴를 구성해 테스트할 때는 `App.jsx`에서 `<AppLayout>`의 `sidebarProps={{ brand, menuGroups }}`를 사용할 수 있으며, 메뉴와 배포 URL이 확정되면 테마 마스터에게 등록을 요청한 뒤 마스터 기본 메뉴를 사용하십시오.
 ```jsx
 const sidebarProps = useMemo(() => ({
   brand: {

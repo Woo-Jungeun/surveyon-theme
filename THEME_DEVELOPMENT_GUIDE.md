@@ -1,13 +1,13 @@
 # 🚀 설문온(SulmunOn) 프론트엔드 통합 개발 가이드 (심화 레퍼런스)
 
-> **이 문서는 설문온 프론트엔드의 4대 테마 토큰, 크롤링/E2E 자동화 테스트용 표준 ID 전체 명세, Kendo CI/CD 라이선스, 인증 쿠키/세션 구조, Nginx 멀티서버 배포 아키텍처를 다루는 심화 레퍼런스 문서입니다.**  
+> **이 문서는 설문온 프론트엔드의 5대 테마 토큰, 크롤링/E2E 자동화 테스트용 표준 ID 전체 명세, Kendo CI/CD 라이선스, 인증 쿠키/세션 구조, Nginx 멀티서버 배포 아키텍처를 다루는 심화 레퍼런스 문서입니다.**  
 > - 빠른 초기 세팅 및 코드 템플릿은 **`DEVELOPER_QUICK_START.md`**를 먼저 확인하세요.  
 > - AI 코딩 에이전트용 핵심 제약조건은 **`AI_CODING_RULES.md`**를 참고하세요.
 
 ---
 
 ## 📌 목차
-1. [4대 서비스 테마 & 공통 CSS (`surveyon-theme.css`)](#1-4대-서비스-테마--공통-css-surveyon-themecss)
+1. [5대 서비스 테마 & 공통 CSS (`surveyon-theme.css`)](#1-5대-서비스-테마--공통-css-surveyon-themecss)
 2. [공통 레이아웃 컴포넌트 (`AppLayout`, `PageContainer`)](#2-공통-레이아웃-컴포넌트-applayout-pagecontainer)
 3. [통합 사이드바 (`AppSidebar`) 및 메뉴 구성](#3-통합-사이드바-appsidebar-및-메뉴-구성)
 4. [Kendo UI 라이선스 설정 및 활성화](#4-kendo-ui-라이선스-설정-및-활성화)
@@ -17,13 +17,14 @@
 
 ---
 
-## 1. 4대 서비스 테마 & 공통 CSS (`surveyon-theme.css`)
+## 1. 5대 서비스 테마 & 공통 CSS (`surveyon-theme.css`)
 
 설문온은 최상단(`<html>` 또는 `<body>`)의 `data-theme` 속성에 따라 각 서비스 고유의 테마 색상과 디자인 토큰을 자동으로 상속받습니다.
 
-### 4대 대메뉴 테마 색상 표
+### 5대 대메뉴 테마 색상 표
 | 서비스 명칭 | `data-theme` 키 | 대표 메인 색상 | 테마 성격 및 용도 |
 | :--- | :--- | :--- | :--- |
+| **설문관리** | `surveyManagement` | 로즈 버건디 (`#A24D66`) | 설문 제작, 셋팅, 테스트 및 조사 배포 연동 (`--sm: #A24D66`, `--sm-dk: #833A50`, `--sm-bg: #FBF2F4`, `--sm-soft: #F3DDE3`, `--sm-line: #E6BAC6`) |
 | **H-SRT** | `hsrt` | 블루 (`#2563eb`) | 고객사 납품용 교차/빈도 통계 분석 (브랜드 화이트라벨 지원) |
 | **데이터관리** | `dataManagement` | 그린 (`#16a34a`) | 데이터 맵 관리, QA, 설문 테스트 |
 | **AI오픈분석** | `aiOpen` | 오렌지 (`#F97316`) | 오픈 응답 AI 정제 및 군집 분류 |
@@ -57,11 +58,12 @@
 설문온의 모든 화면은 **사이드바(좌측) + 헤더(20px 타이틀/툴바) + 본문(100% 핏) + 푸터(하단)**의 통일된 규격 프레임을 사용합니다.
 
 ### 공통 패키지 내장 레이아웃 및 글로벌 컴포넌트
-- `AppLayout.jsx`: 4대 서비스 공통 뼈대 (사이드바 + 메인 + 푸터 + 프로젝트 선택/등록 모달 `ProjectSelectionModal` + 우측 하단 플로팅 AI 챗봇 `SurveyonAssistant` + 설문온 파비콘/타이틀 자동 주입)
+- `AppLayout.jsx`: 5대 서비스 공통 뼈대 (사이드바 + 메인 + 푸터 + 프로젝트 선택/등록 모달 `ProjectSelectionModal` + 우측 하단 플로팅 AI 챗봇 `SurveyonAssistant` + 설문온 파비콘/타이틀 자동 주입)
 - `PageContainer.jsx`: 화면 내부 높이 100% 규격 및 내부 패딩/스크롤 컨테이너
 - `PageHeader.jsx`: 공통 상단 타이틀 바 & 검색창/저장버튼 액션 툴바
 - `PageFooter.jsx`: 공통 하단 푸터
 - `KendoGrid` / `KendoGridV2` / `KendoGridV3` / `GridDataCount` / `ExcelColumnMenu`: 설문온 표준 그리드 래퍼 및 건수 표시/엑셀 필터 컴포넌트
+- `ThemedKendoChart` / `useSurveyonChartTheme` / `getSurveyonChartTheme`: 대메뉴별 테마 컬러 및 H-SRT 고객사 브랜드 화이트라벨 색상이 자동 반영되는 Kendo Chart 표준 래퍼 및 옵션 훅
 
 ### 실전 화면 개발 예시 코드
 ```jsx
@@ -132,6 +134,45 @@ export default MyServicePage;
 </PageContainer>
 ```
 > **자동 테마 연동**: `surveyon-theme.css`가 적용되어 있으므로 그리드의 헤더, 행 호버(Hover), 행 선택(`k-selected`) 색상이 대메뉴 테마에 맞춰 **자동으로 100% 연동**됩니다.
+
+### 📈 Kendo Chart 테마 자동 연동 사용법 (`ThemedKendoChart` / `useSurveyonChartTheme`)
+Kendo `<Chart>`는 SVG로 렌더링되어 CSS만으로는 막대/선 색상이 바뀌지 않으므로, 반드시 `surveyon-common`의 **`ThemedKendoChart`** 또는 **`useSurveyonChartTheme()`** 훅을 사용하여 대메뉴 시그니처 컬러(및 H-SRT 고객사 브랜드 컬러)를 연동합니다:
+```jsx
+import { ThemedKendoChart, useSurveyonChartTheme } from 'surveyon-common';
+import {
+  ChartSeries, ChartSeriesItem,
+  ChartCategoryAxis, ChartCategoryAxisItem,
+  ChartValueAxis, ChartValueAxisItem,
+  ChartLegend, ChartTooltip
+} from '@progress/kendo-react-charts';
+
+const SampleChartCard = ({ categories, seriesData }) => {
+  const { axisDefaults, legendDefaults } = useSurveyonChartTheme();
+
+  return (
+    <div className="surveyon-chart-card">
+      <div className="surveyon-chart-card__header">
+        <h4 className="surveyon-chart-card__title">응답 추이</h4>
+      </div>
+      <div className="surveyon-chart-card__body">
+        <ThemedKendoChart>
+          <ChartTooltip visible={true} />
+          <ChartLegend {...legendDefaults} />
+          <ChartCategoryAxis>
+            <ChartCategoryAxisItem categories={categories} {...axisDefaults} />
+          </ChartCategoryAxis>
+          <ChartValueAxis>
+            <ChartValueAxisItem {...axisDefaults} />
+          </ChartValueAxis>
+          <ChartSeries>
+            <ChartSeriesItem type="column" name="완료" data={seriesData} />
+          </ChartSeries>
+        </ThemedKendoChart>
+      </div>
+    </div>
+  );
+};
+```
 
 ### 🔔 전역 모달(Modal) & 로딩 스피너(LoadingSpinner) 사용법
 설문온 표준 알림/확인 팝업은 브라우저 기본 `alert()` 대신 `modalContext`를 사용합니다:
@@ -225,9 +266,10 @@ function App() {
 }
 ```
 
-### 사이드바 메뉴 커스터마이징 규칙 (`node_modules` 수정 금지)
-- 공통 패키지(`surveyon-common`) 설치 환경에서는 `node_modules` 내부의 `AppSidebar.jsx`를 직접 수정하지 않습니다.
-- 각 프로젝트의 `src/App.jsx`에서 `<AppLayout service="..." sidebarProps={{ brand, menuGroups }} />` 형태로 `sidebarProps`를 전달하여 해당 서비스의 좌측 메뉴와 로고 클릭 이동 경로를 오버라이드합니다:
+### 사이드바 메뉴 운영 및 커스터마이징 규칙 (`node_modules` 수정 금지)
+- 공통 패키지(`surveyon-common`) 설치 환경에서는 `node_modules` 내부의 `AppSidebar.jsx`를 절대 직접 수정하지 않습니다.
+- **정식 메뉴 및 타 서버 이동 URL 등록**: 전체 서비스 화면에 공통 반영되어야 하는 신규 메뉴 추가 및 담당자별 IIS/웹서버 URL 연결은 **테마/사이드바 마스터(`surveyon-theme.git`)** 에게 `[대메뉴 / 메뉴명 / URL 경로 / 노출 권한]`을 요청하여 통합 반영·배포합니다.
+- **로컬 개발/임시 오버라이드**: 개발 중 본인 프로젝트에서 임시로 좌측 메뉴를 테스트해야 할 때만 `src/App.jsx`에서 `<AppLayout service="..." sidebarProps={{ brand, menuGroups }} />` 형태로 `sidebarProps`를 전달해 로컬 프리뷰할 수 있습니다:
 ```jsx
 const sidebarProps = useMemo(() => ({
   brand: {
@@ -264,13 +306,16 @@ const sidebarProps = useMemo(() => ({
 
 설문온에서 사용하는 Kendo UI React 컴포넌트(`@progress/kendo-react-*`)는 유료 상용 라이브러리로, 라이선스가 활성화되어 있어야 개발 및 빌드 시 워터마크 배너가 표시되지 않습니다.
 
-### 1) 라이선스 파일 배치
-프로젝트 최상위 루트 디렉토리에 **`telerik-license.txt`** 파일이 반드시 존재해야 합니다.
+### 1) 라이선스 파일 위치 및 배치
+사내 공용 드라이브(J방)의 아래 폴더에서 **`telerik-license.txt`** 파일을 복사해 프로젝트 최상위 루트 디렉토리에 넣습니다.
+```text
+J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact
+```
 ```
 설문온 프로젝트 루트/
 ├── src/
 ├── package.json
-└── telerik-license.txt   <-- [필수 파일]
+└── telerik-license.txt   <-- [필수 파일: J방에서 복사]
 ```
 
 ### 2) 새 개발자 PC 또는 신규 프로젝트 초기 세팅 방법
@@ -345,17 +390,21 @@ if (String(res?.success) === '777') {
 
 ---
 
-### 🌐 방식 B. 별도 서버 분리 배포 시 (Nginx 리버스 프록시 방식)
-A개발자가 완전히 다른 독립된 서버(포트)에 자체 빌드하여 배포하고, 사용자는 같은 창에서 메뉴를 이동할 때 사용하는 방식입니다.
+### 🌐 방식 B. 담당자별 독립 IIS / 웹서버 분리 배포 시 (동일 도메인 하위 경로 분기)
+각 담당자가 독립된 IIS 가상 디렉터리(또는 Nginx 리버스 프록시 하위 경로)에 자체 빌드하여 배포하고, 사용자는 같은 창에서 메뉴를 이동할 때 사용하는 표준 방식입니다.
 
 ```mermaid
 flowchart TD
-    User["사용자 브라우저 (https://surveyon.co.kr)"] --> Nginx["Nginx Reverse Proxy (동일 도메인)"]
-    Nginx -->|/data_status/*| Server1["내 서버 (H-SRT 앱)"]
-    Nginx -->|/field_management/*| Server2["A개발자 서버 (실사관리 앱)"]
+    User["사용자 브라우저 (동일 도메인: https://stest.hrc.kr)"] --> Gateway["IIS 가상 디렉터리 / Reverse Proxy (경로 분기)"]
+    Gateway -->|/data_status/*| Server1["H-SRT 서버"]
+    Gateway -->|/data_management/*| Server2["데이터관리 서버"]
+    Gateway -->|/field_management/*| Server3["실사관리 서버"]
+    Gateway -->|/ai_open_analysis/*| Server4["AI오픈분석 서버"]
 ```
 
-#### 1) Nginx 설정 (경로 분기)
+#### 1) 웹서버 설정 (IIS 가상 디렉터리 또는 Nginx 경로 분기)
+- **IIS 가상 디렉터리/애플리케이션 배포 시**: 상위 도메인 사이트 아래에 담당 서비스 경로(예: `/data_management`, `/field_management`)로 등록하고, 하위 라우트 새로고침(`F5`) 시 404가 나지 않도록 `web.config`에 해당 가상 디렉터리 `index.html`로 연결되는 URL Rewrite 규칙을 포함합니다.
+- **Nginx 리버스 프록시 분기 시**:
 ```nginx
 server {
     listen 80;

@@ -1,6 +1,6 @@
 # 🚀 설문온(SulmunOn) 공통 스타터 킷 (`surveyon-common`)
 
-> **설문온 4대 대메뉴 서비스의 테마, 공통 레이아웃 프레임, 사이드바, 전역 모달/로딩바, Redux Auth 스토어 및 Kendo UI 표준 규격을 완벽하게 제공하는 공통 라이브러리 패키지입니다.**
+> **설문온 5대 대메뉴 서비스의 테마, 공통 레이아웃 프레임, 사이드바, 전역 모달/로딩바, Redux Auth 스토어 및 Kendo UI 표준 규격을 완벽하게 제공하는 공통 라이브러리 패키지입니다.**
 
 ---
 
@@ -30,7 +30,7 @@ npm install git+https://github.com/woojungeun97/surveyon-theme.git
 ---
 
 ## 2. Kendo UI 라이선스 활성화
-1. 프로젝트 최상위 루트에 `.env` 파일을 생성하고 `TELERIK_LICENSE=...` 키를 등록합니다 (상세 키는 `DEVELOPER_QUICK_START.md` 참고).
+1. 사내 공용 드라이브(J방) `J:\01. 각 부서 내 자료\15. 솔루션본부\Z. AI솔루션팀\KendoReact` 폴더에 있는 **`telerik-license.txt`** 파일을 프로젝트 최상위 루트(`package.json` 위치)에 복사해 넣습니다.
 2. 터미널에서 라이선스 활성화 명령 실행 후 개발 서버 재시작:
    ```bash
    npx kendo-ui-license activate
@@ -47,7 +47,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
-  base: '/field_management/', // 담당 서비스 표준 베이스 경로 ('/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
+  base: '/field_management/', // 담당 서비스 표준 베이스 경로 ('/survey_management/', '/data_status/', '/data_management/', '/ai_open_analysis/', '/field_management/')
   plugins: [react()],
   resolve: {
     alias: {
@@ -149,7 +149,7 @@ import MyScreenPage from './MyScreenPage';
 function App() {
   return (
     <Routes>
-      {/* 4대 서비스 키: 'hsrt' | 'dataManagement' | 'aiOpen' | 'fieldManagement' */}
+      {/* 5대 서비스 키: 'surveyManagement' | 'hsrt' | 'dataManagement' | 'aiOpen' | 'fieldManagement' */}
       <Route element={<AppLayout service="dataManagement" />}>
         <Route path="/" element={<MyScreenPage />} />
         <Route path="/my_screen" element={<MyScreenPage />} />
@@ -209,4 +209,4 @@ export default MyScreenPage;
 ## 6. 상세 종합 가이드 문서 (읽는 순서)
 1. **`DEVELOPER_QUICK_START.md`**: 5분 프로젝트 초기 세팅, 화면/버튼/API/모달 실전 템플릿 및 FAQ
 2. **`AI_CODING_RULES.md`**: AI 코딩 에이전트(Cursor, Antigravity, Claude 등)용 필수 제약조건 지침서
-3. **`THEME_DEVELOPMENT_GUIDE.md`**: 4대 대메뉴 테마 변수, 크롤링 표준 ID 전체 명세, Nginx 멀티서버 배포 아키텍처 레퍼런스
+3. **`THEME_DEVELOPMENT_GUIDE.md`**: 5대 대메뉴 테마 변수, 크롤링 표준 ID 전체 명세, Nginx 멀티서버 배포 아키텍처 레퍼런스
