@@ -152,11 +152,11 @@
 .page-header-title-text,
 .page-header-title-text span {
     display: inline-flex;
-    align-items: baseline;
-    gap: 7px;
+    align-items: center;
+    gap: 6px;
     font-size: 20px;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1;
     letter-spacing: -0.5px;
     color: var(--ds-text-main, #1e293b);
 }
@@ -164,8 +164,14 @@
 .page-header-title-text span.page-header-breadcrumb {
     font-size: 16px;
     font-weight: 600;
+    line-height: 1;
     color: #64748b;
     letter-spacing: -0.35px;
+}
+
+.page-header-breadcrumb-chevron {
+    color: #94a3b8;
+    flex-shrink: 0;
 }
 
 /* 설문온 시그니처: 제목 앞 테마별 세로 막대 */

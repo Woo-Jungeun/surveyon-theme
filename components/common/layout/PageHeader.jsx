@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Save, Plus, Trash2, Info } from 'lucide-react';
+import { Search, Save, Plus, Trash2, Info, ChevronRight } from 'lucide-react';
 import './PageLayout.css';
 
 /**
@@ -64,10 +64,18 @@ const PageHeader = ({
                         {typeof title === 'string' && /\s[>›]\s/.test(title) ? (() => {
                             const parts = title.split(/\s[>›]\s/);
                             const mainTitle = parts.pop();
-                            const prefix = parts.join(' › ');
                             return (
                                 <>
-                                    <span className="page-header-breadcrumb">{prefix} &rsaquo;</span>
+                                    {parts.map((seg, idx) => (
+                                        <React.Fragment key={idx}>
+                                            <span className="page-header-breadcrumb">{seg}</span>
+                                            <ChevronRight
+                                                size={16}
+                                                strokeWidth={2.2}
+                                                className="page-header-breadcrumb-chevron"
+                                            />
+                                        </React.Fragment>
+                                    ))}
                                     <span>{mainTitle}</span>
                                 </>
                             );
