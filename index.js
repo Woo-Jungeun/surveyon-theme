@@ -10,6 +10,7 @@ export { default as PageContainer } from './components/common/layout/PageContain
 export { default as PageHeader } from './components/common/layout/PageHeader.jsx';
 export { default as PageFooter } from './components/common/layout/PageFooter.jsx';
 export { default as SubSidebar, SURVEYON_SUB_SIDEBAR_PRESETS } from './components/common/layout/SubSidebar.jsx';
+export { default as StandaloneLoginGate } from './components/common/layout/StandaloneLoginGate.jsx';
 
 // 2. 통합 사이드바 & 프로젝트 선택/권한/대시보드 모달
 export { default as AppSidebar } from './components/common/sidebar/AppSidebar.jsx';

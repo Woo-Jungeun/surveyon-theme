@@ -1,13 +1,21 @@
 import api from "./Api.js";
 import { useDispatch } from "react-redux";
 import { useMutation } from "react-query";
-import { login } from "../redux/action/AuthAction";
+import { login, logout } from "../redux/action/AuthAction.jsx";
 import { useCookies } from 'react-cookie';
 import { useContext } from "react";
 import { modalContext } from "../../components/common/Modal.jsx";
 import { AES256 } from "../utils/AES256";
 import { useNavigate, useLocation } from "react-router-dom";
 import { persistor } from "../redux/store/StorePersist.jsx";
+import { setCookie as setBrowserCookie, deleteCookie as deleteBrowserCookie } from "../../config/axios/Axios.jsx";
+
+const MASTER_USER_ID = "onmaster";
+const MASTER_GROUP_CODE = "12345678";
+
+const isLocalDevHost = () =>
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
 export function LoginApi() {
     const dispatch = useDispatch();
@@ -43,26 +51,82 @@ export function LoginApi() {
                     const out = parseOutput(res?.output);
                     const info = Array.isArray(out) ? out[0] : out || {};
                     const { username = "", groupposition = "", loginkey = "" } = info;
+                    const resolvedUserId = String(v?.user ?? "").trim();
+                    const resolvedGroupCode = String(
+                        info?.groupcode ||
+                        info?.groupCode ||
+                        res?.groupcode ||
+                        res?.groupCode ||
+                        res?.resultjson?.groupCode ||
+                        res?.resultjson?.groupcode ||
+                        (resolvedUserId === MASTER_USER_ID ? MASTER_GROUP_CODE : "")
+                    ).trim();
+                    const rawEmpShowMenu = res?.show_menus ?? res?.showmenu ?? info?.showmenu ?? "";
+                    const empShowMenu = Array.isArray(rawEmpShowMenu) ? rawEmpShowMenu.join(",") : String(rawEmpShowMenu || "").trim();
+                    const isMaster = Boolean(
+                        res?.isMaster ||
+                        info?.isMaster ||
+                        resolvedUserId === MASTER_USER_ID ||
+                        resolvedGroupCode === MASTER_GROUP_CODE ||
+                        empShowMenu.toUpperCase() === "ALL"
+                    );
+
+                    if (resolvedGroupCode) {
+                        sessionStorage.setItem("groupcode", resolvedGroupCode);
+                    } else {
+                        sessionStorage.removeItem("groupcode");
+                    }
+                    if (isMaster) {
+                        sessionStorage.setItem("showmenu", "ALL");
+                    } else if (empShowMenu) {
+                        sessionStorage.setItem("showmenu", empShowMenu);
+                    } else {
+                        sessionStorage.removeItem("showmenu");
+                    }
+                    if (resolvedUserId) {
+                        sessionStorage.setItem("userId", resolvedUserId);
+                    }
+                    sessionStorage.removeItem("surveyon_dev_preview_bypass");
+                    localStorage.removeItem("hsrtCustomerState");
+                    sessionStorage.setItem("login", JSON.stringify({ isLogin: true }));
+
+                    const cookieOptions = { path: "/", sameSite: "Lax" };
+                    const authToken = String(
+                        res?.token ||
+                        res?.Token ||
+                        res?.["X-Auth-Token"] ||
+                        res?.resultjson?.token ||
+                        res?.resultjson?.Token ||
+                        info?.token ||
+                        info?.Token ||
+                        loginkey ||
+                        ""
+                    ).trim();
+                    const finalLoginKey = String(loginkey || authToken || "").trim();
+
+                    if (finalLoginKey) {
+                        setBrowserCookie("TOKEN", finalLoginKey, cookieOptions);
+                        setCookie("TOKEN", finalLoginKey, cookieOptions);
+                    }
+                    if (authToken) {
+                        setBrowserCookie("X-Auth-Token", authToken, cookieOptions);
+                        setCookie("X-Auth-Token", authToken, cookieOptions);
+                    }
 
                     dispatch(
                         login({
-                            userId: v?.user ?? "",
+                            userId: resolvedUserId,
                             userNm: username,
+                            userName: username,
                             userGroup: groupposition,
+                            groupCode: resolvedGroupCode,
+                            isMaster,
                         })
                     );
-                    const cookieOptions = { path: "/", sameSite: "Lax" };
-                    if (loginkey) {
-                        setCookie("TOKEN", loginkey, cookieOptions);
+
+                    if (!v?.stayOnCurrentPage) {
+                        navigate(from, { replace: true, state: originalState });
                     }
-                    if (res?.Token) {
-                        setCookie("X-Auth-Token", res.Token, cookieOptions);
-                    } else if (res?.["X-Auth-Token"]) {
-                        setCookie("X-Auth-Token", res["X-Auth-Token"], cookieOptions);
-                    }
-                    localStorage.removeItem("hsrtCustomerState");
-                    sessionStorage.setItem("login", JSON.stringify({ isLogin: true }));
-                    navigate(from, { replace: true, state: originalState });
                 }
             },
             onError: () => {
@@ -171,11 +235,14 @@ export function LoginApi() {
         },
         {
             onSuccess: (res, v) => {
+                deleteBrowserCookie("TOKEN", { path: "/" });
+                deleteBrowserCookie("X-Auth-Token", { path: "/" });
                 removeCookie("TOKEN", { path: "/" });
                 removeCookie("X-Auth-Token", { path: "/" });
                 localStorage.removeItem("X-Auth-Token");
                 sessionStorage.clear();
                 localStorage.removeItem("hsrtCustomerState");
+                dispatch(logout());
                 v?.options?.onSuccess?.();
             },
             onError: (_, v) => {
@@ -197,10 +264,17 @@ export function LoginApi() {
                     if (res?.errorCode === "704") {
                         const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
                         await persistor.purge();
+                        deleteBrowserCookie("TOKEN", { path: "/" });
+                        deleteBrowserCookie("X-Auth-Token", { path: "/" });
                         removeCookie("TOKEN", { path: "/" });
                         removeCookie("X-Auth-Token", { path: "/" });
                         sessionStorage.clear();
-                        navigate(isCustomer ? "/cs" : "/login");
+                        dispatch(logout());
+                        if (isLocalDevHost()) {
+                            window.location.reload();
+                        } else {
+                            navigate(isCustomer ? "/cs" : "/login");
+                        }
                     }
                 } catch (e) {
                     console.error("Token validation error", e);
@@ -209,10 +283,17 @@ export function LoginApi() {
             onError: async () => {
                 const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
                 await persistor.purge();
+                deleteBrowserCookie("TOKEN", { path: "/" });
+                deleteBrowserCookie("X-Auth-Token", { path: "/" });
                 removeCookie("TOKEN", { path: "/" });
                 removeCookie("X-Auth-Token", { path: "/" });
                 sessionStorage.clear();
-                navigate(isCustomer ? "/cs" : "/login");
+                dispatch(logout());
+                if (isLocalDevHost()) {
+                    window.location.reload();
+                } else {
+                    navigate(isCustomer ? "/cs" : "/login");
+                }
             }
         }
     );

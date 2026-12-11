@@ -26,7 +26,7 @@
 - ❌ **차트 시리즈 색상 Hex 하드코딩 금지**: 차트/시각화 구현 시 반드시 `@progress/kendo-react-charts`와 `surveyon-common`의 **`ThemedKendoChart`** 또는 **`useSurveyonChartTheme()`**(`seriesColors`, `axisDefaults`, `legendDefaults`)을 사용하여 대메뉴 테마 및 H-SRT 고객사 브랜드 색상이 자동 연동되도록 작성하십시오.
 - ✅ **모든 신규 페이지는 `<PageContainer>`로 래핑**: 화면 높이 100% 핏을 반드시 유지해야 합니다.
 - ✅ **신규 프로젝트 구성 시 React 18(`^18.2.0`) 고정, `.env` 및 `main.jsx`에 Kendo 라이센스(`import '@progress/kendo-licensing'`) 등록, CSS import 순서(`all.css` 먼저 → `surveyon-theme.css` 나중) 엄수** (순서가 바뀌면 Kendo 기본 다홍색 `#ff6358`이 테마 선택색을 덮어씁니다).
-- ✅ **공통 내장 기능 중복 구현 금지**: `<AppLayout>`에는 이미 **프로젝트 선택/등록 모달(`ProjectSelectionModal`)**, **우측 하단 플로팅 AI 챗봇(`SurveyonAssistant`)**, **설문온 파비콘(`favicon.svg`) 및 타이틀(`설문온`)**이 기본 내장되어 있으므로 개별 프로젝트에서 이를 다시 만들지 마십시오.
+- ✅ **공통 내장 기능 중복 구현 금지**: `<AppLayout>`에는 이미 **로컬 단독 개발용 자동 로그인 게이트(`StandaloneLoginGate`)**, **프로젝트 선택/등록 모달(`ProjectSelectionModal`)**, **우측 하단 플로팅 AI 챗봇(`SurveyonAssistant`)**, **설문온 파비콘(`favicon.svg`) 및 타이틀(`설문온`)**이 기본 내장되어 있으므로 개별 프로젝트에서 별도의 `/login` 화면이나 모달을 다시 만들지 마십시오.
 - ✅ **크롤링 및 자동화 테스트용 고유 `id` 속성 필수 부여**: 표준 ID 체계를 누락하지 마십시오.
 
 ---
@@ -191,7 +191,7 @@ import { PageContainer } from 'surveyon-common';
 - **이미 `surveyon-common`에 내장되어 바로 import 가능한 공통 레이아웃·모달 및 API 훅**:
   - 2차 세부메뉴 사이드바: **`SubSidebar`** (`<PageContainer subSidebar={<SubSidebar preset="surveySetting" activeKey="quota" />}>` 또는 `items={[...]}` 전달 — 세부메뉴별로 담당자/IIS가 나뉘는 설문관리 등은 마스터 프리셋 `preset`을 사용해 추후 마스터가 URL을 일괄 연결할 수 있게 하고, 임의의 2차 사이드바 CSS를 별도 작성하지 마십시오.)
   - 차트 테마: `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES`
-  - 모달/챗봇: `ProjectSelectionModal` (`<AppLayout>`에 기본 내장), `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` (`<AppLayout>`에 기본 내장)
+  - 인증/모달/챗봇: `StandaloneLoginGate` (`<AppLayout>` 로컬 미로그인 시 자동 표시), `ProjectSelectionModal` (`<AppLayout>`에 기본 내장), `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` (`<AppLayout>`에 기본 내장)
   - 내장 API 훅: `MainListApi`, `ProEnterApi`, `ProPermissionApi`, `VariablePageApi`, `ChatApi`
 
 ### 3-2. Kendo React Chart 필수 사용 규격 (`ThemedKendoChart` / `useSurveyonChartTheme`)

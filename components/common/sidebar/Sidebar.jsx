@@ -1,12 +1,14 @@
 import React, { useState, useRef, useEffect, useContext } from "react";
 import {
-    Home, ChevronRight, ChevronLeft, User, LogOut, Menu, Clock, ChevronDown, Settings, ShieldCheck, BookOpen, Lock, Check
+    Home, ChevronRight, ChevronLeft, User, LogOut, LogIn, Menu, Clock, ChevronDown, Settings, ShieldCheck, BookOpen, Lock, Check
 } from "lucide-react";
 import { useNavigate, useLocation, NavLink, Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useCookies } from "react-cookie";
 import { modalContext } from "../Modal.jsx";
 import { persistor } from "../../../common/redux/store/StorePersist.jsx";
+import { logout } from "../../../common/redux/action/AuthAction.jsx";
+import { deleteCookie as deleteBrowserCookie } from "../../../config/axios/Axios.jsx";
 import { LoginApi } from "../../../common/queries/LoginApi.js";
 import { logMenuEnter } from "../../../common/queries/MainListApi.js";
 import DefaultProPermissionModal from "./modals/ProPermissionModal.jsx";
@@ -39,6 +41,7 @@ const Sidebar = ({
 }) => {
     const navigate = useNavigate();
     const location = useLocation();
+    const dispatch = useDispatch();
     const [, , removeCookie] = useCookies();
     const auth = useSelector((store) => store.auth);
     const modal = useContext(modalContext);
@@ -222,7 +225,23 @@ const Sidebar = ({
         });
     }, [location.pathname, location.search, menuGroups]);
 
+    const isLocalDevHost = typeof window !== "undefined" && (
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+    );
+    const isPreviewBypassMode = !auth?.isLogin && typeof window !== "undefined" && sessionStorage.getItem("surveyon_dev_preview_bypass") === "true";
+
+    const handleExitPreviewBypass = () => {
+        setUserOpen(false);
+        sessionStorage.removeItem("surveyon_dev_preview_bypass");
+        window.dispatchEvent(new Event("surveyon:exit-preview-bypass"));
+    };
+
     const handleLogout = async () => {
+        if (isPreviewBypassMode) {
+            handleExitPreviewBypass();
+            return;
+        }
         modal.showConfirm("알림", "로그아웃하시겠습니까?", {
             btns: [
                 { title: "취소", background: "#75849a" },
@@ -230,20 +249,24 @@ const Sidebar = ({
                     title: "로그아웃",
                     click: async () => {
                         try {
-                            const res = await logoutMutation.mutateAsync({ user: auth?.user?.userId, gb: "out" });
-                            if (String(res?.success) === '777') {
-                                const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
-                                await persistor.purge();
-                                removeCookie("TOKEN", { path: "/" });
-                                sessionStorage.clear();
-                                localStorage.removeItem("hsrtCustomerState");
-                                window.location.href = isCustomer ? "/cs" : "/login";
-                            } else {
-                                modal.showAlert("알림", "로그아웃 실패");
-                            }
+                            await logoutMutation.mutateAsync({ user: auth?.user?.userId, gb: "out" });
                         } catch (e) {
-                            console.error(e);
-                            modal.showAlert("알림", "오류가 발생했습니다.");
+                            console.warn("logout request warning", e);
+                        } finally {
+                            const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
+                            await persistor.purge();
+                            deleteBrowserCookie("TOKEN", { path: "/" });
+                            deleteBrowserCookie("X-Auth-Token", { path: "/" });
+                            removeCookie("TOKEN", { path: "/" });
+                            removeCookie("X-Auth-Token", { path: "/" });
+                            sessionStorage.clear();
+                            localStorage.removeItem("hsrtCustomerState");
+                            dispatch(logout());
+                            if (isLocalDevHost) {
+                                window.location.reload();
+                            } else {
+                                window.location.href = isCustomer ? "/cs" : "/login";
+                            }
                         }
                     },
                 },
@@ -716,8 +739,8 @@ const Sidebar = ({
                                     </button>
                                 )}
                                 <button className="logout-btn" onClick={handleLogout}>
-                                    <LogOut size={16} />
-                                    <span>로그아웃</span>
+                                    {isPreviewBypassMode ? <LogIn size={16} /> : <LogOut size={16} />}
+                                    <span>{isPreviewBypassMode ? "설문온 계정 로그인" : "로그아웃"}</span>
                                 </button>
                             </div>
                         )}
@@ -733,7 +756,9 @@ const Sidebar = ({
                             {!isCollapsed && (
                                 <div className="user-info">
                                     <span className="user-name">
-                                        {isHsrtCustomer ? "H-SRT고객" : `${auth?.user?.userNm || "사용자"}님`}
+                                        {isPreviewBypassMode
+                                            ? "UI 미리보기 모드"
+                                            : (isHsrtCustomer ? "H-SRT고객" : `${auth?.user?.userNm || auth?.user?.userName || "사용자"}님`)}
                                     </span>
                                 </div>
                             )}

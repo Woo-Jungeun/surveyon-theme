@@ -305,6 +305,7 @@ export default App;
 
 > [!NOTE]
 > **`<AppLayout>`에 기본 내장된 공통 기능 (별도 구현 불필요)**
+> - **로컬 단독 개발용 내장 로그인 게이트 (`StandaloneLoginGate`)**: 로컬(`localhost` / `127.0.0.1`)에서 미로그인 상태로 실행하면 설문온 개발 환경 로그인 창이 자동으로 표시됩니다. 본인 설문온 계정으로 로그인하면 프록시(`^/APIs -> https://stest.hrc.kr`)를 통해 실제 `TOKEN` / `X-Auth-Token` 인증과 프로젝트 선택 팝업이 즉시 연동되며, 오프라인 디자인 확인용 `[로그인 없이 UI 레이아웃만 미리보기]` 버튼도 함께 제공됩니다. *(실제 서버 배포 시에는 메인 로그인 세션이 자동 공유되며 미로그인 시 `/login`으로 자동 이동합니다.)*
 > - **프로젝트 선택/등록 모달 (`ProjectSelectionModal`)**: 좌측 사이드바 상단의 **[프로젝트 변경]** 버튼을 클릭하면 프로젝트 목록 조회, 신규 등록(POF 연동), 프로젝트 병합 팝업이 자동으로 열립니다.
 > - **플로팅 AI 챗봇 (`SurveyonAssistant`)**: 화면 우측 하단에 설문온 AI 챗봇 아이콘과 대화창이 자동으로 표시되며, 좌측 사이드바 하단에서 사용자가 직접 챗봇 아이콘 표시/숨김(ON/OFF)을 토글할 수 있습니다 (특정 화면에서 강제로 숨기려면 `<AppLayout hideAssistant={true}>` 전달).
 > - **공식 파비콘 및 탭 타이틀**: 브라우저 탭의 설문온 아이콘(`favicon.svg`)과 기본 타이틀(`설문온`)이 자동 적용됩니다.
@@ -320,7 +321,7 @@ export default App;
 
 | 분류 | Export 명칭 | 설명 및 용도 |
 | :--- | :--- | :--- |
-| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `SubSidebar`, `AppSidebar` | 5대 대메뉴 표준 프레임, 상단 타이틀/검색/액션 바, 좌측 1차 사이드바 및 화면별 2차 세부메뉴 사이드바 |
+| **레이아웃** | `AppLayout`, `PageContainer`, `PageHeader`, `PageFooter`, `SubSidebar`, `AppSidebar`, `StandaloneLoginGate` | 5대 대메뉴 표준 프레임(로컬 자동 로그인 게이트 내장), 상단 타이틀/검색/액션 바, 좌측 1차 사이드바 및 화면별 2차 세부메뉴 사이드바 |
 | **그리드 & 유틸** | `KendoGrid`, `KendoGridV2`, `KendoGridV3`, `GridData`, `ExcelColumnMenu`, `GridDataCount` | 설문온 표준 Kendo Grid 래퍼, 엑셀식 컬럼 필터 메뉴, 상단 `전체 N건 \| 선택 N건` 카운터 |
 | **차트 & 시각화** | `ThemedKendoChart`, `useSurveyonChartTheme`, `getSurveyonChartTheme`, `SURVEYON_CHART_PALETTES` | 대메뉴 테마 및 H-SRT 고객사 브랜드 색상이 자동 주입되는 Kendo Chart 래퍼 및 팔레트/축/범례 옵션 훅 |
 | **공통 모달 & 챗봇** | `ProjectSelectionModal`, `ProPermissionModal`, `NewDataModal`, `PageListPopup`, `SurveyonAssistant` | 프로젝트 선택/등록 모달, 권한 관리 모달, 데이터 추가 모달, H-SRT 페이지 설정 팝업, AI 챗봇 |
@@ -644,3 +645,8 @@ function SampleComponent() {
 ### Q6. `does not provide an export named 'default'` 에러가 나거나 모달/스피너 Context가 동작하지 않습니다.
 - `vite.config.js`의 `optimizeDeps`에 `exclude: ['surveyon-common']`과 `include: ['prop-types', 'crypto-js', 'moment', 'html2canvas', 'axios', 'react-cookie', 'redux', 'redux-persist', '@reduxjs/toolkit']`가 모두 설정되어 있는지 확인하세요 (본 문서 [2-3절 `vite.config.js` 템플릿](#3-viteconfigjs-esm-호환-훅-충돌-방지--cors-프록시) 참고).
 - 설정 변경 후에는 `node_modules/.vite` 캐시를 지우거나 `npx vite --force`로 개발 서버를 재시작하세요.
+
+### Q7. 로컬(`localhost`)에서 새 프로젝트를 단독으로 띄웠을 때 로그인 정보와 조사 선택은 어떻게 연동하나요?
+- 최신 `surveyon-common`의 `<AppLayout>`에는 로컬 단독 개발 환경(`localhost` / `127.0.0.1`) 전용 **내장 로그인 게이트(`StandaloneLoginGate`)**가 포함되어 있어 별도 `/login` 페이지를 만들 필요가 없습니다.
+- 미로그인 상태로 로컬 서버에 접속하면 자동으로 로그인 창이 뜨며, **본인 설문온 계정(ID/PW)**으로 로그인하면 `vite.config.js` 프록시(`^/APIs -> https://stest.hrc.kr`)를 통해 실제 `TOKEN`·`X-Auth-Token` 쿠키 세팅 및 조사 선택 팝업(`ProjectSelectionModal`)이 즉시 활성화됩니다.
+- 네트워크/계정 없이 화면 레이아웃만 빠르게 확인하고 싶을 때는 로그인 카드 하단의 **`[로그인 없이 UI 레이아웃만 미리보기]`** 버튼을 클릭하면 됩니다. *(기존 설치 프로젝트에 로그인 창이 뜨지 않는다면 `npm run theme:update`로 최신 패키지를 반영하세요.)*

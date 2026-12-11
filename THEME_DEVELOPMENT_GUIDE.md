@@ -58,7 +58,7 @@
 설문온의 모든 화면은 **사이드바(좌측) + 헤더(20px 타이틀/툴바) + 본문(100% 핏) + 푸터(하단)**의 통일된 규격 프레임을 사용합니다.
 
 ### 공통 패키지 내장 레이아웃 및 글로벌 컴포넌트
-- `AppLayout.jsx`: 5대 서비스 공통 뼈대 (사이드바 + 메인 + 푸터 + 프로젝트 선택/등록 모달 `ProjectSelectionModal` + 우측 하단 플로팅 AI 챗봇 `SurveyonAssistant` + 설문온 파비콘/타이틀 자동 주입)
+- `AppLayout.jsx`: 5대 서비스 공통 뼈대 (사이드바 + 메인 + 푸터 + 로컬 단독 개발용 내장 로그인 `StandaloneLoginGate` + 프로젝트 선택/등록 모달 `ProjectSelectionModal` + 우측 하단 플로팅 AI 챗봇 `SurveyonAssistant` + 설문온 파비콘/타이틀 자동 주입)
 - `PageContainer.jsx`: 화면 내부 높이 100% 규격 및 내부 패딩/스크롤 컨테이너 (`subSidebar` prop으로 2차 세부메뉴 자동 배치 지원)
 - `SubSidebar.jsx`: 각 화면 개발자가 세부메뉴 항목(`items` / `groups`)만 넘기면 대메뉴 테마 색상·접기/펼치기(`«`)·완료 상태 아이콘이 공통 디자인으로 적용되는 2차 세부메뉴 사이드바
 - `PageHeader.jsx`: 공통 상단 타이틀 바 & 검색창/저장버튼 액션 툴바
@@ -343,6 +343,8 @@ Jenkins 빌드 머신이나 Docker 배포 환경에서는 다음 중 하나로 �
 ## 5. 로그인 상태 및 토큰(X-Auth-Token) 유지 규격
 
 설문온은 사용자가 로그인하면 **쿠키(Cookie)**, **LocalStorage**, **SessionStorage**의 3단계로 인증 및 프로젝트 컨텍스트를 유지합니다.
+- **로컬 단독 개발(`localhost` / `127.0.0.1`) 시**: 개별 서비스 프로젝트에 `/login` 화면을 따로 만들지 않아도, 미로그인 상태에서 `<AppLayout>`이 내장 로그인 화면(`StandaloneLoginGate`)을 자동으로 렌더링하여 `vite.config.js` 프록시(`^/APIs -> https://stest.hrc.kr`)를 통해 실제 토큰(`TOKEN`, `X-Auth-Token`)과 프로젝트 선택 팝업(`ProjectSelectionModal`)을 즉시 연동합니다. (오프라인 UI 확인용 `[로그인 없이 UI 레이아웃만 미리보기]` 버튼 포함)
+- **운영/스테이징(`stest.hrc.kr` / `s.hrc.kr`) 배포 시**: 동일 도메인 메인 포털의 로그인 쿠키·세션이 자동 공유되어 내장 로그인 화면 없이 바로 본문이 렌더링되며, 미로그인 직접 진입 시에만 `/login`(고객 계정은 `/cs`)으로 리다이렉트됩니다.
 
 ### 1) 인증 토큰 저장 위치 및 명칭
 - **쿠키 (전역 공유, Path: `/`)**:

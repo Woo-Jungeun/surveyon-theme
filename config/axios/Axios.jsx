@@ -1,7 +1,12 @@
 import axios from "axios";
 import { persistor } from "../../common/redux/store/StorePersist.jsx";
 import store from "../../common/redux/store/Store";
+import { logout } from "../../common/redux/action/AuthAction.jsx";
 import { AES256 } from "../../common/utils/AES256";
+
+const isLocalDevHost = () =>
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
 /** 모드별 baseURL 계산 (dev: 프록시 타도록 "", prod: 절대 URL) */
 function joinURL(base, path) {
@@ -196,12 +201,18 @@ apiAxios.interceptors.response.use(function (response) {
         }
     }
     if (data.errorCode === "704") {
+        const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
         persistor.purge();
         deleteCookie("TOKEN", { path: "/" });
         deleteCookie("X-Auth-Token", { path: "/" });
         sessionStorage.clear();
         localStorage.removeItem("hsrtCustomerState");
-        window.location.href = "/login";
+        store.dispatch(logout());
+        if (isLocalDevHost()) {
+            window.location.reload();
+        } else {
+            window.location.href = isCustomer ? "/cs" : "/login";
+        }
     }
     if (data.errorCode === "404") {
         window.location.href = '/pageNotFound/PageNotFound';
@@ -217,12 +228,18 @@ apiAxios.interceptors.response.use(function (response) {
         const { status, data } = error.response || {};
 
         if (status === 401) {
+            const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
             await persistor.purge();
             deleteCookie("TOKEN", { path: "/" });
             deleteCookie("X-Auth-Token", { path: "/" });
             sessionStorage.clear();
             localStorage.removeItem("hsrtCustomerState");
-            window.location.href = "/login";
+            store.dispatch(logout());
+            if (isLocalDevHost()) {
+                window.location.reload();
+            } else {
+                window.location.href = isCustomer ? "/cs" : "/login";
+            }
             return Promise.reject(error);
         }
 

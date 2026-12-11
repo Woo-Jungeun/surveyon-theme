@@ -562,7 +562,7 @@ const AppSidebar = ({
     } else if (currentMode === "surveyManagement") {
       if (project.merge_pn) fetchDataInfo(project.merge_pn);
       window.dispatchEvent(new Event("pageSelected"));
-      navigate("/survey_management");
+      if (!location.pathname.startsWith("/survey_management")) navigate("/survey_management");
     }
   };
 
