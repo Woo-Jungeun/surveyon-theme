@@ -881,8 +881,8 @@
     padding: 24px;
     box-sizing: border-box;
     background:
-        radial-gradient(circle at 15% 20%, var(--theme-primary-bg, #eff6ff) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, var(--theme-primary-bg, #eff6ff) 0%, transparent 45%),
+        radial-gradient(circle at 15% 20%, var(--ds-primary-light, var(--primary-bg-selected, #eff6ff)) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, var(--ds-primary-light, var(--primary-bg-selected, #eff6ff)) 0%, transparent 45%),
         #f8fafc;
 }
 
@@ -911,9 +911,9 @@
     gap: 6px;
     padding: 5px 11px;
     border-radius: 999px;
-    background: var(--theme-primary-bg, #eff6ff);
-    border: 1px solid var(--theme-primary-border, #bfdbfe);
-    color: var(--theme-primary, #2563eb);
+    background: var(--ds-primary-light, var(--primary-bg-selected, #eff6ff));
+    border: 1px solid var(--primary-border, #bfdbfe);
+    color: var(--ds-primary, var(--primary-color, #2563eb));
     font-size: 12px;
     font-weight: 700;
     line-height: 1.2;
@@ -943,7 +943,7 @@
     width: 40px;
     height: 40px;
     border-radius: 11px;
-    background: var(--theme-primary, #2563eb);
+    background: var(--ds-primary, var(--primary-color, #2563eb));
     color: #ffffff;
     font-size: 15px;
     font-weight: 900;
@@ -1046,8 +1046,8 @@
 
 .standalone-login-input:focus {
     outline: none;
-    border-color: var(--theme-primary, #2563eb);
-    box-shadow: 0 0 0 3px var(--theme-primary-bg, rgba(37, 99, 235, 0.12));
+    border-color: var(--ds-primary, var(--primary-color, #2563eb));
+    box-shadow: 0 0 0 3px var(--ds-primary-light, rgba(37, 99, 235, 0.12));
 }
 
 .standalone-login-pw-toggle {
@@ -1088,8 +1088,13 @@
     user-select: none;
 }
 
-.standalone-login-remember input {
-    accent-color: var(--theme-primary, #2563eb);
+.standalone-login-remember input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0;
+    accent-color: var(--ds-primary, var(--primary-color, #2563eb));
     cursor: pointer;
 }
 

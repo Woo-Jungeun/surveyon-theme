@@ -7,8 +7,11 @@ import CryptoJS from "crypto-js";
  * - Key : UTF8.GetBytes(VITE_AES_KEY) (32바이트 사용)
  * - IV  : UTF8.GetBytes(VITE_AES_IV)  없으면 key 앞 16바이트 사용
  */
-const KEY_STR = (import.meta.env.VITE_AES_KEY || "").trim();
-const IV_STR  = (import.meta.env.VITE_AES_IV  || "").trim();
+const DEFAULT_AES_KEY = "cGZeWyxlli5N4FRSwMAsbbRoNzJEhFko";
+const DEFAULT_AES_IV  = "cGZeWyxlli5N4FRS";
+
+const KEY_STR = (import.meta.env.VITE_AES_KEY || DEFAULT_AES_KEY).trim();
+const IV_STR  = (import.meta.env.VITE_AES_IV  || DEFAULT_AES_IV).trim();
 
 function keyWA() {
   const full = CryptoJS.enc.Utf8.parse(KEY_STR);
