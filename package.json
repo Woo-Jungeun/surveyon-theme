@@ -1,6 +1,6 @@
 {
   "name": "surveyon-common",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "설문온(SulmunOn) 공통 테마, 레이아웃, 사이드바, 전역 모달 및 코어 상태 패키지",
   "main": "index.js",
   "type": "module",
