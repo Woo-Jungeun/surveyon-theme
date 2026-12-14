@@ -1,19 +1,44 @@
 /* ProPermissionModal.css - 프로젝트 선택 팝업 스타일 기반 */
 
 /* ============ CSS 변수 전역 오버라이드 (로딩 스피너 + Kendo 검색창) ============ */
+body:has(.pp-modal-overlay) .k-animation-container,
+body:has(.pp-modal-overlay) .survey-loading-spinner,
 .pp-modal-overlay,
 .pp-modal-container,
-body:has(.pp-modal-overlay) .k-animation-container,
-body:has(.pp-modal-overlay) .k-popup,
-body:has(.pp-modal-overlay) .survey-loading-spinner {
-    --primary-color: #5A4BFF;
+body:has(.pp-modal-overlay) .k-popup {
+    --primary-color: #5A4BFF !important;
+    --primary-hover: #4a3bef !important;
+    --primary-focus: #7C3AED !important;
+    --primary-dark: #3b2dd6 !important;
+    --primary-bg-light: rgba(90, 75, 255, 0.12) !important;
+    --primary-bg-medium: rgba(90, 75, 255, 0.2) !important;
+    --primary-bg-hover: #EBE7FF !important;
+    --primary-bg-selected: #F3F1FF !important;
+    --primary-border: #7C3AED !important;
+    --primary-border-light: #d8b4fe !important;
+    --primary-border-hover: #5A4BFF !important;
+    --primary-border-focus: #7C3AED !important;
+    --primary-text: #5A4BFF !important;
+    --ds-primary: #5A4BFF !important;
+    --ds-primary-hover: #4a3bef !important;
+    --ds-primary-light: #F3F1FF !important;
+    --ds-primary-border: #7C3AED !important;
+    --srt-brand: #7C3AED !important;
+    --srt-primary-25: #F9F8FF !important;
+    --srt-primary-50: #F3F1FF !important;
+    --srt-primary-100: #EDE9FE !important;
+    --srt-primary-200: #DDD6FE !important;
+    --srt-primary-300: #7C3AED !important;
+    --srt-primary-400: #A78BFA !important;
+    --srt-primary-500: #7C3AED !important;
+    --srt-primary-600: #5A4BFF !important;
+    --srt-primary-700: #4a3bef !important;
     --kendo-color-primary: #5A4BFF;
     --kendo-color-primary-hover: #4a3bef;
     --kendo-color-primary-active: #3b2dd6;
 }
 
 /* ============ 알림/확인 팝업 (orange-theme.modal → 보라색 오버라이드) ============ */
-/* common.css 패턴과 동일하게 ai_open_analysis에서 뜨는 orange-theme.modal을 보라색으로 교체 */
 body:has(.pp-modal-overlay) .orange-theme.modal .k-button-solid-primary,
 body:has(.pp-modal-overlay) .orange-theme.modal .btnM[themeColor="primary"] {
     background-color: #5A4BFF !important;
@@ -57,16 +82,21 @@ body:has(.pp-modal-overlay) .survey-loading-spinner::after {
     background-repeat: no-repeat !important;
 }
 
+html body:has(.pp-modal-overlay) .survey-loading-spinner .dot,
 body:has(.pp-modal-overlay) .survey-loading-spinner .dot {
+    background-color: #5A4BFF !important;
+    box-shadow: 0 2px 8px rgba(90, 75, 255, 0.4) !important;
     background: #5A4BFF !important;
 }
 
 /* ============ 드롭다운 검색창 주황 테두리 → 보라 ============ */
 body:has(.pp-modal-overlay) .k-searchbox {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
 }
 
 body:has(.pp-modal-overlay) .k-animation-container .k-searchbox {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
 }
 
@@ -228,7 +258,6 @@ body:has(.pp-modal-overlay) #nprogress .spinner-icon {
     pointer-events: none;
 }
 
-/* 툴팁 화살표 */
 .pp-delete-tooltip::after {
     content: '';
     position: absolute;
@@ -260,7 +289,6 @@ body:has(.pp-modal-overlay) #nprogress .spinner-icon {
 
 .pp-tooltip-header svg {
     color: #94a3b8;
-    /* 아이콘은 차분한 그레이 */
 }
 
 .pp-tooltip-body {
@@ -389,6 +417,10 @@ body:has(.pp-modal-overlay) #nprogress .spinner-icon {
     min-height: 0;
 }
 
+.pp-grid-wrap .k-grid .k-filter-row {
+    display: none !important;
+}
+
 .pp-del-btn {
     padding: 3px 10px;
     border-radius: 4px;
@@ -410,33 +442,59 @@ body:has(.pp-modal-overlay) #nprogress .spinner-icon {
 .pp-modal-container .k-input-solid,
 .pp-modal-container .k-picker,
 .pp-modal-container .k-dropdownlist {
-    border-color: #d8b4fe;
+    border-color: #d8b4fe !important;
 }
 
 .pp-modal-container .k-input:focus-within,
 .pp-modal-container .k-picker:focus-within,
 .pp-modal-container .k-dropdownlist.k-focus {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
     box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.18) !important;
 }
 
 .pp-modal-container .k-dropdownlist.k-picker>button,
+.pp-modal-container .k-dropdownlist .k-svg-icon,
+.pp-modal-container .k-dropdownlist svg,
+.pp-modal-container .k-dropdownlist svg path {
+    color: #5A4BFF !important;
+    fill: #5A4BFF !important;
+}
+
 .pp-modal-container .k-picker .k-input-button {
     background-color: #5A4BFF !important;
 }
 
-body:has(.pp-modal-overlay) .k-animation-container,
+html body:has(.pp-modal-overlay) .k-animation-container,
+html body:has(.pp-modal-overlay) .k-child-animation-container {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
 body:has(.pp-modal-overlay) .k-popup,
+html body:has(.pp-modal-overlay) .k-animation-container .k-popup,
+html body:has(.pp-modal-overlay) .k-animation-container .k-list-container,
+html body:has(.pp-modal-overlay) .k-animation-container .k-dropdownlist-popup,
+html body:has(.pp-modal-overlay) .k-animation-container .k-combobox-popup,
+html body:has(.pp-modal-overlay) .k-animation-container.k-animation-container-shown .k-popup,
 body:has(.pp-modal-overlay) .k-list-container {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
 }
 
 body:has(.pp-modal-overlay) .k-list .k-selected,
+html body:has(.pp-modal-overlay) .k-animation-container .k-list-item.k-selected,
+html body:has(.pp-modal-overlay) .k-animation-container .k-list-item.k-selected.k-focus,
+html body:has(.pp-modal-overlay) .k-animation-container .k-list-item.k-selected:hover,
+html body:has(.pp-modal-overlay) .k-popup .k-list-item.k-selected,
 body:has(.pp-modal-overlay) .k-list-item.k-selected {
     background-color: #F3F1FF !important;
     color: #5A4BFF !important;
 }
 
+html body:has(.pp-modal-overlay) .k-animation-container .k-list-item:hover:not(.k-selected),
+html body:has(.pp-modal-overlay) .k-popup .k-list-item:hover:not(.k-selected),
 body:has(.pp-modal-overlay) .k-list-item:hover {
     background-color: #EBE7FF !important;
     color: #5A4BFF !important;
@@ -461,37 +519,16 @@ body:has(.pp-modal-overlay) .k-list-item:hover {
     border: none !important;
 }
 
-/* DatePicker 입력창 기본 테두리(이중 테두리) 현상 제거 */
-.pp-modal-container .k-datepicker .k-input,
-.pp-modal-container .k-datepicker .k-input-solid {
-    border: none !important;
-}
 .pp-modal-container .k-datepicker {
     padding: 0 !important;
-}
-.pp-modal-container .k-datepicker .k-dateinput,
-.pp-modal-container .k-datepicker .k-input,
-.pp-modal-container .k-datepicker .k-input-solid {
-    border: none !important;
-}
-.pp-modal-container .k-datepicker .k-input-inner,
-.pp-modal-container .k-datepicker .k-dateinput:focus-within,
-.pp-modal-container .k-datepicker .k-input:focus-within,
-.pp-modal-container .k-datepicker .k-input-inner:focus {
-    border: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
 }
 
-/* DatePicker 텍스트 패딩 조정 (이중 테두리 제거 후 위치 보정) */
-.pp-modal-container .k-datepicker {
-    padding: 0 !important;
-}
 .pp-modal-container .k-datepicker .k-dateinput,
 .pp-modal-container .k-datepicker .k-input,
 .pp-modal-container .k-datepicker .k-input-solid {
     border: none !important;
 }
+
 .pp-modal-container .k-datepicker .k-input-inner,
 .pp-modal-container .k-datepicker .k-dateinput:focus-within,
 .pp-modal-container .k-datepicker .k-input:focus-within,
@@ -501,6 +538,7 @@ body:has(.pp-modal-overlay) .k-list-item:hover {
     outline: none !important;
     background: transparent !important;
 }
+
 .pp-modal-container .k-datepicker .k-input-inner {
     padding-left: 12px !important;
 }
@@ -521,8 +559,8 @@ body:has(.pp-modal-overlay) .k-list-item:hover {
 
 /* 드롭다운 필터 검색 input 포커스 테두리 주황 → 보라 */
 body:has(.pp-modal-overlay) .k-searchbox,
-body:has(.pp-modal-overlay) .k-searchbox:focus-within,
 body:has(.pp-modal-overlay) .k-searchbox:focus-within {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
     box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.18) !important;
     outline: none !important;
@@ -569,7 +607,6 @@ body:has(.pp-modal-overlay) .k-popup .k-input-inner {
 }
 
 /* ============ 캘린더 팝업 내부 보라 테마 ============ */
-/* 선택된 날짜 원형 */
 body:has(.pp-modal-overlay) .k-calendar .k-selected .k-link,
 body:has(.pp-modal-overlay) .k-calendar td.k-selected .k-link,
 body:has(.pp-modal-overlay) .k-calendar .k-selected>.k-link {
@@ -578,33 +615,29 @@ body:has(.pp-modal-overlay) .k-calendar .k-selected>.k-link {
     color: #fff !important;
 }
 
-/* 오늘 날짜 테두리 */
 body:has(.pp-modal-overlay) .k-calendar .k-today .k-link,
 body:has(.pp-modal-overlay) .k-calendar td.k-today .k-link {
     border-color: #5A4BFF !important;
     color: #5A4BFF !important;
 }
 
-/* 날짜 hover */
 body:has(.pp-modal-overlay) .k-calendar td:not(.k-selected):hover .k-link {
     background-color: #ede9fe !important;
     color: #5A4BFF !important;
 }
 
-/* 캘린더 팝업 테두리 */
 body:has(.pp-modal-overlay) .k-calendar-container,
 body:has(.pp-modal-overlay) .k-calendar-popup {
+    border: 1px solid #7C3AED !important;
     border-color: #7C3AED !important;
 }
 
-/* 캘린더 "오늘" 버튼 */
 body:has(.pp-modal-overlay) .k-calendar .k-today-btn,
 body:has(.pp-modal-overlay) .k-calendar .k-nav-today {
     color: #5A4BFF !important;
 }
 
 /* ============ 알림/확인 팝업 버튼 보라 테마 ============ */
-/* common.css의 .orange-theme.modal 강제 스타일을 오버라이드하여 보라색 테마 적용 */
 body:has(.pp-modal-overlay) .orange-theme.modal .k-button-solid-primary,
 body:has(.pp-modal-overlay) .orange-theme.modal .btnM[themeColor="primary"],
 body:has(.pp-modal-overlay) .modal-confirm-btn,
@@ -615,13 +648,11 @@ body:has(.pp-modal-overlay) [class*="alert-btn"] {
     color: #fff !important;
 }
 
-/* 취소 버튼 등 텍스트형 버튼 */
 body:has(.pp-modal-overlay) .orange-theme.modal .btnTxt.type01 {
     color: #5A4BFF !important;
     border-color: #5A4BFF !important;
 }
 
-/* 알림 아이콘(!) 보라색으로 변경 */
 body:has(.pp-modal-overlay) .orange-theme.modal .iconNoti::before {
     background-image: url("data:image/svg+xml,%3csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12 2C12.5523 2 13 2.44772 13 3V13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13V3C11 2.44772 11.4477 2 12 2Z' fill='%235A4BFF'/%3e%3ccircle cx='12' cy='18' r='1.5' fill='%235A4BFF'/%3e%3c/svg%3e") !important;
 }
@@ -631,20 +662,6 @@ body:has(.pp-modal-overlay) .orange-theme.modal .btnM[themeColor="primary"]:hove
 body:has(.pp-modal-overlay) .modal-confirm-btn:hover {
     background-color: #4a3bef !important;
     border-color: #4a3bef !important;
-}
-
-/* ============ nprogress 로딩바 보라 ============ */
-body:has(.pp-modal-overlay) #nprogress .bar {
-    background: #5A4BFF !important;
-}
-
-body:has(.pp-modal-overlay) #nprogress .peg {
-    box-shadow: 0 0 10px #5A4BFF, 0 0 5px #5A4BFF !important;
-}
-
-body:has(.pp-modal-overlay) #nprogress .spinner-icon {
-    border-top-color: #5A4BFF !important;
-    border-left-color: #5A4BFF !important;
 }
 
 /* ============ 그리드 행 hover 보라 ============ */

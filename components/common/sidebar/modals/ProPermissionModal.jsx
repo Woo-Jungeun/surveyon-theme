@@ -510,7 +510,7 @@ const ProPermissionModal = ({ open, onClose }) => {
                                     reorderable: true,
                                     rowRender: rowRender,
                                     sortable: { mode: "multiple", allowUnsort: true },
-                                    filterable: true,
+                                    filterable: false,
                                     sortChange: ({ sort }) => setSort(sort ?? []),
                                     filterChange: ({ filter }) => setFilter(filter ?? undefined),
                                     sort,
