@@ -141,7 +141,7 @@ const ProEnterTab1 = (props) => {
                                 onRowClick,
                                 idGetter,
                                 sortable: { mode: "multiple", allowUnsort: true },
-                                filterable: true,
+                                filterable: false,
                                 sort,
                                 filter,
                                 scrollable: "virtual",

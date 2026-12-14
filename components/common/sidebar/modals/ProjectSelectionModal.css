@@ -713,33 +713,23 @@ body:has(.ps-modal-overlay) .k-animation-container .k-input-inner:focus {
     outline: none !important;
 }
 
-/* Override Data Management theme leaking into inner inputs and causing green inner borders */
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container input[type="text"],
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container input[type="text"]:focus,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-input-inner,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-input-inner:focus,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container input[type="text"],
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container input[type="text"]:focus,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-input-inner,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-input-inner:focus {
+/* Override all service themes leaking into inner inputs in ProEnterTab3 (신규 등록) */
+.ps-modal-container .pro-enter-new-container input[type="text"],
+.ps-modal-container .pro-enter-new-container input[type="text"]:focus,
+.ps-modal-container .pro-enter-new-container .k-input-inner,
+.ps-modal-container .pro-enter-new-container .k-input-inner:focus {
     background: transparent !important;
 }
 
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-input-solid,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-combobox,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-dropdown,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-input-solid,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-combobox,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-dropdown {
+.ps-modal-container .pro-enter-new-container .k-input-solid,
+.ps-modal-container .pro-enter-new-container .k-combobox,
+.ps-modal-container .pro-enter-new-container .k-dropdown {
     border-color: #ddd !important;
 }
 
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-input-solid:focus-within,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-combobox:focus-within,
-[data-theme="data-management"] .ps-modal-container .pro-enter-new-container .k-dropdown:focus-within,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-input-solid:focus-within,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-combobox:focus-within,
-[data-theme="dataManagement"] .ps-modal-container .pro-enter-new-container .k-dropdown:focus-within {
+.ps-modal-container .pro-enter-new-container .k-input-solid:focus-within,
+.ps-modal-container .pro-enter-new-container .k-combobox:focus-within,
+.ps-modal-container .pro-enter-new-container .k-dropdown:focus-within {
     border-color: #7C3AED !important;
     box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2) !important;
 }
@@ -777,5 +767,119 @@ body:has(.ps-modal-overlay) .tooltip-title::before {
 
 .ps-modal-container .k-grid th,
 .ps-modal-container .k-grid .k-table-th {
+    font-size: 12px !important;
+}
+
+/* ============================================ */
+/* Standalone #grid_01 & .cmn_grid Parity Rules */
+/* (기존 통합 프로젝트의 OptionSetting.css / ProList.css / grid_vertical_borders.css 스타일 내장) */
+/* ============================================ */
+.ps-modal-container .k-grid .k-filter-row {
+    display: none !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-header table,
+.ps-modal-container #grid_01 .k-grid-content table {
+    table-layout: fixed !important;
+}
+
+.ps-modal-container #grid_01,
+.ps-modal-container #grid_01 .k-grid,
+.ps-modal-container #grid_01 .k-grid-ariaRoot {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-header {
+    flex-shrink: 0 !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-content {
+    padding-bottom: 0 !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: none !important;
+    overflow-y: scroll !important;
+    overflow-x: auto !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-content::-webkit-scrollbar {
+    height: 12px !important;
+    width: 12px !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-content::-webkit-scrollbar-track {
+    background: #fff;
+    border-radius: 5px;
+}
+
+.ps-modal-container #grid_01 .k-grid-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 5px;
+    border: 2px solid #f1f1f1;
+}
+
+.ps-modal-container #grid_01 .k-grid-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.ps-modal-container #grid_01 .k-table-thead th,
+.ps-modal-container #grid_01 .k-table-thead [role="columnheader"],
+.ps-modal-container .cmn_grid.singlehead .k-grid-header .k-header {
+    overflow: visible;
+    border-right: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+}
+
+.ps-modal-container .cmn_grid.singlehead .k-grid-header .k-header:last-child,
+.ps-modal-container #grid_01 .k-table-thead th:last-child {
+    border-right: none;
+}
+
+.ps-modal-container #grid_01 .k-table-tbody td,
+.ps-modal-container .cmn_grid.singlehead .k-grid-content td {
+    border-right: 1px solid #e0e0e0;
+}
+
+.ps-modal-container .cmn_grid.singlehead .k-grid-content td:last-child,
+.ps-modal-container #grid_01 .k-table-tbody td:last-child {
+    border-right: none;
+}
+
+.ps-modal-container #grid_01 .k-grid-header .k-header,
+.ps-modal-container #grid_01 .k-grid-header .k-header .k-column-title,
+.ps-modal-container #grid_01 .k-grid-header .k-header .k-link,
+.ps-modal-container #grid_01 .k-grid-header .k-header span,
+.ps-modal-container #grid_01 .k-grid-header .k-header div {
+    font-size: 12px !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-header .k-header .k-column-title {
+    white-space: pre-line !important;
+    word-break: keep-all !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-header .k-header {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-header .k-header .k-column-menu,
+.ps-modal-container #grid_01 .k-grid-header .k-header .k-icon {
+    width: 14px !important;
+    height: 14px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.ps-modal-container #grid_01 .k-grid-content td,
+.ps-modal-container #grid_01 .k-grid-content td span,
+.ps-modal-container #grid_01 .k-grid-content td div {
     font-size: 12px !important;
 }

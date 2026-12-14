@@ -1,4 +1,6 @@
-document.addEventListener("mouseover", (e) => {
+if (typeof window !== "undefined" && typeof document !== "undefined" && !window.__surveyonTooltipBound) {
+  window.__surveyonTooltipBound = true;
+  document.addEventListener("mouseover", (e) => {
     const icon = e.target.closest(".info-icon");
     if (!icon) return;
   
@@ -54,4 +56,5 @@ document.addEventListener("mouseover", (e) => {
   document.addEventListener("mouseout", () => {
     document.querySelector(".floating-tooltip")?.remove();
   });
+}
   
