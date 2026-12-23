@@ -253,7 +253,7 @@ const Sidebar = ({
                         } catch (e) {
                             console.warn("logout request warning", e);
                         } finally {
-                            const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
+                            const isCustomer = (sessionStorage.getItem("groupcode") || "").startsWith("99999999");
                             await persistor.purge();
                             deleteBrowserCookie("TOKEN", { path: "/" });
                             deleteBrowserCookie("X-Auth-Token", { path: "/" });
@@ -261,6 +261,8 @@ const Sidebar = ({
                             removeCookie("X-Auth-Token", { path: "/" });
                             sessionStorage.clear();
                             localStorage.removeItem("hsrtCustomerState");
+                            localStorage.removeItem("dp_preview_payload");
+                            localStorage.removeItem("manual_preview_data");
                             dispatch(logout());
                             if (isLocalDevHost) {
                                 window.location.reload();

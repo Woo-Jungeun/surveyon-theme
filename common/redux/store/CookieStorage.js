@@ -1,9 +1,6 @@
 /**
  * Redux-Persist CookieStorage (ESM 호환 순수 구현체)
- * 
- * 구형 redux-persist-cookie-storage 패키지의 브라우저 환경
- * "Uncaught ReferenceError: module is not defined" 에러를 방지하는
- * 100% 동일 규격의 최신 ESM 쿠키 스토리지 클래스입니다.
+ * - 표준 보안 지침(0-1, 1항): JS 접근 호환성을 위해 HttpOnly=false 유지 + Secure=isHttps, SameSite=Lax 기본 적용
  */
 
 const defaultBrowserCookies = {
@@ -41,14 +38,19 @@ const defaultBrowserCookies = {
     } else if (typeof expires === 'string') {
       expires = new Date(expires);
     }
+    const isHttps = typeof window !== 'undefined' && window.location?.protocol === 'https:';
     const path = options.path || '/';
+    const sameSite = options.sameSite || 'Lax';
+    const secure = options.secure !== undefined ? options.secure : isHttps;
+
     let cookieStr = `${encodedKey}=${encodedVal}`;
     if (path) cookieStr += `;path=${path}`;
     if (options.domain) cookieStr += `;domain=${options.domain}`;
     if (expires instanceof Date && !isNaN(expires.getTime())) {
       cookieStr += `;expires=${expires.toUTCString()}`;
     }
-    if (options.secure) cookieStr += ';secure';
+    if (sameSite) cookieStr += `;SameSite=${sameSite}`;
+    if (secure) cookieStr += ';Secure';
     document.cookie = cookieStr;
   },
   expire(key, options = {}) {
@@ -65,7 +67,11 @@ export class CookieStorage {
     if (!this.expiration.default) {
       this.expiration.default = null;
     }
-    this.setCookieOptions = options.setCookieOptions;
+    const isHttps = typeof window !== 'undefined' && window.location?.protocol === 'https:';
+    this.setCookieOptions = Object.assign(
+      { path: '/', sameSite: 'Lax', secure: isHttps },
+      options.setCookieOptions || {}
+    );
   }
 
   getItem(key, callback) {
@@ -111,13 +117,13 @@ export class CookieStorage {
 
   removeItem(key, callback) {
     if (this.cookies && this.cookies.expire) {
-      this.cookies.expire(this.keyPrefix + key);
+      this.cookies.expire(this.keyPrefix + key, this.setCookieOptions);
     }
 
     return this.getAllKeys().then((allKeys) => {
       const filtered = allKeys.filter((k) => k !== key);
       if (this.cookies && this.cookies.set) {
-        this.cookies.set(this.indexKey, JSON.stringify(filtered));
+        this.cookies.set(this.indexKey, JSON.stringify(filtered), this.setCookieOptions);
       }
       if (callback) {
         callback(null);

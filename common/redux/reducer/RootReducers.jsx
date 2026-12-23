@@ -3,10 +3,18 @@ import { persistReducer } from "redux-persist";
 import { CookieStorage } from "../store/CookieStorage.js";
 import { auth } from "./AuthReducer.jsx";
 
+const isHttps = typeof window !== "undefined" && window.location?.protocol === "https:";
+
 const persistConfig = {
     key: 'root@iksanbms',
-    storage: new CookieStorage(),
-    whiteList : []
+    storage: new CookieStorage(undefined, {
+        setCookieOptions: {
+            path: '/',
+            sameSite: 'Lax',
+            secure: isHttps,
+        },
+    }),
+    whiteList: []
 };
 
 // rootReducer -> 여러 reducer를 사용하는 경우 reducer를 하나로 묶어주는 메소드

@@ -13,6 +13,21 @@ import { setCookie as setBrowserCookie, deleteCookie as deleteBrowserCookie } fr
 const MASTER_USER_ID = "onmaster";
 const MASTER_GROUP_CODE = "12345678";
 
+const sanitizeRedirectPath = (rawPath, fallback = "/") => {
+    if (typeof rawPath !== "string") return fallback;
+    const trimmed = rawPath.trim();
+    if (
+        !trimmed ||
+        !trimmed.startsWith("/") ||
+        trimmed.startsWith("//") ||
+        trimmed.includes("\\") ||
+        /[\u0000-\u001F\u007F]/.test(trimmed)
+    ) {
+        return fallback;
+    }
+    return trimmed;
+};
+
 const isLocalDevHost = () =>
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
@@ -45,7 +60,7 @@ export function LoginApi() {
                     return out;
                 };
                 if (String(res?.success) === '777') {
-                    const from = location.state?.from || "/";
+                    const from = sanitizeRedirectPath(location.state?.from, "/");
                     const originalState = location.state?.originalState;
 
                     const out = parseOutput(res?.output);
@@ -64,11 +79,10 @@ export function LoginApi() {
                     const rawEmpShowMenu = res?.show_menus ?? res?.showmenu ?? info?.showmenu ?? "";
                     const empShowMenu = Array.isArray(rawEmpShowMenu) ? rawEmpShowMenu.join(",") : String(rawEmpShowMenu || "").trim();
                     const isMaster = Boolean(
-                        res?.isMaster ||
-                        info?.isMaster ||
+                        res?.isMaster === true ||
+                        info?.isMaster === true ||
                         resolvedUserId === MASTER_USER_ID ||
-                        resolvedGroupCode === MASTER_GROUP_CODE ||
-                        empShowMenu.toUpperCase() === "ALL"
+                        resolvedGroupCode === MASTER_GROUP_CODE
                     );
 
                     if (resolvedGroupCode) {
@@ -90,7 +104,8 @@ export function LoginApi() {
                     localStorage.removeItem("hsrtCustomerState");
                     sessionStorage.setItem("login", JSON.stringify({ isLogin: true }));
 
-                    const cookieOptions = { path: "/", sameSite: "Lax" };
+                    const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
+                    const cookieOptions = { path: "/", sameSite: "Lax", secure: isHttps };
                     const authToken = String(
                         res?.token ||
                         res?.Token ||
@@ -102,15 +117,13 @@ export function LoginApi() {
                         loginkey ||
                         ""
                     ).trim();
-                    const finalLoginKey = String(loginkey || authToken || "").trim();
+                    const finalToken = String(authToken || loginkey || "").trim();
 
-                    if (finalLoginKey) {
-                        setBrowserCookie("TOKEN", finalLoginKey, cookieOptions);
-                        setCookie("TOKEN", finalLoginKey, cookieOptions);
-                    }
-                    if (authToken) {
-                        setBrowserCookie("X-Auth-Token", authToken, cookieOptions);
-                        setCookie("X-Auth-Token", authToken, cookieOptions);
+                    if (finalToken) {
+                        setBrowserCookie("TOKEN", finalToken, cookieOptions);
+                        setCookie("TOKEN", finalToken, cookieOptions);
+                        setBrowserCookie("X-Auth-Token", finalToken, cookieOptions);
+                        setCookie("X-Auth-Token", finalToken, cookieOptions);
                     }
 
                     dispatch(
@@ -189,10 +202,12 @@ export function LoginApi() {
                         })
                     );
 
-                    const cookieOptions = { path: "/", sameSite: "Lax" };
-                    if (tokenStr) {
-                        setCookie("TOKEN", tokenStr, cookieOptions);
-                        setCookie("X-Auth-Token", tokenStr, cookieOptions);
+                    const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
+                    const cookieOptions = { path: "/", sameSite: "Lax", secure: isHttps };
+                    const trimmedCsToken = String(tokenStr || "").trim();
+                    if (trimmedCsToken) {
+                        setCookie("TOKEN", trimmedCsToken, cookieOptions);
+                        setCookie("X-Auth-Token", trimmedCsToken, cookieOptions);
                     }
 
                     let targetPath = "/data_status/hsrt/cross_analysis";
@@ -212,7 +227,7 @@ export function LoginApi() {
 
                     let finalPath = targetPath;
                     if (groupcode !== "999999991") {
-                        finalPath = location.state?.from || targetPath;
+                        finalPath = sanitizeRedirectPath(location.state?.from, targetPath);
                     }
                     navigate(finalPath, { replace: true, state: originalState });
                 } else {
@@ -242,6 +257,8 @@ export function LoginApi() {
                 localStorage.removeItem("X-Auth-Token");
                 sessionStorage.clear();
                 localStorage.removeItem("hsrtCustomerState");
+                localStorage.removeItem("dp_preview_payload");
+                localStorage.removeItem("manual_preview_data");
                 dispatch(logout());
                 v?.options?.onSuccess?.();
             },
@@ -261,8 +278,17 @@ export function LoginApi() {
         {
             onSuccess: async (res) => {
                 try {
-                    if (res?.errorCode === "704") {
-                        const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
+                    const code = String(res?.errorCode || res?.success || "");
+                    const rj = res?.resultjson || res;
+                    const explicitValid = rj?.Valid ?? rj?.valid;
+                    const isInvalid =
+                        code === "704" ||
+                        code === "402" ||
+                        explicitValid === false ||
+                        (res?.success !== undefined && String(res.success) !== "777");
+
+                    if (isInvalid) {
+                        const isCustomer = String(sessionStorage.getItem("groupcode") || "").startsWith("99999999");
                         await persistor.purge();
                         deleteBrowserCookie("TOKEN", { path: "/" });
                         deleteBrowserCookie("X-Auth-Token", { path: "/" });

@@ -128,13 +128,15 @@ apiAxios.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         }
 
-        const xAuthToken = getCookie("X-Auth-Token");
+        const xAuthToken = (getCookie("X-Auth-Token") || getCookie("TOKEN") || "").trim();
         if (xAuthToken) {
             config.headers["X-Auth-Token"] = xAuthToken;
         }
 
         const state = store.getState();
-        const userId = state?.auth?.user?.userId || sessionStorage.getItem("userId");
+        const reduxUserId = state?.auth?.isLogin ? state?.auth?.user?.userId : "";
+        const fallbackSessionUserId = token ? sessionStorage.getItem("userId") : "";
+        const userId = String(reduxUserId || fallbackSessionUserId || "").trim();
         if (userId) {
             config.headers["X-User-Id"] = userId;
             config.headers["hrc"] = AES256.Crypto.encryptAES256(String(userId));
@@ -187,26 +189,34 @@ export function deleteCookie(name, { path = "/", domain } = {}) {
         (domain ? `; Domain=${domain}` : "");
 }
 
+function clearAuthClientStorage() {
+    deleteCookie("TOKEN", { path: "/" });
+    deleteCookie("X-Auth-Token", { path: "/" });
+    localStorage.removeItem("X-Auth-Token");
+    localStorage.removeItem("hsrtCustomerState");
+    localStorage.removeItem("dp_preview_payload");
+    localStorage.removeItem("manual_preview_data");
+}
+
 apiAxios.interceptors.response.use(function (response) {
     const { data, config } = response;
     if (data instanceof Blob || config?.responseType === 'blob') {
         return response;
     }
+    const isLoginEndpoint = String(config?.url || "").includes("/Login/");
     if (String(data?.success) !== '777') {
         if (String(data?.success) === '710') {
-            deleteCookie("TOKEN");
+            clearAuthClientStorage();
             persistor.purge();
         } else if (["401", "402", "701", "702", "703"].includes(String(data?.success))) {
             return { data: { status: "오류", message: data?.message } };
         }
     }
-    if (data.errorCode === "704") {
-        const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
+    if ((data?.errorCode === "704" || String(data?.success) === "704") && !isLoginEndpoint) {
+        const isCustomer = (sessionStorage.getItem("groupcode") || "").startsWith("99999999");
         persistor.purge();
-        deleteCookie("TOKEN", { path: "/" });
-        deleteCookie("X-Auth-Token", { path: "/" });
+        clearAuthClientStorage();
         sessionStorage.clear();
-        localStorage.removeItem("hsrtCustomerState");
         store.dispatch(logout());
         if (isLocalDevHost()) {
             window.location.reload();
@@ -214,7 +224,7 @@ apiAxios.interceptors.response.use(function (response) {
             window.location.href = isCustomer ? "/cs" : "/login";
         }
     }
-    if (data.errorCode === "404") {
+    if (data?.errorCode === "404") {
         window.location.href = '/pageNotFound/PageNotFound';
     }
     return response;
@@ -225,15 +235,14 @@ apiAxios.interceptors.response.use(function (response) {
     }
 
     try {
-        const { status, data } = error.response || {};
+        const { status, data, config } = error.response || {};
+        const isLoginEndpoint = String(config?.url || "").includes("/Login/");
 
-        if (status === 401) {
-            const isCustomer = sessionStorage.getItem("groupcode") === "999999991";
+        if (status === 401 && !isLoginEndpoint) {
+            const isCustomer = (sessionStorage.getItem("groupcode") || "").startsWith("99999999");
             await persistor.purge();
-            deleteCookie("TOKEN", { path: "/" });
-            deleteCookie("X-Auth-Token", { path: "/" });
+            clearAuthClientStorage();
             sessionStorage.clear();
-            localStorage.removeItem("hsrtCustomerState");
             store.dispatch(logout());
             if (isLocalDevHost()) {
                 window.location.reload();
@@ -245,7 +254,7 @@ apiAxios.interceptors.response.use(function (response) {
 
         if (String(data?.success) !== '777') {
             if (String(data?.success) === '710') {
-                deleteCookie("TOKEN");
+                clearAuthClientStorage();
                 persistor.purge();
             } else if (["401", "402", "701", "702", "703"].includes(String(data?.success))) {
                 return { data: { status: "오류", message: data?.message } };

@@ -5,6 +5,7 @@ import { DropDownList } from '@progress/kendo-react-dropdowns';
 import { ChatPanel } from './ChatPanel';
 import { chatApi, getChatBaseUrl } from './ChatApi';
 import { modalContext } from "../common/Modal.jsx";
+import { sanitizeRichHtml } from '../../common/utils/sanitizeHtml.js';
 import './SurveyonAssistant.css';
 
 export const SurveyonAssistant = ({
@@ -390,7 +391,7 @@ export const SurveyonAssistant = ({
           parsed = parsed.replace(/🎉/g, premiumCheckIcon);
         }
 
-        span.innerHTML = parsed;
+        span.innerHTML = sanitizeRichHtml(parsed);
         textNode.parentNode.replaceChild(span, textNode);
       });
     };

@@ -46,6 +46,7 @@ export { VariablePageApi } from './common/queries/VariablePageApi.js';
 export { AES256 } from './common/utils/AES256.js';
 export * as Validation from './common/utils/Validation.jsx';
 export * as SortComparers from './common/utils/SortComparers.js';
+export { sanitizeRichHtml, sanitizeCssText } from './common/utils/sanitizeHtml.js';
 
 // 7. Kendo Grid 공통 컴포넌트 & 헬퍼
 export { default as KendoGrid } from './components/kendo/KendoGrid.jsx';
